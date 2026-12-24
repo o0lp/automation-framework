@@ -15,7 +15,6 @@ using OpenQA.Selenium;
 using OpenQA.Selenium.Chrome;
 using QA.Automation.MSTest;
 using Softly.Extensions;
-using System.Net;
 using Waitr.Selenium;
 
 [TestClass]
@@ -26,7 +25,7 @@ public sealed class OrderTests : AutomationMSTests
     {
         var request = new ServiceRequest { Route = "https://example.test/api/orders/42" };
         using var response = await request.ExecuteAsync();
-        response.HttpStatusCode.IsEqualTo(HttpStatusCode.OK);
+        response.HttpStatusCode.IsOk();
 
         using var driver = new ChromeDriver();
         driver.Navigate().GoToUrl("https://example.test/orders/42");

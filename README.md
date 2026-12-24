@@ -28,7 +28,6 @@ using Fetchly;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using QA.Automation.MSTest;
 using Softly.Extensions;
-using System.Net;
 
 [TestClass]
 public sealed class ExampleTests : AutomationMSTests
@@ -38,7 +37,7 @@ public sealed class ExampleTests : AutomationMSTests
     {
         var request = new ServiceRequest { Route = "https://example.test/items/42" };
         using var response = await request.ExecuteAsync();
-        response.HttpStatusCode.IsEqualTo(HttpStatusCode.OK);
+        response.HttpStatusCode.IsOk();
     }
 }
 ```
