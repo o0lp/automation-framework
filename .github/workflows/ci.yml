@@ -52,7 +52,7 @@ jobs:
           if-no-files-found: ignore
 
   package:
-    name: Pack & audit
+    name: Pack & validate
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
