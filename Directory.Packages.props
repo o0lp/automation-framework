@@ -7,11 +7,11 @@
     <PackageVersion Include="Waitr" Version="1.0.0" />
     <PackageVersion Include="Waitr.Selenium" Version="1.0.0" />
     <PackageVersion Include="Waitr.Playwright" Version="1.0.0" />
-    <PackageVersion Include="Softly" Version="0.4.0" />
-    <PackageVersion Include="Softly.MSTest" Version="0.4.0" />
-    <PackageVersion Include="Softly.NUnit" Version="0.4.0" />
-    <PackageVersion Include="Softly.XUnit" Version="0.4.0" />
-    <PackageVersion Include="Softly.XUnit.V3" Version="0.4.0" />
+    <PackageVersion Include="Softly" Version="0.5.0" />
+    <PackageVersion Include="Softly.MSTest" Version="0.5.0" />
+    <PackageVersion Include="Softly.NUnit" Version="0.5.0" />
+    <PackageVersion Include="Softly.XUnit" Version="0.5.0" />
+    <PackageVersion Include="Softly.XUnit.V3" Version="0.5.0" />
     <PackageVersion Include="Microsoft.NET.Test.Sdk" Version="18.13.0" />
     <PackageVersion Include="MSTest.TestAdapter" Version="4.5.3" />
     <PackageVersion Include="MSTest.TestFramework" Version="4.5.3" />
