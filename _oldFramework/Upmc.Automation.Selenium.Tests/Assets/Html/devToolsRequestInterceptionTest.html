@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<title>DevTools Request Interception Test</title>
+		
+		<script>
+			function printScriptName() {
+				document.getElementById('result').innerHTML = 'one';
+			}
+		</script>
+	</head>
+	<body>
+		<button id="btn1" onClick="printScriptName()">Click me to print script name</button>
+		<div id="result"></div>
+	</body>
+</html>

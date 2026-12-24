@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+		<style>
+			body {font-family: Arial, Helvetica, sans-serif;}
+			* {box-sizing: border-box;}
+
+			input[type=submit]:hover {
+				background-color: #45a049;
+			}
+			
+			input[type=submit] {
+				background-color: #04AA6D;
+				color: white;
+				padding: 12px 20px;
+				border: none;
+				border-radius: 4px;
+				cursor: pointer;
+			}
+			
+			.container {
+				border-radius: 5px;
+				background-color: #f2f2f2;
+				padding: 20px;
+			}
+		</style>
+		<script>
+			window.addEventListener('DOMContentLoaded', (event) => {
+				document.getElementById("start-date").valueAsDate = new Date();
+			});
+		</script>
+		<title>Date Control</title>
+	</head>
+	<body>
+		<div class="container">			
+			<h1>Show a Date Control</h1>		
+			
+			<form action="https://www.w3schools.com/action_page.php">
+				<label for="start-date">Start date:</label>
+				<input id="start-date" name="trip-start" type="date"/>&nbsp;
+				<input type="submit">
+			</form>
+		</div>		
+	</body>
+</html>

@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en" >
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width" />
+		<script>
+			function slowAlert() {
+				window.setTimeout(function() {
+					alert('Hello! I am a slow alert!');
+				}, 775);
+			}
+		</script>
+		<title>Slow Loading Alerts</title>
+	</head>
+	<body>
+		<h1>The Window Object</h1>
+		<h2>Using the setTimeout() method for slow loading alerts</h2>
+		
+		<p>Click the button to display an alert after 775 milliseconds.
+		
+		<button id="btn1" onclick="slowAlert()">Try it</button>		
+	</body>
+</html>

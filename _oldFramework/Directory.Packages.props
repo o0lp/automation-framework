@@ -1,0 +1,46 @@
+<Project>
+  <PropertyGroup>
+    <CentralPackageTransitivePinningEnabled>true</CentralPackageTransitivePinningEnabled>
+    <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
+    <TargetFramework>net10.0</TargetFramework>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageVersion Include="AndroidSdk" Version="0.36.0" />
+    <PackageVersion Include="Appium.WebDriver" Version="9.1.0" />
+    <PackageVersion Include="Azure.Identity" Version="1.21.0" />
+    <PackageVersion Include="AwesomeAssertions" Version="9.6.0" />
+    <PackageVersion Include="Bogus" Version="35.6.5" />
+    <PackageVersion Include="ExcelDataReader" Version="3.9.0" />
+    <PackageVersion Include="ExcelDataReader.DataSet" Version="3.9.0" />
+    <PackageVersion Include="Lorem.Universal.NET" Version="5.0.0" />
+    <PackageVersion Include="Microsoft.AspNetCore.JsonPatch" Version="11.0.1" Condition="'$(TargetFramework)' == 'net10.0' Or '$(TargetFramework)' == 'net11.0'" />
+    <PackageVersion Include="Microsoft.AspNetCore.WebUtilities" Version="10.0.16" Condition="'$(TargetFramework)' == 'net10.0'" />
+    <PackageVersion Include="Microsoft.AspNetCore.WebUtilities" Version="11.0.1" Condition="'$(TargetFramework)' == 'net11.0'" />
+    <PackageVersion Include="Microsoft.Bcl.Cryptography" Version="11.0.1" Condition="'$(TargetFramework)' == 'net10.0' Or '$(TargetFramework)' == 'net11.0'" />
+    <PackageVersion Include="Microsoft.Data.SqlClient.Extensions.Azure" Version="8.0.0" />
+    <PackageVersion Include="Microsoft.Graph" Version="6.13.0" />
+    <PackageVersion Include="Microsoft.Identity.Web" Version="4.19.0" />
+    <PackageVersion Include="Microsoft.Extensions.Caching.Memory" Version="11.0.1" Condition="'$(TargetFramework)' == 'net10.0' Or '$(TargetFramework)' == 'net11.0'" />
+    <PackageVersion Include="Microsoft.Data.SqlClient" Version="8.0.0" />
+    <PackageVersion Include="Microsoft.NET.Test.Sdk" Version="18.13.0" />
+    <PackageVersion Include="Microsoft.Playwright" Version="1.66.1" />
+    <PackageVersion Include="Microsoft.Playwright.MSTest.v4" Version="1.66.1" />
+    <PackageVersion Include="MimeKit" Version="5.2.0" />
+    <PackageVersion Include="morelinq" Version="4.4.0" />
+    <PackageVersion Include="Moq" Version="4.21.0" />
+    <PackageVersion Include="MSTest.TestAdapter" Version="4.5.3" />
+    <PackageVersion Include="MSTest.TestFramework" Version="4.5.3" />
+    <PackageVersion Include="Newtonsoft.Json" Version="13.0.4" />
+    <PackageVersion Include="Otp.NET" Version="1.4.1" />
+    <PackageVersion Include="Polly" Version="8.9.1" />
+    <PackageVersion Include="Selenium.Support" Version="4.55.0" />
+    <PackageVersion Include="Selenium.WebDriver" Version="4.55.0" />
+    <PackageVersion Include="ServiceStack" Version="10.6.0" />
+    <PackageVersion Include="System.Management" Version="11.0.1" Condition="'$(TargetFramework)' == 'net10.0' Or '$(TargetFramework)' == 'net11.0'" />
+    <PackageVersion Include="System.Net.Http" Version="4.3.4" />
+    <PackageVersion Include="System.Security.Cryptography.Xml" Version="11.0.1" Condition="'$(TargetFramework)' == 'net10.0' Or '$(TargetFramework)' == 'net11.0'" />
+    <PackageVersion Include="System.Text.Json" Version="10.0.5" />
+    <PackageVersion Include="System.Text.RegularExpressions" Version="4.3.1" />
+    <PackageVersion Include="Ulid.SystemTextJson" Version="1.4.1" />
+  </ItemGroup>
+</Project>

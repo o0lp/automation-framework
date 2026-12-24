@@ -1,0 +1,28 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <PackageId>Upmc.Automation.Selenium</PackageId>
+    <Authors>UPMC</Authors>
+    <Description>Automation Selenium Framework</Description>
+    <NoWarn>$(NoWarn);CA1021;CA1416;CA1822,MSTEST0001,MSTEST0016,NU1507</NoWarn>
+    <Version>1.6.1</Version>
+    <RootNamespace>Upmc.Automation.Selenium</RootNamespace>
+  </PropertyGroup>
+  <PropertyGroup>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <WarningsAsErrors>1591</WarningsAsErrors>
+  </PropertyGroup>
+  <ItemGroup>
+    <None Remove="Upmc.Automation.Selenium.0.0.1.nupkg" />
+    <None Remove="Upmc.Automation.Selenium.nuspec" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="AndroidSdk" />
+    <PackageReference Include="Appium.WebDriver" />
+    <PackageReference Include="Selenium.Support" />
+    <PackageReference Include="Selenium.WebDriver" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Upmc.Automation.Domain\Upmc.Automation.Domain.csproj" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,106 @@
+# This YAML pipeline will build and run all unit tests for NuGet related projects.
+name: $(Build.BuildId) - $(Date:yyyyMMdd)$(Rev:.r)
+appendCommitMessageToRunName: false
+
+# ==============================================
+pool:
+  vmImage: windows-latest
+
+# ==============================================
+trigger:
+  - feature/*
+
+# ==============================================
+resources:
+  repositories:
+    - repository: Shared_Templates
+      type: git
+      name: AE-Shared-YAML-Templates
+
+# ==============================================
+extends:
+  template: pipelines/nuget-testing-pipeline.yml@Shared_Templates
+  parameters:
+    buildParameters:
+      buildConfiguration: debug
+      artifactName: Utilities
+      nuGetVersion: 5.x.x
+      dotNetVersion: 10.x
+
+    testJobs:
+      - name: Api
+        testFilterCriteria: $(NuGetApi)
+        poolName: $(POOL_NAME_TESTS_API)
+        vmImage: $(vmImage)
+        testRunTitle: 'Api Tests'
+        logFileName: 'ApiTests.trx'
+        variableTemplates:
+        - name: defaults
+          template: templates/variables/defaults.yml@self
+
+      - name: Domain
+        testFilterCriteria: $(NuGetDomain)
+        poolName: $(POOL_NAME_TESTS_DOMAIN)
+        vmImage: $(vmImage)
+        testRunTitle: 'Domain Tests'
+        logFileName: 'DomainTests.trx'
+        variableTemplates:
+        - name: defaults
+          template: templates/variables/defaults.yml@self
+
+      - name: LoginsApi
+        testFilterCriteria: $(NuGetLoginsApi)
+        testRunTitle: 'Login Smoke Tests (Graph & Oauth)'
+        poolName: $(POOL_NAME_TESTS_LOGINS_API)
+        vmImage: $(vmImage)
+        # Note: We are currently running into an issue with the SalesForce Login where we needed to upate to only run on SWAZU2AP1002-2
+        # Leaving this code commented out as an example on how to target specific agents in a pool if needed in the future, but for now we want to run on the entire API pool to get more coverage and see if the issue is isolated to that one agent or if it is more widespread
+        # poolDemand: 'Agent.Name -equals SWAZU2AP1002-2'
+        logFileName: 'LoginsApiTests.trx'
+        variableTemplates:
+        - name: defaults
+          template: templates/variables/defaults.yml@self
+
+      - name: LoginsWeb
+        testFilterCriteria: $(NuGetLoginsWeb)
+        testRunTitle: 'Login Smoke Tests (MemberSite)'
+        poolName: $(POOL_NAME_TESTS_LOGINS_WEB)
+        vmImage: $(vmImage)
+        logFileName: 'LoginsWebTests.trx'
+        variableTemplates:
+        - name: defaults
+          template: templates/variables/defaults.yml@self
+
+      - name: Playwright
+        testFilterCriteria: $(NuGetPlaywright)
+        testRunTitle: 'Playwright Tests'
+        poolName: $(POOL_NAME_TESTS_PLAYWRIGHT)
+        vmImage: $(vmImage)
+        installPlaywright: true
+        logFileName: 'PlaywrightTests.trx'
+        variableTemplates:
+        - name: defaults
+          template: templates/variables/defaults.yml@self
+
+      - name: SeleniumExtension
+        testFilterCriteria: $(NuGetSeleniumExtensions)
+        testRunTitle: 'Selenium Extension Tests'
+        poolName: $(POOL_NAME_TESTS_SELENIUM_EXTENSION) # Setting this test batch to run on UPMC Agent Pool to test browser size
+        vmImage: $(vmImage)
+        rerunMaxAttempts: 1
+        logFileName: 'SeleniumExtensionTests.trx'
+        variableTemplates:
+        - name: defaults
+          template: templates/variables/defaults.yml@self
+
+      - name: Selenium
+        testFilterCriteria: $(NuGetSeleniumNonExtensions)
+        testRunTitle: 'Selenium Tests'
+        rerunMaxAttempts: 1
+        poolName: $(POOL_NAME_TESTS_SELENIUM)
+        vmImage: $(vmImage)
+        logFileName: 'SeleniumTests.trx'
+        inline: false
+        variableTemplates:
+        - name: defaults
+          template: templates/variables/defaults.yml@self

@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+		<title>Single Select</title>
+		<style>
+			body {
+				background-color: #f1f1f1;
+				font-size: 14pt;
+            box-sizing: border-box;
+         }
+			h1 {
+             font-size: 24px;
+             color:#0066AA;
+         }
+         h2 {
+             color:#0B7CA7;
+         }
+		</style>
+	</head>
+	<body>
+		<h2>A drop-down list that allows for a single selection</h2>
+		<div>
+			<label for="cars">Choose an automobile manufacturer: </label>
+			<select id="cars" name="cars">
+				<option value="Alfa Romeo">Alfa Romeo</option>
+				<option value="AM General">AM General</option>
+				<option value="Aston Martin">Aston Martin</option>
+				<option value="Audi">Audi</option>
+				<option value="Bentley">Bentley</option>
+				<option value="BMW">BMW</option>
+				<option value="Bugatti">Bugatti</option>
+				<option value="Buick">Buick</option>
+				<option value="Cadillac">Cadillac</option>
+				<option value="Chevrolet">Chevrolet</option>
+				<option value="Chrysler">Chrysler</option>
+				<option value="Citroën">Citroën</option>
+				<option value="Continental">Continental</option>
+				<option value="Daihatsu">Daihatsu</option>
+				<option value="Dodge">Dodge</option>
+				<option value="Ferrari">Ferrari</option>
+				<option value="Fiat">Fiat</option>
+				<option value="Ford">Ford</option>
+				<option value="Genesis">Genesis</option>
+				<option value="GM">GM</option>
+				<option value="GMC">GMC</option>
+				<option value="Honda">Honda</option>
+				<option value="Hyundai">Hyundai</option>
+				<option value="Infinity">Infinity</option>
+				<option value="Isuzu">Isuzu</option>
+				<option value="Jaguar">Jaguar</option>
+				<option value="Jeep">Jeep</option>
+				<option value="Kia">Kia</option>
+				<option value="KTM">KTM</option>
+				<option value="Lamborghini">Lamborghini</option>
+				<option value="Lincoln">Lincoln</option>
+				<option value="Land Rover">Land Rover</option>
+				<option value="Lexus">Lotus</option>
+				<option value="Lotus">Lotus</option>
+				<option value="Maserati">Maserati</option>
+				<option value="Mazda">Mazda</option>
+				<option value="McLaren">McLaren</option>
+				<option value="Mercedes-Benz">Mercedes-Benz</option>
+				<option value="Mini">Mini</option>
+				<option value="Mitsubishi">Mitsubishi</option>
+				<option value="Nissan">Nissan</option>
+				<option value="Opel">Opel</option>
+				<option value="Peugeot">Peugeot</option>
+				<option value="Polestar">Polestar</option>
+				<option value="Porsche">Porsche</option>
+				<option value="Renault">Renault</option>
+				<option value="Rivian">Rivian</option>
+				<option value="Rolls-Royce">Rolls-Royce</option>
+				<option value="Saab">Saab</option>
+				<option value="Suzuki">Suzuki</option>
+				<option value="Tesla">Tesla</option>
+				<option value="Toyota">Toyota</option>
+				<option value="Volvo">Volvo</option>
+				<option value="Volkswagen">Volvo</option>
+			</select>
+		</div>		
+		<h2>The optgroup element</h2>
+		<p>The optgroup tag is used to group related options in a drop-down list:</p>
+		<label for="cars_opt_group">Choose a car:</label>
+		<select name="cars_opt_group" id="cars_opt_group">
+			<optgroup label="France">
+				<option value="Citroën">Citroën</option>
+				<option value="Opel">Opel</option>
+				<option value="Peugeot">Peugeot</option>
+				<option value="Renault">Renault</option>
+			</optgroup>
+			<optgroup label="Germany">
+				<option value="Audi">Audi</option>
+				<option value="BMW">BMW</option>
+				<option value="Mercedes-Benz">Mercedes-Benz</option>
+				<option value="Porsche">Porsche</option>
+				<option value="Volkswagen">Volvo</option>
+			</optgroup>
+			<optgroup label="Italy">
+				<option value="Alfa Romeo">Alfa Romeo</option>
+				<option value="Ferrari">Ferrari</option>
+				<option value="Fiat">Fiat</option>
+				<option value="Lamborghini">Lamborghini</option>
+			</optgroup>
+			<optgroup label="Japan">
+				<option value="Honda">Honda</option>
+				<option value="Infinity">Infinity</option>
+				<option value="Isuzu">Isuzu</option>
+				<option value="Lexus">Lotus</option>
+				<option value="Mazda">Mazda</option>
+				<option value="Mitsubishi">Mitsubishi</option>
+				<option value="Nissan">Nissan</option>					
+				<option value="Suzuki">Suzuki</option>
+				<option value="Toyota">Toyota</option>
+			</optgroup>
+			<optgroup label="Korea">
+				<option value="Daihatsu">Daihatsu</option>
+				<option value="Genesis">Hyundai</option>
+				<option value="Hyundai">Hyundai</option>
+				<option value="Kia">Kia</option>
+			</optgroup>
+			<optgroup label="Sweden">
+				<option value="Saab">Saab</option>
+				<option value="Volvo">Volvo</option>					
+			</optgroup>				
+			<optgroup label="United Kingdom">
+				<option value="Aston Martin">Aston Martin</option>
+				<option value="Bentley">Bentley</option>
+				<option value="Bugatti">Bugatti</option>
+				<option value="Jaguar">Jaguar</option>
+				<option value="Land Rover">Land Rover</option>
+				<option value="Lotus">Lotus</option>
+				<option value="McLaren">McLaren</option>
+				<option value="Mini">Mini</option>
+				<option value="Rolls-Royce">Rolls-Royce</option>
+			</optgroup>
+			<optgroup label="United States">
+				<option value="Buick">Buick</option>
+				<option value="Cadillac">Cadillac</option>
+				<option value="Chevrolet">Chevrolet</option>
+				<option value="Chrysler">Chrysler</option>
+				<option value="Dodge">Dodge</option>
+				<option value="Ford">Ford</option>
+				<option value="GM">GM</option>
+				<option value="GMC">GMC</option>
+				<option value="Jeep">Jeep</option>
+				<option value="Lincoln">Lincoln</option>
+				<option value="Rivian">Rivian</option>
+				<option value="Tesla">Tesla</option>
+			</optgroup>
+		</select>
+	</body>
+</html>

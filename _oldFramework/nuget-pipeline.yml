@@ -1,0 +1,24 @@
+# ==============================================
+pool:
+  vmImage: windows-latest
+
+# ==============================================
+trigger:
+  - main
+
+# ==============================================
+resources:
+  repositories:
+    - repository: Shared_Templates
+      type: git
+      name: AE-Shared-YAML-Templates
+
+# ==============================================
+extends:
+  template: pipelines/nuget-publish-pipeline.yml@Shared_Templates
+  parameters:
+    installPackageVersion: 5.12.0
+    versionSpec: '5.8.x'
+    dotNetVersion: '10.x'
+    useNugetConfig: true
+    nugetConfigPath: '$(Build.SourcesDirectory)/nuget.config'

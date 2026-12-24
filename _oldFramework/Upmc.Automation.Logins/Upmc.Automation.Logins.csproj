@@ -1,0 +1,19 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <HasRuntimeOutput>true</HasRuntimeOutput>
+    <NoWarn>$(NoWarn);CA1822,CA2100,MSTEST0001,MSTEST0016,NU1507</NoWarn>
+    <PackageId>Upmc.Automation.Logins</PackageId>
+    <Authors>UPMC</Authors>
+    <Description>Logins Base Framework</Description>
+    <Version>1.6.1</Version>
+    <RootNamespace>Upmc.Automation.Logins</RootNamespace>
+  </PropertyGroup>
+
+	<ItemGroup>
+		<ProjectReference Include="..\Upmc.Automation.Api\Upmc.Automation.Api.csproj" />
+		<ProjectReference Include="..\Upmc.Automation.Selenium\Upmc.Automation.Selenium.csproj" />
+	</ItemGroup>
+
+</Project>

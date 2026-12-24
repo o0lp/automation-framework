@@ -1,0 +1,1179 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<style>
+			* {
+				box-sizing: border-box;
+			}
+
+			body {
+				font: 16px Arial;  
+			}
+
+			/*the container must be positioned relative:*/
+			.autocomplete {
+				position: relative;
+				display: inline-block;
+			}
+
+			input {
+			  border: 1px solid transparent;
+			  background-color: #f1f1f1;
+			  padding: 10px;
+			  font-size: 16px;
+			}
+
+			input[type=text] {
+			  background-color: #f1f1f1;
+			  width: 100%;
+			}
+
+			input[type=submit] {
+			  background-color: DodgerBlue;
+			  color: #fff;
+			  cursor: pointer;
+			}
+
+			.autocomplete-items {
+			  position: absolute;
+			  border: 1px solid #d4d4d4;
+			  border-bottom: none;
+			  border-top: none;
+			  z-index: 99;
+			  /*position the autocomplete items to be the same width as the container:*/
+			  top: 100%;
+			  left: 0;
+			  right: 0;
+			}
+
+			.autocomplete-items div {
+			  padding: 10px;
+			  cursor: pointer;
+			  background-color: #fff; 
+			  border-bottom: 1px solid #d4d4d4; 
+			}
+
+			/*when hovering an item:*/
+			.autocomplete-items div:hover {
+			  background-color: #e9e9e9; 
+			}
+
+			/*when navigating through the items using the arrow keys:*/
+			.autocomplete-active {
+			  background-color: DodgerBlue !important; 
+			  color: #ffffff; 
+			}
+			
+			.fixTableHead {
+				overflow-y: auto;
+            height: 675px;
+			}
+
+			.fixTableHead thead th {
+				position: sticky;
+            top: 0;
+			}
+
+			table {
+				border-collapse: collapse;
+            width: 45%;
+			}
+
+			th, td {
+				padding: 4px 15px;
+            border: 2px solid #529432;
+			}
+
+			th {
+            background: #ABDD93;
+				text-align: left;
+			}
+			
+			tr:nth-child(even) {
+				background-color: #f2f2f2
+			}
+		</style>
+		<title>Type Ahead Input</title>
+	</head>     
+	<body>
+		<h2>Autocomplete</h2>
+
+		<p>Start typing:</p>
+
+		<!--Make sure the form has the autocomplete function switched off:-->
+		<form autocomplete="off">
+			<div class="autocomplete" style="width:300px;">
+				<input id="input_1" type="text" name="myCountry" placeholder="Country">
+			</div>
+			<input type="submit">
+		</form>
+		<br/>
+		<div class="fixTableHead">
+			<table id="table_1" class="ws-table-all notranslate">
+				<thead>
+					<tr>
+						<th>Country</th>
+						<th>ISO Code</th>
+					</tr>
+				</thead>
+				<tbody>	
+					<tr>				
+						<td>AFGHANISTAN</td>
+						<td>AF</td>
+					<tr>
+						<td>ALBANIA</td>
+						<td>AL</td>
+					<tr>
+						<td>ALGERIA</td>
+						<td>DZ</td>
+					<tr>
+						<td>AMERICAN SAMOA</td>
+						<td>AS</td>
+					<tr>
+						<td>ANDORRA</td>
+						<td>AD</td>
+					<tr>
+						<td>ANGOLA</td>
+						<td>AO</td>
+					<tr>
+						<td>ANTARCTICA</td>
+						<td>AQ</td>
+					<tr>
+						<td>ANTIGUA AND BARBUDA</td>
+						<td>AG</td>
+					<tr>
+						<td>ARGENTINA</td>
+						<td>AR</td>
+					<tr>
+						<td>ARMENIA</td>
+						<td>AM</td>
+					<tr>
+						<td>ARUBA</td>
+						<td>AW</td>
+					<tr>
+						<td>AUSTRALIA</td>
+						<td>AU</td>
+					<tr>
+						<td>AUSTRIA</td>	
+						<td>AT</td>				
+					<tr>
+						<td>AZERBAIJAN</td>
+						<td>AZ</td>
+					</tr>
+					<tr>
+						<td>BAHAMAS</td>
+						<td>BS</td>
+					</tr>
+					<tr>
+						<td>BAHRAIN</td>
+						<td>BH</td>
+					</tr>
+					<tr>
+						<td>BANGLADESH</td>
+						<td>BD</td>
+					</tr>
+					<tr>
+						<td>BARBADOS</td>
+						<td>BB</td>
+					</tr>
+					<tr>
+						<td>BELARUS</td>
+						<td>BY</td>
+					</tr>
+					<tr>
+						<td>BELGIUM</td>
+						<td>BE</td>
+					</tr>
+					<tr>
+						<td>BELIZE</td>
+						<td>BZ</td>
+					</tr>
+					<tr>
+						<td>BENIN</td>
+						<td>BJ</td>
+					</tr>
+					<tr>
+						<td>BERMUDA</td>
+						<td>BM</td>
+					</tr>
+					<tr>
+						<td>BHUTAN</td>
+						<td>BT</td>
+					</tr>
+					<tr>
+						<td>BOLIVIA</td>
+						<td>BO</td>
+					</tr>
+					<tr>
+						<td>BOSNIA AND HERZEGOVINA</td>
+						<td>BA</td>
+					</tr>
+					<tr>
+						<td>BOTSWANA</td>
+						<td>BW</td>
+					</tr>
+					<tr>
+						<td>BOUVET ISLAND</td>
+						<td>BV</td>
+					</tr>
+					<tr>
+						<td>BRAZIL</td>
+						<td>BR</td>
+					</tr>
+					<tr>
+						<td>BRITISH INDIAN OCEAN TERRITORY</td>
+						<td>IO</td>
+					</tr>
+					<tr>
+						<td>BRUNEI DARUSSALAM</td>
+						<td>BN</td>
+					</tr>
+					<tr>
+						<td>BULGARIA</td>
+						<td>BG</td>
+					</tr>
+					<tr>
+						<td>BURKINA FASO</td>
+						<td>BF</td>
+					</tr>
+					<tr>
+						<td>BURUNDI</td>
+						<td>BI</td>
+					</tr>
+					<tr>
+						<td>CAMBODIA</td>
+						<td>KH</td>
+					</tr>
+					<tr>
+						<td>CAMEROON</td>
+						<td>CM</td>
+					</tr>
+					<tr>
+						<td>CANADA</td>
+						<td>CA</td>
+					</tr>
+					<tr>
+						<td>CAPE VERDE</td>
+						<td>CV</td>
+					</tr>
+					<tr>
+						<td>CAYMAN ISLANDS</td>
+						<td>KY</td>
+					</tr>
+					<tr>
+						<td>CENTRAL AFRICAN REPUBLIC</td>
+						<td>CF</td>
+					</tr>
+					<tr>
+						<td>CHAD</td>
+						<td>TD</td>
+					</tr>
+					<tr>
+						<td>CHILE</td>
+						<td>CL</td>
+					</tr>
+					<tr>
+						<td>CHINA</td>
+						<td>CN</td>
+					</tr>
+					<tr>
+						<td>CHRISTMAS ISLAND</td>
+						<td>CX</td>
+					</tr>
+					<tr>
+						<td>COCOS (KEELING) ISLANDS</td>
+						<td>CC</td>
+					</tr>
+					<tr>
+						<td>COLOMBIA</td>
+						<td>CO</td>
+					</tr>
+					<tr>
+						<td>COMOROS</td>
+						<td>KM</td>
+					</tr>
+					<tr>
+						<td>CONGO</td>
+						<td>CG</td>
+					</tr>
+					<tr>
+						<td>CONGO, THE DEMOCRATIC REPUBLIC OF THE</td>
+						<td>CD</td>
+					</tr>
+					<tr>
+						<td>COOK ISLANDS</td>
+						<td>CK</td>
+					</tr>
+					<tr>
+						<td>COSTA RICA</td>
+						<td>CR</td>
+					</tr>
+					<tr>
+						<td>CÔTE D'IVOIRE</td>
+						<td>CI</td>
+					</tr>
+					<tr>
+						<td>CROATIA</td>
+						<td>HR</td>
+					</tr>
+					<tr>
+						<td>CUBA</td>
+						<td>CU</td>
+					</tr>
+					<tr>
+						<td>CYPRUS</td>
+						<td>CY</td>
+					</tr>
+					<tr>
+						<td>CZECH REPUBLIC</td>
+						<td>CZ</td>
+					</tr>
+					<tr>
+						<td>DENMARK</td>
+						<td>DK</td>
+					</tr>
+					<tr>
+						<td>DJIBOUTI</td>
+						<td>DJ</td>
+					</tr>
+					<tr>
+						<td>DOMINICA</td>
+						<td>DM</td>
+					</tr>
+					<tr>
+						<td>DOMINICAN REPUBLIC</td>
+						<td>DO</td>
+					</tr>
+					<tr>
+						<td>ECUADOR</td>
+						<td>EC</td>
+					</tr>
+					<tr>
+						<td>EGYPT</td>
+						<td>EG</td>
+					</tr>
+					<tr>
+						<td>EL SALVADOR</td>
+						<td>SV</td>
+					</tr>
+					<tr>
+						<td>EQUATORIAL GUINEA</td>
+						<td>GQ</td>
+					</tr>
+					<tr>
+						<td>ERITREA</td>
+						<td>ER</td>
+					</tr>
+					<tr>
+						<td>ESTONIA</td>
+						<td>EE</td>
+					</tr>
+					<tr>
+						<td>ETHIOPIA</td>
+						<td>ET</td>
+					</tr>
+					<tr>
+						<td>FALKLAND ISLANDS (MALVINAS)</td>
+						<td>FK</td>
+					</tr>
+					<tr>
+						<td>FAROE ISLANDS</td>
+						<td>FO</td>
+					</tr>
+					<tr>
+						<td>FIJI</td>
+						<td>FJ</td>
+					</tr>
+					<tr>
+						<td>FINLAND</td>
+						<td>FI</td>
+					</tr>
+					<tr>
+						<td>FRANCE</td>
+						<td>FR</td>
+					</tr>
+					<tr>
+						<td>FRENCH GUIANA</td>
+						<td>GF</td>
+					</tr>
+					<tr>
+						<td>FRENCH POLYNESIA</td>
+						<td>PF</td>
+					</tr>
+					<tr>
+						<td>FRENCH SOUTHERN TERRITORIES</td>
+						<td>TF</td>
+					</tr>
+					<tr>
+						<td>GABON</td>
+						<td>GA</td>
+					</tr>
+					<tr>
+						<td>GAMBIA</td>
+						<td>GM</td>
+					</tr>
+					<tr>
+						<td>GEORGIA</td>
+						<td>GE</td>
+					</tr>
+					<tr>
+						<td>GERMANY</td>
+						<td>DE</td>
+					</tr>
+					<tr>
+						<td>GHANA</td>
+						<td>GH</td>
+					</tr>
+					<tr>
+						<td>GIBRALTAR</td>
+						<td>GI</td>
+					</tr>
+					<tr>
+						<td>GREECE</td>
+						<td>GR</td>
+					</tr>
+					<tr>
+						<td>GREENLAND</td>
+						<td>GL</td>
+					</tr>
+					<tr>
+						<td>GRENADA</td>
+						<td>GD</td>
+					</tr>
+					<tr>
+						<td>GUADELOUPE</td>
+						<td>GP</td>
+					</tr>
+					<tr>
+						<td>GUAM</td>
+						<td>GU</td>
+					</tr>
+					<tr>
+						<td>GUATEMALA</td>
+						<td>GT</td>
+					</tr>
+					<tr>
+						<td>GUINEA</td>
+						<td>GN</td>
+					</tr>
+					<tr>
+						<td>GUINEA-BISSAU</td>
+						<td>GW</td>
+					</tr>
+					<tr>
+						<td>GUYANA</td>
+						<td>GY</td>
+					</tr>
+					<tr>
+						<td>HAITI</td>
+						<td>HT</td>
+					</tr>
+					<tr>
+						<td>HEARD ISLAND AND MCDONALD ISLANDS</td>
+						<td>HM</td>
+					</tr>
+					<tr>
+						<td>HONDURAS</td>
+						<td>HN</td>
+					</tr>
+					<tr>
+						<td>HONG KONG</td>
+						<td>HK</td>
+					</tr>
+					<tr>
+						<td>HUNGARY</td>
+						<td>HU</td>
+					</tr>
+					<tr>
+						<td>ICELAND</td>
+						<td>IS</td>
+					</tr>
+					<tr>
+						<td>INDIA</td>
+						<td>IN</td>
+					</tr>
+					<tr>
+						<td>INDONESIA</td>
+						<td>ID</td>
+					</tr>
+					<tr>
+						<td>IRAN, ISLAMIC REPUBLIC OF</td>
+						<td>IR</td>
+					</tr>
+					<tr>
+						<td>IRAQ</td>
+						<td>IQ</td>
+					</tr>
+					<tr>
+						<td>IRELAND</td>
+						<td>IE</td>
+					</tr>
+					<tr>
+						<td>ISRAEL</td>
+						<td>IL</td>
+					</tr>
+					<tr>
+						<td>ITALY</td>
+						<td>IT</td>
+					</tr>
+					<tr>
+						<td>JAMAICA</td>
+						<td>JM</td>
+					</tr>
+					<tr>
+						<td>JAPAN</td>
+						<td>JP</td>
+					</tr>
+					<tr>
+						<td>JORDAN</td>
+						<td>JO</td>
+					</tr>
+					<tr>
+						<td>KAZAKHSTAN</td>
+						<td>KZ</td>
+					</tr>
+					<tr>
+						<td>KENYA</td>
+						<td>KE</td>
+					</tr>
+					<tr>
+						<td>KIRIBATI</td>
+						<td>KI</td>
+					</tr>
+					<tr>
+						<td>KOREA, DEMOCRATIC PEOPLE'S REPUBLIC OF</td>
+						<td>KP</td>
+					</tr>
+					<tr>
+						<td>KOREA, REPUBLIC OF</td>
+						<td>KR</td>
+					</tr>
+					<tr>
+						<td>KUWAIT</td>
+						<td>KW</td>
+					</tr>
+					<tr>
+						<td>KYRGYZSTAN</td>
+						<td>KG</td>
+					</tr>
+					<tr>
+						<td>LAO PEOPLE'S DEMOCRATIC REPUBLIC (LAOS)</td>
+						<td>LA</td>
+					</tr>
+					<tr>
+						<td>LATVIA</td>
+						<td>LV</td>
+					</tr>
+					<tr>
+						<td>LEBANON</td>
+						<td>LB</td>
+					</tr>
+					<tr>
+						<td>LESOTHO</td>
+						<td>LS</td>
+					</tr>
+					<tr>
+						<td>LIBERIA</td>
+						<td>LR</td>
+					</tr>
+					<tr>
+						<td>LIBYA, STATE OF</td>
+						<td>LY</td>
+					</tr>
+					<tr>
+						<td>LIECHTENSTEIN</td>
+						<td>LI</td>
+					</tr>
+					<tr>
+						<td>LITHUANIA</td>
+						<td>LT</td>
+					</tr>
+					<tr>
+						<td>LUXEMBOURG</td>
+						<td>LU</td>
+					</tr>
+					<tr>
+						<td>MACAO</td>
+						<td>MO</td>
+					</tr>
+					<tr>
+						<td>MACEDONIA, THE FORMER YUGOSLAV REPUBLIC OF</td>
+						<td>MK</td>
+					</tr>
+					<tr>
+						<td>MADAGASCAR</td>
+						<td>MG</td>
+					</tr>
+					<tr>
+						<td>MALAWI</td>
+						<td>MW</td>
+					</tr>
+					<tr>
+						<td>MALAYSIA</td>
+						<td>MY</td>
+					</tr>
+					<tr>
+						<td>MALDIVES</td>
+						<td>MV</td>
+					</tr>
+					<tr>
+						<td>MALI</td>
+						<td>ML</td>
+					</tr>
+					<tr>
+						<td>MALTA</td>
+						<td>MT</td>
+					</tr>
+					<tr>
+						<td>MARSHALL ISLANDS</td>
+						<td>MH</td>
+					</tr>
+					<tr>
+						<td>MARTINIQUE</td>
+						<td>MQ</td>
+					</tr>
+					<tr>
+						<td>MAURITANIA</td>
+						<td>MR</td>
+					</tr>
+					<tr>
+						<td>MAURITIUS</td>
+						<td>MU</td>
+					</tr>
+					<tr>
+						<td>MAYOTTE</td>
+						<td>YT</td>
+					</tr>
+					<tr>
+						<td>MEXICO</td>
+						<td>MX</td>
+					</tr>
+					<tr>
+						<td>MICRONESIA, FEDERATED STATES OF</td>
+						<td>FM</td>
+					</tr>
+					<tr>
+						<td>MOLDOVA, REPUBLIC OF</td>
+						<td>MD</td>
+					</tr>
+					<tr>
+						<td>MONACO</td>
+						<td>MC</td>
+					</tr>
+					<tr>
+						<td>MONGOLIA</td>
+						<td>MN</td>
+					</tr>
+					<tr>
+						<td>MONTENEGRO</td>
+						<td>ME</td>
+					</tr>
+					<tr>
+						<td>MONTSERRAT</td>
+						<td>MS</td>
+					</tr>
+					<tr>
+						<td>MOROCCO</td>
+						<td>MA</td>
+					</tr>
+					<tr>
+						<td>MOZAMBIQUE</td>
+						<td>MZ</td>
+					</tr>
+					<tr>
+						<td>MYANMAR</td>
+						<td>MM</td>
+					</tr>
+					<tr>
+						<td>NAMIBIA</td>
+						<td>NA</td>
+					</tr>
+					<tr>
+						<td>NAURU</td>
+						<td>NR</td>
+					</tr>
+					<tr>
+						<td>NEPAL, FEDERAL DEMOCRATIC REPUBLIC OF</td>
+						<td>NP</td>
+					</tr>
+					<tr>
+						<td>NETHERLANDS</td>
+						<td>NL</td>
+					</tr>
+					<tr>
+						<td>NETHERLANDS ANTILLES</td>
+						<td>AN</td>
+					</tr>
+					<tr>
+						<td>NEW CALEDONIA</td>
+						<td>NC</td>
+					</tr>
+					<tr>
+						<td>NEW ZEALAND</td>
+						<td>NZ</td>
+					</tr>
+					<tr>
+						<td>NICARAGUA</td>
+						<td>NI</td>
+					</tr>
+					<tr>
+						<td>NIGER</td>
+						<td>NE</td>
+					</tr>
+					<tr>
+						<td>NIGERIA</td>
+						<td>NG</td>
+					</tr>
+					<tr>
+						<td>NIUE</td>
+						<td>NU</td>
+					</tr>
+					<tr>
+						<td>NORFOLK ISLAND</td>
+						<td>NF</td>
+					</tr>
+					<tr>
+						<td>NORTHERN MARIANA ISLANDS</td>
+						<td>MP</td>
+					</tr>
+					<tr>
+						<td>NORWAY</td>
+						<td>NO</td>
+					</tr>
+					<tr>
+						<td>OMAN</td>
+						<td>OM</td>
+					</tr>
+					<tr>
+						<td>PAKISTAN</td>
+						<td>PK</td>
+					</tr>
+					<tr>
+						<td>PALAU</td>
+						<td>PW</td>
+					</tr>
+					<tr>
+						<td>PALESTINE, STATE OF</td>
+						<td>PS</td>
+					</tr>
+					<tr>
+						<td>PANAMA</td>
+						<td>PA</td>
+					</tr>
+					<tr>
+						<td>PAPUA NEW GUINEA</td>
+						<td>PG</td>
+					</tr>
+					<tr>
+						<td>PARAGUAY</td>
+						<td>PY</td>
+					</tr>
+					<tr>
+						<td>PERU</td>
+						<td>PE</td>
+					</tr>
+					<tr>
+						<td>PHILIPPINES</td>
+						<td>PH</td>
+					</tr>
+					<tr>
+						<td>PITCAIRN</td>
+						<td>PN</td>
+					</tr>
+					<tr>
+						<td>POLAND</td>
+						<td>PL</td>
+					</tr>
+					<tr>
+						<td>PORTUGAL</td>
+						<td>PT</td>
+					</tr>
+					<tr>
+						<td>PUERTO RICO</td>
+						<td>PR</td>
+					</tr>
+					<tr>
+						<td>QATAR</td>
+						<td>QA</td>
+					</tr>
+					<tr>
+						<td>RÉUNION</td>
+						<td>RE</td>
+					</tr>
+					<tr>
+						<td>ROMANIA</td>
+						<td>RO</td>
+					</tr>
+					<tr>
+						<td>RUSSIAN FEDERATION</td>
+						<td>RU</td>
+					</tr>
+					<tr>
+						<td>RWANDA</td>
+						<td>RW</td>
+					</tr>
+					<tr>
+						<td>SAINT HELENA</td>
+						<td>SH</td>
+					</tr>
+					<tr>
+						<td>SAINT KITTS AND NEVIS</td>
+						<td>KN</td>
+					</tr>
+					<tr>
+						<td>SAINT LUCIA</td>
+						<td>LC</td>
+					</tr>
+					<tr>
+						<td>SAINT PIERRE AND MIQUELON</td>
+						<td>PM</td>
+					</tr>
+					<tr>
+						<td>SAINT VINCENT AND THE GRENADINES</td>
+						<td>VC</td>
+					</tr>
+					<tr>
+						<td>SAMOA</td>
+						<td>WS</td>
+					</tr>
+					<tr>
+						<td>SAN MARINO</td>
+						<td>SM</td>
+					</tr>
+					<tr>
+						<td>SAO TOME AND PRINCIPE</td>
+						<td>ST</td>
+					</tr>
+					<tr>
+						<td>SAUDI ARABIA</td>
+						<td>SA</td>
+					</tr>
+					<tr>
+						<td>SENEGAL</td>
+						<td>SN</td>
+					</tr>
+					<tr>
+						<td>SERBIA</td>
+						<td>RS</td>
+					</tr>
+					<tr>
+						<td>SEYCHELLES</td>
+						<td>SC</td>
+					</tr>
+					<tr>
+						<td>SIERRA LEONE</td>
+						<td>SL</td>
+					</tr>
+					<tr>
+						<td>SINGAPORE</td>
+						<td>SG</td>
+					</tr>
+					<tr>
+						<td>SLOVAKIA</td>
+						<td>SK</td>
+					</tr>
+					<tr>
+						<td>SLOVENIA</td>
+						<td>SI</td>
+					</tr>
+					<tr>
+						<td>SOLOMON ISLANDS</td>
+						<td>SB</td>
+					</tr>
+					<tr>
+						<td>SOMALIA</td>
+						<td>SO</td>
+					</tr>
+					<tr>
+						<td>SOUTH AFRICA</td>
+						<td>ZA</td>
+					</tr>
+					<tr>
+						<td>SOUTH GEORGIA AND THE SOUTH SANDWICH ISLANDS</td>
+						<td>GS</td>
+					</tr>
+					<tr>
+						<td>SOUTH SUDAN</td>
+						<td>SS</td>
+					</tr>
+					<tr>
+						<td>SPAIN</td>
+						<td>ES</td>
+					</tr>
+					<tr>
+						<td>SRI LANKA</td>
+						<td>LK</td>
+					</tr>
+					<tr>
+						<td>SUDAN</td>
+						<td>SD</td>
+					</tr>
+					<tr>
+						<td>SURINAME</td>
+						<td>SR</td>
+					</tr>
+					<tr>
+						<td>SVALBARD AND JAN MAYEN</td>
+						<td>SJ</td>
+					</tr>
+					<tr>
+						<td>SWAZILAND</td>
+						<td>SZ</td>
+					</tr>
+					<tr>
+						<td>SWEDEN</td>
+						<td>SE</td>
+					</tr>
+					<tr>
+						<td>SWITZERLAND</td>
+						<td>CH</td>
+					</tr>
+					<tr>
+						<td>SYRIAN ARAB REPUBLIC</td>
+						<td>SY</td>
+					</tr>
+					<tr>
+						<td>TAIWAN</td>
+						<td>TW</td>
+					</tr>
+					<tr>
+						<td>TAJIKISTAN</td>
+						<td>TJ</td>
+					</tr>
+					<tr>
+						<td>TANZANIA, UNITED REPUBLIC OF</td>
+						<td>TZ</td>
+					</tr>
+					<tr>
+						<td>THAILAND</td>
+						<td>TH</td>
+					</tr>
+					<tr>
+						<td>TIMOR-LESTE</td>
+						<td>TL</td>
+					</tr>
+					<tr>
+						<td>TOGO</td>
+						<td>TG</td>
+					</tr>
+					<tr>
+						<td>TOKELAU</td>
+						<td>TK</td>
+					</tr>
+					<tr>
+						<td>TONGA</td>
+						<td>TO</td>
+					</tr>
+					<tr>
+						<td>TRINIDAD AND TOBAGO</td>
+						<td>TT</td>
+					</tr>
+					<tr>
+						<td>TUNISIA</td>
+						<td>TN</td>
+					</tr>
+					<tr>
+						<td>TURKEY</td>
+						<td>TR</td>
+					</tr>
+					<tr>
+						<td>TURKMENISTAN</td>
+						<td>TM</td>
+					</tr>
+					<tr>
+						<td>TURKS AND CAICOS ISLANDS</td>
+						<td>TC</td>
+					</tr>
+					<tr>
+						<td>TUVALU</td>
+						<td>TV</td>
+					</tr>
+					<tr>
+						<td>UGANDA</td>
+						<td>UG</td>
+					</tr>
+					<tr>
+						<td>UKRAINE</td>
+						<td>UA</td>
+					</tr>
+					<tr>
+						<td>UNITED ARAB EMIRATES</td>
+						<td>AE</td>
+					</tr>
+					<tr>
+						<td>UNITED KINGDOM</td>
+						<td>GB</td>
+					</tr>
+					<tr>
+						<td>UNITED STATES</td>
+						<td>US</td>
+					</tr>
+					<tr>
+						<td>UNITED STATES MINOR OUTLYING ISLANDS</td>
+						<td>UM</td>
+					</tr>
+					<tr>
+						<td>URUGUAY</td>
+						<td>UY</td>
+					</tr>
+					<tr>
+						<td>UZBEKISTAN</td>
+						<td>UZ</td>
+					</tr>
+					<tr>
+						<td>VANUATU</td>
+						<td>VU</td>
+					</tr>
+					<tr>
+						<td>VENEZUELA</td>
+						<td>VE</td>
+					</tr>
+					<tr>
+						<td>VIET NAM</td>
+						<td>VN</td>
+					</tr>
+					<tr>
+						<td>VIRGIN ISLANDS, BRITISH</td>
+						<td>VG</td>
+					</tr>
+					<tr>
+						<td>VIRGIN ISLANDS, U.S.</td>
+						<td>VI</td>
+					</tr>
+					<tr>
+						<td>WALLIS AND FUTUNA</td>
+						<td>WF</td>
+					</tr>
+					<tr>
+						<td>WESTERN SAHARA</td>
+						<td>EH</td>
+					</tr>
+					<tr>
+						<td>YEMEN</td>
+						<td>YE</td>
+					</tr>
+					<tr>
+						<td>ZAMBIA</td>
+						<td>ZM</td>
+					</tr>
+					<tr>
+						<td>ZIMBABWE</td>
+						<td>ZW</td>
+					</tr>
+				</tbody>
+			</table>		
+		</div>	
+		<script>
+			function autocomplete(inp, arr) {
+				/*the autocomplete function takes two arguments,
+				the text field element and an array of possible autocompleted values:*/
+				var currentFocus;
+				/*execute a function when someone writes in the text field:*/
+				inp.addEventListener("input", function(e) {
+					var a, b, i, val = this.value;
+					
+					/*close any already open lists of autocompleted values*/
+					closeAllLists();
+					
+					if (!val) { return false;}
+					currentFocus = -1;
+					/*create a DIV element that will contain the items (values):*/
+					a = document.createElement("DIV");
+					a.setAttribute("id", this.id + "autocomplete-list");
+					a.setAttribute("class", "autocomplete-items");
+					/*append the DIV element as a child of the autocomplete container:*/
+					this.parentNode.appendChild(a);
+					/*for each item in the array...*/
+					for (i = 0; i < arr.length; i++) {
+						/*check if the item starts with the same letters as the text field value:*/
+						if (arr[i].substr(0, val.length).toUpperCase() == val.toUpperCase()) {
+							/*create a DIV element for each matching element:*/
+							b = document.createElement("DIV");
+							/*make the matching letters bold:*/
+							b.innerHTML = "<strong>" + arr[i].substr(0, val.length) + "</strong>";
+							b.innerHTML += arr[i].substr(val.length);
+							/*insert a input field that will hold the current array item's value:*/
+							b.innerHTML += "<input type='hidden' value='" + arr[i] + "'>";
+							/*execute a function when someone clicks on the item value (DIV element):*/
+							b.addEventListener("click", function(e) {
+								/*insert the value for the autocomplete text field:*/
+								inp.value = this.getElementsByTagName("input")[0].value;
+								/*close the list of autocompleted values,
+								(or any other open lists of autocompleted values:*/
+								closeAllLists();
+							});
+							a.appendChild(b);
+						}
+					}
+				});
+				
+				/*execute a function presses a key on the keyboard:*/
+				inp.addEventListener("keydown", function(e) {
+					var x = document.getElementById(this.id + "autocomplete-list");
+					if (x) x = x.getElementsByTagName("div");
+					if (e.keyCode == 40) {
+						/*If the arrow DOWN key is pressed,
+						increase the currentFocus variable:*/
+						currentFocus++;
+						/*and and make the current item more visible:*/
+						addActive(x);
+					} else if (e.keyCode == 38) { //up
+						/*If the arrow UP key is pressed,
+						decrease the currentFocus variable:*/
+						currentFocus--;
+						/*and and make the current item more visible:*/
+						addActive(x);
+					} else if (e.keyCode == 13) {
+						/*If the ENTER key is pressed, prevent the form from being submitted,*/
+						e.preventDefault();
+						if (currentFocus > -1) {
+							/*and simulate a click on the "active" item:*/
+							if (x) x[currentFocus].click();
+						}
+					}
+				});
+				
+				function addActive(x) {
+					/*a function to classify an item as "active":*/
+					if (!x) return false;
+					/*start by removing the "active" class on all items:*/
+					removeActive(x);
+					if (currentFocus >= x.length) currentFocus = 0;
+					if (currentFocus < 0) currentFocus = (x.length - 1);
+					/*add class "autocomplete-active":*/
+					x[currentFocus].classList.add("autocomplete-active");
+				}
+				
+				function removeActive(x) {
+					/*a function to remove the "active" class from all autocomplete items:*/
+					for (var i = 0; i < x.length; i++) {
+						x[i].classList.remove("autocomplete-active");
+					}
+				}
+				
+				function closeAllLists(elmnt) {
+					/*close all autocomplete lists in the document,
+					except the one passed as an argument:*/
+					var x = document.getElementsByClassName("autocomplete-items");
+					for (var i = 0; i < x.length; i++) {
+						if (elmnt != x[i] && elmnt != inp) {
+							x[i].parentNode.removeChild(x[i]);
+						}
+					}
+				}
+				
+				/*execute a function when someone clicks in the document:*/
+				document.addEventListener("click", function (e) {
+					closeAllLists(e.target);
+				});
+			}
+
+			/*An array containing all the country names in the world:*/
+			var countries = ["Afghanistan","Albania","Algeria","American Samoa","Andorra","Angola","Antarctica","Antigua And Barbuda","Argentina","Armenia","Aruba","Australia","Austria","Azerbaijan","Bahamas","Bahrain","Bangladesh","Barbados","Belarus","Belgium","Belize","Benin","Bermuda","Bhutan","Bolivia","Bosnia And Herzegovina","Botswana","Bouvet Island","Brazil","British Indian Ocean Territory","Brunei Darussalam","Bulgaria","Burkina Faso","Burundi","Cambodia","Cameroon","Canada","Cape Verde","Cayman Islands","Central African Republic","Chad","Chile","China","Christmas Island","Cocos (Keeling) Islands","Colombia","Comoros","Congo","Congo, The Democratic Republic Of The","Cook Islands","Costa Rica","Côte D'ivoire","Croatia","Cuba","Cyprus","Czech Republic","Denmark","Djibouti","Dominica","Dominican Republic","Ecuador","Egypt","El Salvador","Equatorial Guinea","Eritrea","Estonia","Ethiopia","Falkland Islands (Malvinas)","Faroe Islands","Fiji","Finland","France","French Guiana","French Polynesia","French Southern Territories","Gabon","Gambia","Georgia","Germany","Ghana","Gibraltar","Greece","Greenland","Grenada","Guadeloupe","Guam","Guatemala","Guinea","Guinea-Bissau","Guyana","Haiti","Heard Island And Mcdonald Islands","Honduras","Hong Kong","Hungary","Iceland","India","Indonesia","Iran, Islamic Republic Of","Iraq","Ireland","Israel","Italy","Jamaica","Japan","Jordan","Kazakhstan","Kenya","Kiribati","Korea, Democratic People's Republic Of","Korea, Republic Of","Kuwait","Kyrgyzstan","Lao People's Democratic Republic (Laos)","Latvia","Lebanon","Lesotho","Liberia","Libya, State Of","Liechtenstein","Lithuania","Luxembourg","Macao","Macedonia, The Former Yugoslav Republic Of","Madagascar","Malawi","Malaysia","Maldives","Mali","Malta","Marshall Islands","Martinique","Mauritania","Mauritius","Mayotte","Mexico","Micronesia, Federated States Of","Moldova, Republic Of","Monaco","Mongolia","Montenegro","Montserrat","Morocco","Mozambique","Myanmar","Namibia","Nauru","Nepal, Federal Democratic Republic Of","Netherlands","Netherlands Antilles","New Caledonia","New Zealand","Nicaragua","Niger","Nigeria","Niue","Norfolk Island","Northern Mariana Islands","Norway","Oman","Pakistan","Palau","Palestine, State Of","Panama","Papua New Guinea","Paraguay","Peru","Philippines","Pitcairn","Poland","Portugal","Puerto Rico","Qatar","Réunion","Romania","Russian Federation","Rwanda","Saint Helena","Saint Kitts And Nevis","Saint Lucia","Saint Pierre And Miquelon","Saint Vincent And The Grenadines","Samoa","San Marino","Sao Tome And Principe","Saudi Arabia","Senegal","Serbia","Seychelles","Sierra Leone","Singapore","Slovakia","Slovenia","Solomon Islands","Somalia","South Africa","South Georgia And The South Sandwich Islands","South Sudan","Spain","Sri Lanka","Sudan","Suriname","Svalbard And Jan Mayen","Swaziland","Sweden","Switzerland","Syrian Arab Republic","Taiwan","Tajikistan","Tanzania, United Republic Of","Thailand","Timor-Leste","Togo","Tokelau","Tonga","Trinidad And Tobago","Tunisia","Turkey","Turkmenistan","Turks And Caicos Islands","Tuvalu","Uganda","Ukraine","United Arab Emirates","United Kingdom","United States","United States Minor Outlying Islands","Uruguay","Uzbekistan","Vanuatu","Venezuela","Viet Nam","Virgin Islands, British","Virgin Islands, U.S.","Wallis And Futuna","Western Sahara","Yemen","Zambia","Zimbabwe"];
+			/*initiate the autocomplete function on the "input_1" element, and pass along the countries array as possible autocomplete values:*/
+			autocomplete(document.getElementById("input_1"), countries);
+		</script>
+	</body>
+</html>

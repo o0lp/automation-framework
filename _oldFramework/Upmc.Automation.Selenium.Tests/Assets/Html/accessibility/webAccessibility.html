@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+		<style>
+			.bad {
+				background-color: #400064;
+			}
+
+			div {
+				font-family: sans-serif;
+				text-align: center;
+				font-size: 2rem;
+				font-weight: bold;
+				width: 250px;
+				padding: 30px;
+				border-radius: 20px;
+				box-shadow: 4px 4px 4px black;
+			}
+			
+			fieldset {
+				background-color: #eeeeee;
+				display: block;
+			}
+			
+			.good {
+				background-color: #5a80a9;
+			}
+
+			legend {
+				background-color: gray;
+				color: white;
+				padding: 5px 10px;
+			}
+
+			input {
+				margin: 2px;
+			}
+		</style>
+		<title>Web Accessibility Attributes</title>		
+	</head>
+	<body>
+		<h1 style="color:green">legends and fieldset</h1>
+		<p>Groups of form controls, like checkboxes and radio buttons often require a higher level of "label" 
+				in addition to the &lt;label&gt;. This high level "label" is made with &lt;fieldset&gt; and &lt;legend&gt;.</p>
+
+		<form action="https://www.w3schools.com/action_page.php">
+			<fieldset>
+				<legend>Personal Data:</legend>
+				<label for="fname">First name:</label>
+			   <input type="text" id="fname" name="fname"><br><br>
+			   <label for="lname">Last name:</label>
+			   <input type="text" id="lname" name="lname"><br><br>
+			   <label for="birthday">Birthday:</label>&nbsp;&nbsp;
+			   <input id="birthday" name="birthday" type="date"><br><br>
+				<label for="email">Email: <span class="mandatory">*</span></label>&nbsp;&nbsp;
+				<input id="email" name="email" placeholder="youraddress@somedomain.com" required aria-required="true" type="email" required=""><br><br>
+				<input type="submit" value="Submit">				
+			</fieldset>
+		</form>
+		<div style="margin:0 auto;">
+			<h2 style="color:green">aria-label</h2>
+			
+			<input aria-label="Enter search term" placeholder="Enter search term" type="text"/>&nbsp;
+			<input aria-label="Your name"name="name" placeholder="What is your name?" type="text"/>&nbsp;
+			
+			<button aria-label="opens a new window" value="open"> open </button>&nbsp;
+			
+			<button aria-label="Close">
+				<svg
+					aria-hidden="true"
+					focusable="false"
+					width="22"
+					height="20" >
+					<path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/>
+				</svg>
+			</button>
+		</div>			
+		<br/>
+		<h3 style="color:green">Color Contrast</h3>
+		<div style="background-color: rgba(255, 0, 0, 0.3);"> 
+			<div class="good">Good contrast</div>
+			<br/>
+			<div class="bad">Bad contrast</div>
+		</div>		
+		<div role="img" aria-label="Description of the overall image">
+			<img src="../images/pic_trulli.jpg" alt="Trulli" width="300" height="133">
+		</div>
+		<nav aria-labelledby="related-content">
+			<h3 id="related-content" class="css-1e6wxqd ewys2cv0">Related Content</h3>
+			<ul>
+				<li><a href="#" class="css-v9vcu5 e11urx661">Another article</a></li>
+				<li><a href="#" class="css-v9vcu5 e11urx661">A similar story</a></li>
+			</ul>
+		</nav>		
+	</body>
+</html>

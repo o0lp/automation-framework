@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+		<title>Scroll 5</title>
+	</head>
+	<body>
+		<script>
+			function dump(text) {
+			  document.getElementById('clicked').innerHTML = text;
+			}
+		</script>
+		<div style='overflow: scroll; width: 150px; height: 200px; background-color: yellow' id="outer">
+			<div style="width: 150px; height: 5000px; background-color: red;" onclick="dump('clicked')" id="inner">
+			</div>
+		</div>
+		<div>
+			Clicked: <span id='clicked'/>
+		</div>
+	</body>
+</html>

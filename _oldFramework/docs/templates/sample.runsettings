@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Sample runsettings. Copy next to your test project, replace %{...}% tokens (or supply real values
+     from your pipeline/secret store) and never commit real credentials.
+     Full parameter list: settings.runsettings at the repository root. -->
+<RunSettings>
+  <MSTest>
+    <CaptureTraceOutput>true</CaptureTraceOutput>
+  </MSTest>
+  <Playwright>
+    <BrowserName>chromium</BrowserName>
+    <LaunchOptions>
+      <Headless>false</Headless>
+      <Channel>msedge</Channel>
+    </LaunchOptions>
+  </Playwright>
+  <TestRunParameters>
+    <Parameter name="URL" value="%{URL}%" />
+    <Parameter name="MICROSOFT_ONLINE_LOGIN_URL" value="%{MICROSOFT_ONLINE_LOGIN_URL}%" />
+    <Parameter name="MS_TEST_USER" value="%{MS_TEST_USER}%" />
+    <Parameter name="MS_TEST_AD_USER" value="%{MS_TEST_AD_USER}%" />
+    <Parameter name="MS_TEST_AD_USER_PASSWORD" value="%{MS-TEST-AD-USER-PASSWORD}%" />
+    <Parameter name="AUTOMATION_ENVIRONMENT_NAME" value="%{AUTOMATION_ENVIRONMENT_NAME}%" />
+
+    <!-- Playwright behavior (all optional) -->
+    <Parameter name="SHARE_BROWSER" value="true" />
+    <Parameter name="TRACE_MODE" value="retain-on-failure" />
+    <Parameter name="AUTH_STATE_TTL_MINUTES" value="30" />
+    <Parameter name="AUTH_STATE_PERSIST" value="false" />
+    <Parameter name="PRELOADER_SELECTOR" value="div.loading-screen" />
+    <Parameter name="PRELOADER_APPEARANCE_TIMEOUT_SECONDS" value="30" />
+
+    <!-- Selenium (only when using the Selenium adapter) -->
+    <Parameter name="SELENIUM_BROWSER_TYPE" value="Chrome" />
+    <Parameter name="SELENIUM_HEADLESS" value="false" />
+    <Parameter name="SELENIUM_CAPTURE_SCREENSHOTS" value="true" />
+  </TestRunParameters>
+</RunSettings>

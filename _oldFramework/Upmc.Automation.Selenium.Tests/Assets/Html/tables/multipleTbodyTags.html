@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<title>Multiple Tbody Elements</title>
+		<style>
+			table {
+				width: 50%;
+            border-collapse: collapse;
+			}
+			tr:nth-child(even) {
+				background-color: #f2f2f2
+			}
+			th,td {
+            padding: 10px;
+            text-align: left;
+            border: 1px solid black;				
+			}
+			thead {
+            background-color: #acaaaa;
+			}			
+			.section-header {
+            background-color: #e2e2e2;
+				font-weight: bold;
+			}
+		</style>
+	</head>
+	<body>
+		<table>
+			<thead>
+				<tr>
+					<th>Roll No</th>
+					<th>Name</th>
+					<th>Age</th>
+				</tr>
+			</thead>
+			<tbody id="tbody_1">
+				<tr class="section-header">
+					<td colspan="3">Section 1</td>
+				</tr>
+				<tr>
+					<td>1011</td>
+					<td>Oleta Okuneva</td>
+					<td>17</td>
+				</tr>
+				<tr>
+					<td>1012</td>
+					<td>Rahul Mehta</td>
+					<td>16</td>
+				</tr>
+			</tbody>
+			<tbody id="tbody_2">
+				<tr class="section-header">
+					<td colspan="3">Section 2</td>
+				</tr>
+				<tr>
+					<td>1013</td>
+					<td>Rajesh Koothrappali</td>
+					<td>16</td>
+				</tr>
+				<tr>
+					<td>1014</td>
+					<td>Danial Swaniawski</td>
+					<td>17</td>
+				</tr>
+			</tbody>
+			<tbody id="tbody_3">
+				<tr class="section-header">
+					<td colspan="3">Section 3</td>
+				</tr>
+				<tr>
+					<td>1015</td>
+					<td>Nicholaus Cooper</td>
+					<td>16</td>
+				</tr>
+				<tr>
+					<td>1016</td>
+					<td>Fernando Leffler</td>
+					<td>17</td>
+				</tr>
+			</tbody>
+		</table>
+	</body>
+</html>

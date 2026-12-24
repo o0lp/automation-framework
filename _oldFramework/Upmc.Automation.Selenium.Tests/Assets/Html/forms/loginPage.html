@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width" />
+		<link href="../css/app.css" rel="stylesheet">
+		<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.1/css/fontawesome.min.css" rel="stylesheet"/>
+		<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+		<script src="https://ajax.googleapis.com/ajax/libs/jqueryui/1.14.0/jquery-ui.min.js"></script>
+		<script>
+			$(document).foundation();
+		</script>
+		<title>Login Page</title>
+	</head>
+	<body>
+		<div class="row">
+			<div id="flash-messages" class="large-12 columns">
+      
+        
+      
+        
+      
+        
+      
+			</div>
+		</div>
+		<div class="row">
+			<div id="content" class="large-12 columns">
+				<div class="example">
+					<h2>Login Page</h2>
+					<h4 class="subheader">This is where you can log into the secure area. Enter <em>tomsmith</em> for the username and <em>SuperSecretPassword!</em> for the password. If the information is wrong you should see error messages.</h4>
+					<form name="login" id="login" action="https://the-internet.herokuapp.com/authenticate" method="post">
+						<div class="row">
+							<div class="large-6 small-12 columns">
+								<label for="username">Username</label>
+								<input id="username" name="username" type="text"/>
+							</div>
+						</div>
+						<div class="row">
+							<div class="large-6 small-12 columns">
+								<label for="password">Password</label>
+								<input id="password" name="password" type="password" />
+							</div>
+						</div>
+						<button class="radius" type="submit"><i class="fa fa-2x fa-sign-in"> Login</i></button>						
+					</form>
+				</div>
+			</div>
+		</div>
+		<div id='page-footer' class="row">
+			<div class="large-4 large-centered columns">
+				<hr>
+				<div style="text-align: center;">Powered by UPMC Automation</div>
+			</div>
+		</div>
+	</body>
+</html>

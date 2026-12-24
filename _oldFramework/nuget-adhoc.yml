@@ -1,0 +1,50 @@
+# ==============================================
+# This YAML pipeline will run adhoc NuGet related tests.
+name: $(Build.BuildId) - $(Date:yyyyMMdd)$(Rev:.r)
+appendCommitMessageToRunName: false
+
+# ==============================================
+pool:
+  vmImage: windows-latest
+
+# ==============================================
+trigger: none
+
+# ==============================================
+resources:
+  repositories:
+    - repository: Shared_Templates
+      type: git
+      name: AE-Shared-YAML-Templates
+
+# ==============================================
+parameters:
+# Test category to filter which adhoc tests to run.
+- name: testFilterList
+  displayName: "Test Filters (replace as applicable, e.g. 'Framework', 'Selenium'):"
+  type: object # Use object to pass lists to templates
+  default: [ 'MemberSite', 'Smoke' ]
+
+# ==============================================
+extends:
+  template: pipelines/nuget-testing-pipeline.yml@Shared_Templates
+  parameters:
+    buildParameters:
+      buildConfiguration: debug
+      artifactName: Utilities
+      nuGetVersion: 5.x.x
+      dotNetVersion: 10.x
+
+    testJobs:
+    - name: adhoc_tests
+      ${{ if gt(length(parameters.testFilterList), 0) }}:
+        testFilterCriteria: "TestCategory=${{ join('&TestCategory=', parameters.testFilterList) }}"
+        testRunTitle: "${{ join('& ', parameters.testFilterList) }} Tests"
+      ${{ else }}:
+        testFilterCriteria: 'TestCategory="${{ parameters.testFilterList[0] }}"'
+        testRunTitle: '${{ parameters.testFilterList[0] }} Tests'
+      poolName: $(poolName)
+      rerunMaxAttempts: 0
+      variableTemplates:
+      - name: defaults
+        template: templates/variables/defaults.yml@self

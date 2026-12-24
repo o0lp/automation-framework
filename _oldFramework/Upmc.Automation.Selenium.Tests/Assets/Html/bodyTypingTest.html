@@ -1,0 +1,48 @@
+<?xml version="1.0"?>
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+	<head>
+		<style>
+			html { font-size: 1vw; background-color: MediumSeaGreen; color: white; padding: 1em; }
+		</style>
+		<script type="text/javascript">
+			function appendMessage(message) {
+				document.getElementById('result').innerHTML += message + " ";
+			}
+			
+			function appendMessageFromBody(message) {
+				document.getElementById('body_result').innerHTML += message + " ";
+			}
+			
+			function setKeyDownEventListener() {
+				window.addEventListener("keydown", function(event) { 
+					appendMessageFromBody(event.key) 
+				})
+			}			
+		</script>
+		<title>Entering Text Into Body</title>
+	</head>
+	<body onload="setKeyDownEventListener()">
+		<h1>Event Listeners</h1>		
+		<!-- Textbox - to confuse some browsers. -->
+		<form action="resultPage.html" id="on-form">
+			<label for="intext">Type Stuff: </label>
+			<input id="intext"
+				onfocus="appendMessage('focus')"
+				onkeydown="appendMessage('keydown')"
+				onkeypress="appendMessage('keypress')"
+				onkeyup="appendMessage('keyup')"
+				onblur="appendMessage('blur')"
+				onchange="appendMessage('change')"
+				type="text"
+				size="70"/>
+		</form>
+		
+		<div id="body_result">
+			&nbsp;
+		</div>
+		
+		<div id="result">
+			&nbsp;
+		</div>
+	</body>
+</html>	

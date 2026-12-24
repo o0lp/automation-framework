@@ -1,0 +1,42 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <HasRuntimeOutput>true</HasRuntimeOutput>
+    <NoWarn>$(NoWarn);CA1822,CA2100,MSTEST0001,MSTEST0016,NU1507</NoWarn>
+    <PackageId>Upmc.Automation.Domain</PackageId>
+    <Authors>UPMC</Authors>
+    <Description>Automation Base Framework</Description>
+    <Version>1.6.1</Version>
+    <RootNamespace>Upmc.Automation.Domain</RootNamespace>
+  </PropertyGroup>
+  <PropertyGroup>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <WarningsAsErrors>1591</WarningsAsErrors>
+  </PropertyGroup>
+  <ItemGroup>
+    <None Remove="Upmc.Automation.Domain.0.0.1.nupkg" />
+    <None Remove="Upmc.Automation.Domain.nuspec" />
+  </ItemGroup>
+  <ItemGroup>
+	  <PackageReference Include="AwesomeAssertions" />
+	  <PackageReference Include="Bogus" />
+	  <PackageReference Include="ExcelDataReader" />
+	  <PackageReference Include="ExcelDataReader.DataSet" />
+	  <PackageReference Include="Microsoft.Bcl.Cryptography" />
+	  <PackageReference Include="Microsoft.Data.SqlClient.Extensions.Azure" />
+	  <PackageReference Include="Microsoft.Identity.Web" />
+	  <PackageReference Include="Microsoft.Extensions.Caching.Memory" />
+		<PackageReference Include="Microsoft.Data.SqlClient" />
+    <PackageReference Include="morelinq" />
+    <PackageReference Include="MSTest.TestFramework" />
+    <PackageReference Include="Newtonsoft.Json" />
+	  <PackageReference Include="Lorem.Universal.NET" />
+	  <PackageReference Include="Microsoft.AspNetCore.JsonPatch" />
+    <PackageReference Include="Microsoft.AspNetCore.WebUtilities" />
+    <PackageReference Include="Otp.NET" />
+    <PackageReference Include="ServiceStack" />
+	  <PackageReference Include="System.Management" />
+	  <PackageReference Include="System.Security.Cryptography.Xml" />
+    <PackageReference Include="Ulid.SystemTextJson" />
+  </ItemGroup>
+</Project>

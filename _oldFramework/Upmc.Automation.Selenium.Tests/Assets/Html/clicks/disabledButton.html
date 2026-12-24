@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+      <meta http-equiv="Content-Type" content="text/html, charset=utf-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">		  
+      <meta content="follow,index" name="robots">
+		<title>Disabled submit button on form</title>
+	</head>
+	<body>
+		<h1>Form with disabled Submit button</h1>
+		<form id="form_1" action='../availablePagestable.html'>
+			<label for="fname">First Name: </label>
+			<input id="fname" name="fname" type="text" >
+			<br><br/>
+			<label for="lname">Last Name: </label>
+			<input id="lname" name="lname" type="text" >
+			<br><br/>
+			<button id="btn_1" name="submit" type="submit" value="Submit" disabled>Submit</button>
+		</form>
+		<p>Click the "Submit" button and the form-data will be sent to a page on the server called "action_page.php".</p>
+		<script>
+			let btnSend = document.getElementById('btn_1');
+			let inputs = document.querySelectorAll('input');
+			let inputValidator = {
+			  "fname": false,
+			  "lname": false
+			}
+
+			inputs.forEach((input) => {
+				input.addEventListener('input', () => {
+					let name = event.target.getAttribute('name');
+				 
+					if (event.target.value.length > 0) {
+						inputValidator[name] = true;
+					} else {
+						inputValidator[name] = false;
+					};
+
+					let allTrue = Object.keys(inputValidator).every((item) => {
+						return inputValidator[item] === true
+					});
+
+					if (allTrue) {
+						btnSend.disabled = false;
+					} else {
+						btnSend.disabled = true;
+					}
+				})
+			})
+		</script>
+	</body>
+</html>

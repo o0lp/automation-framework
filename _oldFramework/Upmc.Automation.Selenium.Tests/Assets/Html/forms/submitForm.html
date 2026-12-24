@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8">
+		<meta http-equiv="X-UA-Compatible" content="ie=edge">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"/>
+		<style>
+			body {
+			  height: 100vh;
+			  display: flex;
+			  justify-content: center;
+			  align-items: center;
+			  background-color: #f1f1f1;
+			}
+
+			.container {
+				border-radius: 5px;
+				background-color: #f2f2f2;
+				max-width: 400px;
+				padding: 20px;
+				width: 100%;				
+			}
+
+			.login-box {
+			  background-color: #fff;
+			  padding: 20px;
+			  border-radius: 5px;
+			  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+			}
+
+			.login-box h2 {
+			  margin: 0 0 15px;
+			  padding: 0;
+			  color: #333;
+			  text-align: center;
+			  text-transform: uppercase;
+			}
+
+			.fname-input {
+				position: relative;
+				margin-bottom: 30px;
+			}
+
+			.fname-input input:focus ~ label,
+			.fname-input input:valid ~ label {
+			  transform: translateY(-20px);
+			  font-size: 14px;
+			  color: #333;
+			}
+		</style>
+		<title>Submit form example</title>
+	</head>
+	<body>
+		<div class="container">
+			<div class="login-box">
+				<h2>HTML Forms</h2>
+
+				<form action="https://www.w3schools.com/action_page.php">
+					<label for="fname">First name:</label><br>
+					<input class="fname-input" id="fname" name="fname" type="text" value="John"><br>
+					<label for="lname">Last name:</label><br>
+					<input id="lname" name="lname" type="text" value="Doe"><br><br>
+					<input type="submit" value="Submit">
+				</form> 
+
+				<p>Clicking the "Submit" button will submt the form-data to "/action_page.php".</p>
+			</div>
+		</div>
+	</body>
+</html>

@@ -1,0 +1,26 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <NoWarn>$(NoWarn);CA1822,MSTEST0001,MSTEST0016,NU1507</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Remove="SummaryReports\**" />
+    <Compile Remove="TestResults\**" />
+    <EmbeddedResource Remove="SummaryReports\**" />
+    <EmbeddedResource Remove="TestResults\**" />
+    <None Remove="SummaryReports\**" />
+    <None Remove="TestResults\**" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="MSTest.TestAdapter" />
+    <PackageReference Include="MSTest.TestFramework" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Upmc.Automation.Api\Upmc.Automation.Api.csproj" />
+    <ProjectReference Include="..\Upmc.Automation.Domain\Upmc.Automation.Domain.csproj" />
+    <ProjectReference Include="..\Upmc.Automation.Logins\Upmc.Automation.Logins.csproj" />
+    <ProjectReference Include="..\Upmc.Automation.Framework.Settings\Upmc.Automation.Framework.Settings.csproj" />
+  </ItemGroup>
+</Project>

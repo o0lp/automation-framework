@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+		<script>
+			function openModal() {
+				//window.open("modal_1.html", 'dialogWidth:250px; dialogHeight:200px; resizable=no,modal=yes')
+				window.open('modal_1.html','modal_1', 'height=640,width=480,toolbar=no,directories=no,status=no,menubar=no,scrollbars=no,resizable=no,modal=yes');
+			}
+		</script>
+		<script src="../js/assets/prompt.js"></script>
+	</head>
+	<body>
+		<div>
+			<p>Modal dialog samples</p>
+			<input type="button" value="Open Modal" onclick="openModal();">
+			<br/>
+			<a id="lnk1" href="modal_1.html" target="popup" onclick="window.open('modal_1.html','name','height=480,width=640')">Open page in new window</a>
+		</div>
+	</body>
+</html>

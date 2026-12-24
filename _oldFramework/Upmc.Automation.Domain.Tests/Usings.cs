@@ -1,0 +1,16 @@
+﻿global using AwesomeAssertions;
+global using Microsoft.Data.SqlClient;
+global using System;
+global using System.Collections.Generic;
+global using System.IO;
+global using System.Net;
+global using System.Text;
+global using System.Threading.Tasks;
+global using Upmc.Automation.Domain.Assertions.Interfaces;
+global using Upmc.Automation.Domain.Base;
+global using Upmc.Automation.Domain.DB;
+global using Upmc.Automation.Domain.Enums;
+global using Upmc.Automation.Domain.Extensions;
+global using Upmc.Automation.Domain.Extensions.DB;
+global using Upmc.Automation.Domain.Utilities;
+global using TestCategory = Upmc.Automation.Domain.Base.TestCategoryAttribute;

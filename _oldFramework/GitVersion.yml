@@ -1,0 +1,13 @@
+next-version: 1.6.1
+assembly-versioning-scheme: Major
+
+continuous-delivery-fallback-tag: ''
+ 
+branches:
+    main:
+        tag: ''
+        mode: ContinuousDeployment
+    feature:
+        regex: feature?[/-]
+        tag: unstable
+        mode: ContinuousDeployment

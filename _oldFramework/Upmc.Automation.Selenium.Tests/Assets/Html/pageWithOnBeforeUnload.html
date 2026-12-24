@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+		<script>
+			window.onbeforeunload = function(event) {
+				event.returnValue = "Write something clever here..";
+			};
+		</script>
+		<title>Page with onbeforeunload event</title>
+	</head>
+	<body>
+		<h1>HTML DOM Events</h1>
+		<h2>The onbeforeunload Event</h2>
+		
+		<p>This page deminstrates how the onbeforeunload event occurs when a document is about to be unloaded.</p>
+		<p>Click <a id="link_1" href="availablePagesTable.html">here</a> to invoke the onbeforeunload event.</p>				
+	</body>
+</html>

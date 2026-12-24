@@ -1,0 +1,243 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RunSettings>
+  <MSTest>
+    <CaptureTraceOutput>true</CaptureTraceOutput>
+  </MSTest>
+  <!--Default Playwright Settings-->
+  <Playwright>
+    <BrowserName>chromium</BrowserName>
+    <LaunchOptions>
+      <!--Update to false for local debugging-->
+      <Headless>false</Headless>
+      <Channel>msedge</Channel>
+    </LaunchOptions>
+  </Playwright>
+  <TestRunParameters>
+		<!--Test User Params-->
+		<Parameter name="MS_TEST_USER" value="%{MS_TEST_USER}%" />
+		<Parameter name="MS_TEST_B2C_USER" value="%{MS_TEST_B2C_USER}%" />
+		<Parameter name="MS_TEST_B2C_USER_PASSWORD" value="%{MS-TEST-B2C-USER-PASSWORD}%" />
+		<Parameter name="MS_TEST_AD_USER" value="%{MS_TEST_AD_USER}%" />
+		<Parameter name="MS_TEST_AD_USER_PASSWORD" value="%{MS-TEST-AD-USER-PASSWORD}%" />
+		<Parameter name="CTQA_PASSWORD" value="%{CTQA_PASSWORD}%" />
+		<Parameter name="CTQA_USER_NAME" value="%{CTQA_USER_NAME}%" />
+
+		<!--Test Config Params-->
+		<Parameter name="REPOSITORY_NAME" value="%{REPOSITORY_NAME}%" />
+		<Parameter name="AUTOMATION_ENVIRONMENT_NAME" value="%{AUTOMATION_ENVIRONMENT_NAME}%" />
+		<Parameter name="TEST_ID_ATTRIBUTE" value="%{TEST_ID_ATTRIBUTE}%" />
+		<Parameter name="LOCAL" value="%{LOCAL}%" />
+
+		<!--URLS-->
+		<Parameter name="URL" value="%{URL}%" />
+		<Parameter name="API_URI" value="%{API_URI}%" />
+		<Parameter name="API_BASE_URI" value="%{API_BASE_URI}%" />
+		<Parameter name="DEFAULT_URI" value="%{DEFAULT_URI}%" />
+		<Parameter name="MICROSOFT_ONLINE_LOGIN_URL" value="%{MICROSOFT_ONLINE_LOGIN_URL}%" />
+		<Parameter name="TOKEN_URI" value="%{TOKEN_URI}%" />
+		<Parameter name="SWAGGER_URL" value="%{SWAGGER_URL}%" />
+
+		<!--Playwright Overwrite Settings-->
+		<Parameter name="PLAYWRIGHT_BROWSER_NAME" value="%{PLAYWRIGHT_BROWSER_NAME}%" />
+		<Parameter name="PLAYWRIGHT_HEADLESS" value="%{PLAYWRIGHT_HEADLESS}%" />
+		<Parameter name="PLAYWRIGHT_CHANNEL" value="%{PLAYWRIGHT_CHANNEL}%" />
+
+		<!--Selenium Settings-->
+		<Parameter name="SELENIUM_BROWSER_TYPE" value="%{SELENIUM_BROWSER_TYPE}%" />
+		<Parameter name="SELENIUM_DRIVER_TYPE" value="%{SELENIUM_DRIVER_TYPE}%"/>
+		<Parameter name="SELENIUM_HEADLESS" value="%{SELENIUM_HEADLESS}%" />
+		<Parameter name="SELENIUM_CAPTURE_SCREENSHOTS" value="%{SELENIUM_CAPTURE_SCREENSHOTS}%" />
+		<Parameter name="SELENIUM_DEVICE_PLATFORM" value="%{SELENIUM_DEVICE_PLATFORM}%" />
+		<Parameter name="SELENIUM_INCOGNITO_OR_INPRIVATE" value="%{SELENIUM_INCOGNITO_OR_INPRIVATE}%" />
+		<Parameter name="SELENIUM_MAXIMIZE" value="%{SELENIUM_MAXIMIZE}%" />
+		<Parameter name="SELENIUM_SCREENSHOT_FORMAT_FILE_EXTENSION" value="%{SELENIUM_SCREENSHOT_FORMAT_FILE_EXTENSION}%" />
+		<Parameter name="SELENIUM_USE_REPORTING_ENGINE" value="%{SELENIUM_USE_REPORTING_ENGINE}%" />
+		<Parameter name="SELENIUM_PAGE_LOAD_TIMEOUT" value="%{SELENIUM_PAGE_LOAD_TIMEOUT}%" />
+		<Parameter name="SELENIUM_CLEAR_CACHE" value="%{SELENIUM_CLEAR_CACHE}%" />
+		<Parameter name="SELENIUM_IMPLICIT_TIMEOUT" value="%{SELENIUM_IMPLICIT_TIMEOUT}%" />
+		<Parameter name="SELENIUM_SET_WINDOW_SIZE" value="%{SELENIUM_SET_WINDOW_SIZE}%" />
+		<Parameter name="SELENIUM_WINDOW_SIZE" value="%{SELENIUM_WINDOW_SIZE}%" />
+		<Parameter name="SELENIUM_SKIP_GLOBAL_DRIVER_CLEANUP" value="%{SELENIUM_SKIP_GLOBAL_DRIVER_CLEANUP}%" />
+
+		<!--AUTHORIZATION-->
+		<Parameter name="AUTHORIZATION_SVC_BASE_URL" value="%{AUTHORIZATION_SVC_BASE_URL}%" />
+		<Parameter name="AUTHORIZATION_SVC_OCP_APIM_SUBSCRIPTION_KEY" value="%{AUTHORIZATION_SVC_OCP_APIM_SUBSCRIPTION_KEY}%" />
+		<Parameter name="AUTHORIZATION_SVC_API_KEY" value="%{AUTHORIZATION_SVC_API_KEY}%" />
+    
+		<!--B2C-->
+		<Parameter name="OAUTH_B2C_USERNAME" value="%{OAUTH_B2C_USERNAME}%" />
+		<Parameter name="OAUTH_B2C_PASSWORD" value="%{OAUTH_B2C_PASSWORD}%" />
+		<Parameter name="OAUTH_B2C_PROMPT" value="%{OAUTH_B2C_PROMPT}%" />
+		<Parameter name="OAUTH_B2C_REDIRECT_URL" value="%{OAUTH_B2C_REDIRECT_URL}%" />
+
+		<!--B2C HealthPlanet-->
+		<Parameter name="OAUTH_B2C_POLICY_NAME" value="%{HEALTHPLANET_OAUTH_ROPC_POLICY_NAME}%" />
+		<Parameter name="OAUTH_B2C_TENANT_ID" value="%{HEALTHPLANET_OAUTH_ROPC_TENANT_ID}%" />
+		<Parameter name="OAUTH_B2C_SCOPE" value="%{HEALTHPLANET_OAUTH_ROPC_SCOPE}%" />
+		<Parameter name="OAUTH_B2C_CLIENT_ID" value="%{HEALTHPLANET_OAUTH_ROPC_CLIENT_ID}%" />
+		<Parameter name="OAUTH_B2C_BASE_URL" value="%{HEALTHPLANET_OAUTH_ROPC_BASE_URL}%" />
+
+		<!--CLIENT CREDENTIALS-->
+		<Parameter name="OAUTH_CLIENT_CREDENTIALS_BASE_URL" value="%{OAUTH_CLIENT_CREDENTIALS_BASE_URL}%" />
+		<Parameter name="OAUTH_CLIENT_CREDENTIALS_TENANT_ID" value="%{OAUTH_CLIENT_CREDENTIALS_TENANT_ID}%" />
+		<Parameter name="OAUTH_CLIENT_CREDENTIALS_SCOPE" value="%{OAUTH_CLIENT_CREDENTIALS_SCOPE}%" />
+		<Parameter name="OAUTH_CLIENT_CREDENTIALS_CLIENT_ID" value="%{OAUTH_CLIENT_CREDENTIALS_CLIENT_ID}%" />
+		<Parameter name="OAUTH_CLIENT_CREDENTIALS_CLIENT_ID_SECRET" value="%{OAUTH_CLIENT_CREDENTIALS_CLIENT_ID_SECRET}%" />
+
+		<!--APIM-->
+		<Parameter name="APIM_OCP_SUBSCRIPTION_KEY" value="%{APIM_OCP_SUBSCRIPTION_KEY}%" />
+		<Parameter name="APIM_AUTHENTICATION_URI" value="%{APIM_AUTHENTICATION_URI}%" />
+		<Parameter name="APIM_CLIENT_ID" value="%{APIM_CLIENT_ID}%" />
+		<Parameter name="APIM_CLIENT_SECRET" value="%{APIM_CLIENT_SECRET}%" />
+		<Parameter name="APIM_SCOPE" value="%{APIM_SCOPE}%" />
+		<Parameter name="APIM_GRANT_TYPE" value="%{APIM_GRANT_TYPE}%" />
+		<Parameter name="APIM_RESPONSE_TYPE" value="%{APIM_RESPONSE_TYPE}%" />
+
+		<!--AZURE DEVOPS-->
+		<Parameter name="DEV_OPS_ORGANIZATION" value="%{DEV_OPS_ORGANIZATION}%" />
+		<Parameter name="DEV_OPS_PROJECT" value="%{DEV_OPS_PROJECT}%" />
+		<Parameter name="DEV_OPS_PAT" value="%{DEV_OPS_PAT}%" />
+		<Parameter name="DEV_OPS_PAT_IT_PAYER_APPLICATIONS" value="%{DEV_OPS_PAT_IT_PAYER_APPLICATIONS}%" />
+		<Parameter name="DEV_OPS_PAT_UPMC_APP_SVCS" value="%{DEV_OPS_PAT_UPMC_APP_SVCS}%" />
+
+		<!--REPORTING-->
+		<Parameter name="REPORTING_AUTOMATION_SERVICE_URI" value="%{REPORTING_AUTOMATION_SERVICE_URI}%" />
+		<Parameter name="REPORTING_AUTOMATION_DB_USERNAME" value="%{REPORTING_AUTOMATION_DB_USERNAME}%" />
+		<Parameter name="REPORTING_AUTOMATION_DB_PASSWORD" value="%{REPORTING_AUTOMATION_DB_PASSWORD}%" />
+		<Parameter name="REPORTING_AUTOMATION_DB_SERVER" value="%{REPORTING_AUTOMATION_DB_SERVER}%" />
+		<Parameter name="REPORTING_AUTOMATION_DB_NAME" value="%{REPORTING_AUTOMATION_DB_NAME}%" />
+
+		<!--LAUNCH DARKLY-->
+		<Parameter name="LAUNCH_DARKLY_API_KEY" value="%{LAUNCH_DARKLY_API_KEY}%" />
+		<Parameter name="LAUNCH_DARKLY_API_URL" value="%{LAUNCH_DARKLY_API_URL}%" />
+		<Parameter name="LAUNCH_DARKLY_PROJECT_NAME" value="%{LAUNCH_DARKLY_PROJECT_NAME}%" />
+		<Parameter name="LAUNCH_DARKLY_ENVIRONMENT_KEY" value="%{LAUNCH_DARKLY_ENVIRONMENT_KEY}%" />
+		<Parameter name="LAUNCH_DARKLY_AUTOMATION_ENVIRONMENT_NAME" value="%{LAUNCH_DARKLY_AUTOMATION_ENVIRONMENT_NAME}%" />
+
+		<!--SALESFORCE-->
+		<Parameter name="SALES_FORCE_TOTP_SECRET" value="%{SALES_FORCE_TOTP_SECRET}%" />
+		<Parameter name="SALES_FORCE_BASE_URL" value="%{SALES_FORCE_BASE_URL}%" />
+		<Parameter name="SALES_FORCE_FILE_URL" value="%{SALES_FORCE_FILE_URL}%" />
+		<Parameter name="TRUST_FRAMEWORK_OAUTH_B2C_BASE_URL" value="%{TRUST_FRAMEWORK_OAUTH_B2C_BASE_URL}%" />
+		<Parameter name="TRUST_FRAMEWORK_OAUTH_B2C_POLICY_NAME" value="%{TRUST_FRAMEWORK_OAUTH_B2C_POLICY_NAME}%" />
+		<Parameter name="TRUST_FRAMEWORK_OAUTH_B2C_TENANT_ID" value="%{TRUST_FRAMEWORK_OAUTH_B2C_TENANT_ID}%" />
+
+		<!--TOGGLES-->
+		<Parameter name="ENABLE_OUTPUT_LOGS" value="%{ENABLE_OUTPUT_LOGS}%" />
+		<Parameter name="ENABLE_OBSERVED_CALLS_RECORDER" value="%{ENABLE_OBSERVED_CALLS_RECORDER}%" />
+		<Parameter name="ENABLE_OBSERVED_NAVIGATION_RECORDER" value="%{ENABLE_OBSERVED_NAVIGATION_RECORDER}%" />
+
+		<!--TEST USER FINDER-->
+		<Parameter name="TUF_SEARCH_API_URL" value="%{TUF_SEARCH_API_URL}%" />
+		<Parameter name="TUF_OCP_APIM_SUBSCRIPTION_KEY" value="%{TUF_OCP_APIM_SUBSCRIPTION_KEY}%" />
+		<Parameter name="TUF_USERNAME" value="%{TUF_USERNAME}%" />
+		<Parameter name="TUF_PASSWORD" value="%{TUF_PASSWORD}%" />
+		<Parameter name="TUF_OAUTH_POLICY_NAME" value="%{TUF_OAUTH_POLICY_NAME}%" />
+		<Parameter name="TUF_OAUTH_PROMPT" value="%{TUF_OAUTH_PROMPT}%" />
+		<Parameter name="TUF_OAUTH_TENANT_ID" value="%{TUF_OAUTH_TENANT_ID}%" />
+		<Parameter name="TUF_OAUTH_SCOPE" value="%{TUF_OAUTH_SCOPE}%" />
+		<Parameter name="TUF_OAUTH_CLIENT_ID" value="%{TUF_OAUTH_CLIENT_ID}%" />
+		<Parameter name="TUF_OAUTH_REDIRECT_URL" value="%{TUF_OAUTH_REDIRECT_URL}%" />
+		<Parameter name="TUF_OAUTH_BASE_URL" value="%{TUF_OAUTH_BASE_URL}%" />
+
+		<!--ADMIN PORTAL -->
+		<Parameter name="ADMIN_PORTAL_OAUTH_B2C_BASE_URL" value="%{ADMIN_PORTAL_OAUTH_B2C_BASE_URL}%" />
+		<Parameter name="ADMIN_PORTAL_OAUTH_B2C_CLIENT_ID" value="%{ADMIN_PORTAL_OAUTH_B2C_CLIENT_ID}%" />
+		<Parameter name="ADMIN_PORTAL_OAUTH_B2C_PASSWORD" value="%{ADMIN_PORTAL_OAUTH_B2C_PASSWORD}%" />
+		<Parameter name="ADMIN_PORTAL_OAUTH_B2C_POLICY_NAME" value="%{ADMIN_PORTAL_OAUTH_B2C_POLICY_NAME}%" />
+		<Parameter name="ADMIN_PORTAL_OAUTH_B2C_PROMPT" value="%{ADMIN_PORTAL_OAUTH_B2C_PROMPT}%" />
+		<Parameter name="ADMIN_PORTAL_OAUTH_B2C_REDIRECT_URL" value="%{ADMIN_PORTAL_OAUTH_B2C_REDIRECT_URL}%" />
+		<Parameter name="ADMIN_PORTAL_OAUTH_B2C_SCOPE" value="%{ADMIN_PORTAL_OAUTH_B2C_SCOPE}%" />
+		<Parameter name="ADMIN_PORTAL_OAUTH_B2C_TENANT_ID" value="%{ADMIN_PORTAL_OAUTH_B2C_TENANT_ID}%" />
+		<Parameter name="ADMIN_PORTAL_OAUTH_B2C_USERNAME" value="%{ADMIN_PORTAL_OAUTH_B2C_USERNAME}%" />
+
+		<!--EMPLOYER PLACE -->
+		<Parameter name="EMPLOYER_PLACE_OAUTH_B2C_BASE_URL" value="%{EMPLOYER_PLACE_OAUTH_B2C_BASE_URL}%" />
+		<Parameter name="EMPLOYER_PLACE_OAUTH_B2C_CLIENT_ID" value="%{EMPLOYER_PLACE_OAUTH_B2C_CLIENT_ID}%" />
+		<Parameter name="EMPLOYER_PLACE_OAUTH_B2C_PASSWORD" value="%{EMPLOYER_PLACE_OAUTH_B2C_PASSWORD}%" />
+		<Parameter name="EMPLOYER_PLACE_OAUTH_B2C_POLICY_NAME" value="%{EMPLOYER_PLACE_OAUTH_B2C_POLICY_NAME}%" />
+		<Parameter name="EMPLOYER_PLACE_OAUTH_B2C_PROMPT" value="%{EMPLOYER_PLACE_OAUTH_B2C_PROMPT}%" />
+		<Parameter name="EMPLOYER_PLACE_OAUTH_B2C_REDIRECT_URL" value="%{EMPLOYER_PLACE_OAUTH_B2C_REDIRECT_URL}%" />
+		<Parameter name="EMPLOYER_PLACE_OAUTH_B2C_SCOPE" value="%{EMPLOYER_PLACE_OAUTH_B2C_SCOPE}%" />
+		<Parameter name="EMPLOYER_PLACE_OAUTH_B2C_TENANT_ID" value="%{EMPLOYER_PLACE_OAUTH_B2C_TENANT_ID}%" />
+		<Parameter name="EMPLOYER_PLACE_OAUTH_B2C_USERNAME" value="%{EMPLOYER_PLACE_OAUTH_B2C_USERNAME}%" />
+
+		<!--EMPLOYER PLACE MUW -->
+		<Parameter name="EMPLOYER_PLACE_MUW_OAUTH_B2C_BASE_URL" value="%{EMPLOYER_PLACE_MUW_OAUTH_B2C_BASE_URL}%" />
+		<Parameter name="EMPLOYER_PLACE_MUW_OAUTH_B2C_CLIENT_ID" value="%{EMPLOYER_PLACE_MUW_OAUTH_B2C_CLIENT_ID}%" />
+		<Parameter name="EMPLOYER_PLACE_MUW_OAUTH_B2C_PASSWORD" value="%{EMPLOYER_PLACE_MUW_OAUTH_B2C_PASSWORD}%" />
+		<Parameter name="EMPLOYER_PLACE_MUW_OAUTH_B2C_POLICY_NAME" value="%{EMPLOYER_PLACE_MUW_OAUTH_B2C_POLICY_NAME}%" />
+		<Parameter name="EMPLOYER_PLACE_MUW_OAUTH_B2C_PROMPT" value="%{EMPLOYER_PLACE_MUW_OAUTH_B2C_PROMPT}%" />
+		<Parameter name="EMPLOYER_PLACE_MUW_OAUTH_B2C_REDIRECT_URL" value="%{EMPLOYER_PLACE_MUW_OAUTH_B2C_REDIRECT_URL}%" />
+		<Parameter name="EMPLOYER_PLACE_MUW_OAUTH_B2C_SCOPE" value="%{EMPLOYER_PLACE_MUW_OAUTH_B2C_SCOPE}%" />
+		<Parameter name="EMPLOYER_PLACE_MUW_OAUTH_B2C_TENANT_ID" value="%{EMPLOYER_PLACE_MUW_OAUTH_B2C_TENANT_ID}%" />
+		<Parameter name="EMPLOYER_PLACE_MUW_OAUTH_B2C_USERNAME" value="%{EMPLOYER_PLACE_MUW_OAUTH_B2C_USERNAME}%" />
+
+		<!--MEMBERSITE -->
+		<Parameter name="UPMC_MEMBERSITE_OAUTH_B2C_BASE_URL" value="%{UPMC_MEMBERSITE_OAUTH_B2C_BASE_URL}%" />
+		<Parameter name="UPMC_MEMBERSITE_OAUTH_B2C_CLIENT_ID" value="%{UPMC_MEMBERSITE_OAUTH_B2C_CLIENT_ID}%" />
+		<Parameter name="UPMC_MEMBERSITE_OAUTH_B2C_PASSWORD" value="%{UPMC_MEMBERSITE_OAUTH_B2C_PASSWORD}%" />
+		<Parameter name="UPMC_MEMBERSITE_OAUTH_B2C_POLICY_NAME" value="%{UPMC_MEMBERSITE_OAUTH_B2C_POLICY_NAME}%" />
+		<Parameter name="UPMC_MEMBERSITE_OAUTH_B2C_PROMPT" value="%{UPMC_MEMBERSITE_OAUTH_B2C_PROMPT}%" />
+		<Parameter name="UPMC_MEMBERSITE_OAUTH_B2C_REDIRECT_URL" value="%{UPMC_MEMBERSITE_OAUTH_B2C_REDIRECT_URL}%" />
+		<Parameter name="UPMC_MEMBERSITE_OAUTH_B2C_SCOPE" value="%{UPMC_MEMBERSITE_OAUTH_B2C_SCOPE}%" />
+		<Parameter name="UPMC_MEMBERSITE_OAUTH_B2C_TENANT_ID" value="%{UPMC_MEMBERSITE_OAUTH_B2C_TENANT_ID}%" />
+		<Parameter name="UPMC_MEMBERSITE_OAUTH_B2C_USERNAME" value="%{UPMC_MEMBERSITE_OAUTH_B2C_USERNAME}%" />
+
+		<!--WP ABSENCEMONITOR -->
+		<Parameter name="WP_ABSENCEMONITOR_OAUTH_B2C_BASE_URL" value="%{WP_ABSENCEMONITOR_OAUTH_B2C_BASE_URL}%" />
+		<Parameter name="WP_ABSENCEMONITOR_OAUTH_B2C_CLIENT_ID" value="%{WP_ABSENCEMONITOR_OAUTH_B2C_CLIENT_ID}%" />
+		<Parameter name="WP_ABSENCEMONITOR_OAUTH_B2C_PASSWORD" value="%{WP_ABSENCEMONITOR_OAUTH_B2C_PASSWORD}%" />
+		<Parameter name="WP_ABSENCEMONITOR_OAUTH_B2C_POLICY_NAME" value="%{WP_ABSENCEMONITOR_OAUTH_B2C_POLICY_NAME}%" />
+		<Parameter name="WP_ABSENCEMONITOR_OAUTH_B2C_PROMPT" value="%{WP_ABSENCEMONITOR_OAUTH_B2C_PROMPT}%" />
+		<Parameter name="WP_ABSENCEMONITOR_OAUTH_B2C_REDIRECT_URL" value="%{WP_ABSENCEMONITOR_OAUTH_B2C_REDIRECT_URL}%" />
+		<Parameter name="WP_ABSENCEMONITOR_OAUTH_B2C_SCOPE" value="%{WP_ABSENCEMONITOR_OAUTH_B2C_SCOPE}%" />
+		<Parameter name="WP_ABSENCEMONITOR_OAUTH_B2C_TENANT_ID" value="%{WP_ABSENCEMONITOR_OAUTH_B2C_TENANT_ID}%" />
+		<Parameter name="WP_ABSENCEMONITOR_OAUTH_B2C_USERNAME" value="%{WP_ABSENCEMONITOR_OAUTH_B2C_USERNAME}%" />
+
+		<!--WP CONSUMERPORTAL -->
+		<Parameter name="WP_CONSUMERPORTAL_OAUTH_B2C_BASE_URL" value="%{WP_CONSUMERPORTAL_OAUTH_B2C_BASE_URL}%" />
+		<Parameter name="WP_CONSUMERPORTAL_OAUTH_B2C_CLIENT_ID" value="%{WP_CONSUMERPORTAL_OAUTH_B2C_CLIENT_ID}%" />
+		<Parameter name="WP_CONSUMERPORTAL_OAUTH_B2C_PASSWORD" value="%{WP_CONSUMERPORTAL_OAUTH_B2C_PASSWORD}%" />
+		<Parameter name="WP_CONSUMERPORTAL_OAUTH_B2C_POLICY_NAME" value="%{WP_CONSUMERPORTAL_OAUTH_B2C_POLICY_NAME}%" />
+		<Parameter name="WP_CONSUMERPORTAL_OAUTH_B2C_PROMPT" value="%{WP_CONSUMERPORTAL_OAUTH_B2C_PROMPT}%" />
+		<Parameter name="WP_CONSUMERPORTAL_OAUTH_B2C_REDIRECT_URL" value="%{WP_CONSUMERPORTAL_OAUTH_B2C_REDIRECT_URL}%" />
+		<Parameter name="WP_CONSUMERPORTAL_OAUTH_B2C_SCOPE" value="%{WP_CONSUMERPORTAL_OAUTH_B2C_SCOPE}%" />
+		<Parameter name="WP_CONSUMERPORTAL_OAUTH_B2C_TENANT_ID" value="%{WP_CONSUMERPORTAL_OAUTH_B2C_TENANT_ID}%" />
+		<Parameter name="WP_CONSUMERPORTAL_OAUTH_B2C_USERNAME" value="%{WP_CONSUMERPORTAL_OAUTH_B2C_USERNAME}%" />
+
+		<!--IGNORE ALL PARAMETERS BELOW THIS LINE AS THEY ARE FOR INTERNAL FRAMEWORK ONLY TESTING PURPOSES-->
+
+		<!--INTERNAL FRAMEWORK ONLY TESTING-->
+		<Parameter name="JSON_PLACEHOLDER_URL" value="%{JSON_PLACEHOLDER_URL}%" />
+		<Parameter name="SELENIUM_HQ_URL" value="%{SELENIUM_HQ_URL}%" />
+		<Parameter name="SELENIUM_DEV_URL" value="%{SELENIUM_DEV_URL}%" />
+		<Parameter name="THE_INTERNET_URL" value="%{THE_INTERNET_URL}%" />
+		<Parameter name="UPMC_HEALTH_PLAN_URL" value="%{UPMC_HEALTH_PLAN_URL}%" />
+		<Parameter name="PIPELINE_POC_URL" value="%{PIPELINE_POC_URL}%" />
+		<Parameter name="ANGULAR_DEV_URL" value="%{ANGULAR_DEV_URL}%" />
+		<Parameter name="ANGULAR_JS_URL" value="%{ANGULAR_JS_URL}%" />
+		<Parameter name="ANGULAR_JS_SEARCH_FILTER_URL" value="%{ANGULAR_JS_SEARCH_FILTER_URL}%" />
+		<Parameter name="ANGULAR_JS_FORM_URL" value="%{ANGULAR_JS_FORM_URL}%" />
+		<Parameter name="REFLECT_URL" value="%{REFLECT_URL}%" />
+		<Parameter name="UPMC_URL" value="%{UPMC_URL}%" />
+		<Parameter name="HP_SVC_URL" value="%{HP_SVC_URL}%" />
+		<Parameter name="HP_ADMIN_SVC_URL" value="%{HP_ADMIN_SVC_URL}%" />
+		<Parameter name="HP_WEB_URL" value="%{HP_WEB_URL}%" />
+		<Parameter name="HP_LOGIN_URL" value="%{HP_LOGIN_URL}%" />
+		<Parameter name="EMPLOYER_PLACE_URL" value="%{EMPLOYER_PLACE_URL}%" />
+		<Parameter name="APP_NOTIFICATIONS_API_URL_SF" value="%{APP_NOTIFICATIONS_API_URL_SF}%" />
+		<Parameter name="APP_NOTIFICATIONS_API_URL_APIM" value="%{APP_NOTIFICATIONS_API_URL_APIM}%" />
+		<Parameter name="PRODUCT_CONTACT_CENTER_DASHBOARD_API_KEY" value="%{PRODUCT_CONTACT_CENTER_DASHBOARD_API_KEY}%" />
+		<Parameter name="PRODUCT_CONTACT_CENTER_DASHBOARD_OCP_APIM_SUBSCRIPTION_KEY" value="%{PRODUCT_CONTACT_CENTER_DASHBOARD_OCP_APIM_SUBSCRIPTION_KEY}%" />
+		<Parameter name="ADMIN_PORTAL_APP_URL" value="%{ADMIN_PORTAL_APP_URL}%" />
+  </TestRunParameters>
+  <RunConfiguration>
+    <BatchSize>1000</BatchSize>
+    <ResultsDirectory>C:\agent\_work\_temp\TestResults</ResultsDirectory>
+    <EnvironmentVariables>
+      <!-- For debugging selectors, it's recommend to set the following environment variable -->
+      <DEBUG>pw:api</DEBUG>
+    </EnvironmentVariables>
+  </RunConfiguration>
+</RunSettings>

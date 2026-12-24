@@ -1,0 +1,12 @@
+﻿global using OpenQA.Selenium;
+global using ServiceStack;
+global using ServiceStack.Text;
+global using System;
+global using System.Collections.Generic;
+global using System.Linq;
+global using Upmc.Automation.Domain.Enums;
+global using Upmc.Automation.Domain.Extensions;
+global using Upmc.Automation.Selenium.Base;
+global using Upmc.Automation.Selenium.WebControls;
+global using Upmc.Automation.Selenium.WebControls.Standard;
+global using Upmc.Automation.Selenium.WebControls.Standard.Table;

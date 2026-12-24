@@ -1,0 +1,27 @@
+<Solution>
+  <Folder Name="/Solution Items/">
+    <File Path=".editorconfig" />
+    <File Path="changelog.md" />
+    <File Path="Directory.Build.props" />
+    <File Path="Directory.Packages.props" />
+    <File Path="GitVersion.yml" />
+    <File Path="nuget-adhoc.yml" />
+    <File Path="nuget-pipeline.yml" />
+    <File Path="nuget-pr.yml" />
+    <File Path="nuget.config" />
+    <File Path="settings.runsettings" />
+  </Folder>
+  <Project Path="Upmc.Automation.Api.Tests/Upmc.Automation.Api.Tests.csproj" />
+  <Project Path="Upmc.Automation.Api/Upmc.Automation.Api.csproj" />
+  <Project Path="Upmc.Automation.Debug.Tests/Upmc.Automation.SeleniumManager.Tests.csproj" />
+  <Project Path="Upmc.Automation.Domain.Tests/Upmc.Automation.Domain.Tests.csproj" />
+  <Project Path="Upmc.Automation.Domain/Upmc.Automation.Domain.csproj" />
+  <Project Path="Upmc.Automation.Framework.Settings/Upmc.Automation.Framework.Settings.csproj" />
+  <Project Path="Upmc.Automation.Logins.Api.Tests/Upmc.Automation.Logins.Api.Tests.csproj" />
+  <Project Path="Upmc.Automation.Logins.Tests.Web/Upmc.Automation.Logins.Web.Tests.csproj" />
+  <Project Path="Upmc.Automation.Logins/Upmc.Automation.Logins.csproj" />
+  <Project Path="Upmc.Automation.Playwright.Tests/Upmc.Automation.Playwright.Tests.csproj" />
+  <Project Path="Upmc.Automation.Playwright/Upmc.Automation.Playwright.csproj" />
+  <Project Path="Upmc.Automation.Selenium.Tests/Upmc.Automation.Selenium.Tests.csproj" />
+  <Project Path="Upmc.Automation.Selenium/Upmc.Automation.Selenium.csproj" />
+</Solution>

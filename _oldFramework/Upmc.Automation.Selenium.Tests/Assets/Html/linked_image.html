@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+		<title>Linking with an image</title>
+	</head>
+	<body>
+		<img style="width: 644px; height: 41px;" alt="banner" src="images/banner.gif">
+		<br>
+		<a id="link" href="./resultPage.html">Click here for next page</a>
+		<br/>
+		<br/>
+		<a id="linkWithEnclosedImage" href="./resultPage.html">
+			<img id="enclosedImage" src="images/banner.gif"/>
+			<br/>
+			<a id="linkToAnchorOnThisPage" href="#link">link to other link</a>
+			<br/>
+			<br/>
+			<a id="justanotherLink" href="./resultPage.html">Just another link.</a>
+			<br/>
+			<br/>
+			<a id="linkWithExtraEnclosedImage" href="./resultPage.html">
+				<br/>
+				<div>
+					<img id="extraEnclosedImage" src="images/banner.gif"/>
+				</div>
+			</a>
+		</a>
+	</body>
+</html>
