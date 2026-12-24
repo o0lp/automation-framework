@@ -1,1 +1,57 @@
-# automation-framework
+# QA.Automation
+
+[![CI](https://github.com/o0lp/automation-framework/actions/workflows/ci.yml/badge.svg)](https://github.com/o0lp/automation-framework/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
+A starting point for .NET test automation using [Softly](https://github.com/o0lp/Softly) for soft assertions, [Fetchly](https://github.com/o0lp/fetchly) for HTTP requests, and [Waitr](https://github.com/o0lp/waitr) for condition-based waits.
+
+## Packages
+
+| Package | Purpose |
+|---|---|
+| `QA.Automation` | Shared, framework-independent dependencies. |
+| `QA.Automation.MSTest` | MSTest base class `AutomationMSTests`. |
+| `QA.Automation.NUnit` | NUnit base class `AutomationNUnitTests`. |
+| `QA.Automation.XUnit` | xUnit v2 base class `AutomationXUnitTests`. |
+| `QA.Automation.XUnit.V3` | xUnit v3 base class `AutomationXUnitV3Tests`. |
+
+These packages are an initial scaffold and are not yet published. Each adapter depends on `QA.Automation` and the matching Softly adapter. Install a test runner and its test SDK separately in your test project.
+
+## Quick start
+
+For example, with MSTest, inherit from the adapter base class. It delegates per-test assertion setup and cleanup to Softly. Fetchly and Waitr APIs remain directly available:
+
+```csharp
+using Fetchly;
+using Microsoft.VisualStudio.TestTools.UnitTesting;
+using QA.Automation.MSTest;
+using Softly.Extensions;
+
+[TestClass]
+public sealed class ExampleTests : AutomationMSTests
+{
+    [TestMethod]
+    public async Task Example()
+    {
+        var request = new ServiceRequest { Route = "https://example.test/items/42" };
+        using var response = await request.ExecuteAsync();
+        response.HttpStatusCode.IsOk();
+    }
+}
+```
+
+Replace the example URL with an accessible endpoint. `await` is still required for asynchronous requests and waits; condition-based waits are not a replacement for awaiting work.
+
+See the [documentation guide](docs/index.md) for all runner base classes, local builds, and release setup. Packages target .NET Standard 2.0 and 2.1, and .NET 8, 9, 10, and 11. This scaffold has not verified every compatible host, including .NET Framework and Unity; dependencies may impose additional restrictions.
+
+## Development
+
+```shell
+dotnet restore QA.Automation.slnx
+dotnet format QA.Automation.slnx --verify-no-changes --no-restore
+dotnet build QA.Automation.slnx -c Release --no-restore
+dotnet test QA.Automation.slnx -c Release --no-build
+dotnet pack QA.Automation.slnx -c Release --no-build -o artifacts
+```
+
+Running all tests requires the .NET 8, 9, 10, and 11 runtimes. See [CONTRIBUTING.md](CONTRIBUTING.md).

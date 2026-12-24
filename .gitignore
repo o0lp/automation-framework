@@ -1,0 +1,16 @@
+﻿################################################################################
+# This .gitignore file was automatically created by Microsoft(R) Visual Studio.
+################################################################################
+
+/.vs
+/obj
+/bin
+
+coverage.cobertura.xml
+
+**/bin/
+**/obj/
+
+coverage.*.cobertura.xml
+TestResults/
+artifacts/

@@ -1,0 +1,72 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  DOTNET_NOLOGO: true
+  DOTNET_CLI_TELEMETRY_OPTOUT: true
+
+jobs:
+  build-test:
+    name: Build & test (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: |
+            8.0.x
+            9.0.x
+            10.0.x
+            11.0.x
+      - uses: actions/cache@v4
+        with:
+          path: ~/.nuget/packages
+          key: nuget-${{ runner.os }}-${{ hashFiles('**/*.csproj', 'Directory.Packages.props') }}
+          restore-keys: nuget-${{ runner.os }}-
+      - run: dotnet restore QA.Automation.slnx
+      - run: dotnet format QA.Automation.slnx --verify-no-changes --no-restore
+      - run: dotnet build QA.Automation.slnx -c Release --no-restore
+      - run: dotnet test QA.Automation.slnx -c Release --no-build --logger trx --results-directory TestResults
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: test-results-${{ matrix.os }}
+          path: TestResults/**
+          if-no-files-found: ignore
+
+  package:
+    name: Pack & audit
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 11.0.x
+      - run: dotnet pack QA.Automation.slnx -c Release -o artifacts
+      - name: Audit dependencies
+        shell: bash
+        run: |
+          output=$(dotnet list QA.Automation.slnx package --vulnerable --include-transitive 2>&1) || { echo "$output"; exit 1; }
+          echo "$output"
+          if echo "$output" | grep -q "has the following vulnerable"; then exit 1; fi
+      - uses: actions/upload-artifact@v7
+        with:
+          name: packages
+          path: artifacts/*
