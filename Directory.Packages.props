@@ -1,0 +1,22 @@
+<Project>
+  <PropertyGroup>
+    <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageVersion Include="Fetchly" Version="1.0.0" />
+    <PackageVersion Include="Waitr" Version="1.0.0" />
+    <PackageVersion Include="Softly" Version="0.4.0" />
+    <PackageVersion Include="Softly.MSTest" Version="0.4.0" />
+    <PackageVersion Include="Softly.NUnit" Version="0.4.0" />
+    <PackageVersion Include="Softly.XUnit" Version="0.4.0" />
+    <PackageVersion Include="Softly.XUnit.V3" Version="0.4.0" />
+    <PackageVersion Include="Microsoft.NET.Test.Sdk" Version="18.13.0" />
+    <PackageVersion Include="MSTest.TestAdapter" Version="4.5.3" />
+    <PackageVersion Include="MSTest.TestFramework" Version="4.5.3" />
+    <PackageVersion Include="NUnit" Version="4.3.2" />
+    <PackageVersion Include="NUnit3TestAdapter" Version="5.0.0" />
+    <PackageVersion Include="xunit" Version="2.9.3" />
+    <PackageVersion Include="xunit.v3" Version="4.0.4" />
+    <PackageVersion Include="xunit.runner.visualstudio" Version="4.0.2" />
+  </ItemGroup>
+</Project>
