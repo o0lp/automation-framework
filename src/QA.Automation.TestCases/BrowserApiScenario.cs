@@ -11,7 +11,7 @@ internal static class BrowserApiScenario
         using var http = new HttpClient(new TestHandler()) { BaseAddress = new Uri("https://example.test/") };
         var request = new ServiceRequest { Client = new FetchlyClient(http), Route = "items/42" };
         using var response = await request.ExecuteAsync();
-        response.HttpStatusCode.IsEqualTo(HttpStatusCode.OK);
+        response.HttpStatusCode.IsOk();
         response.Content.ContainsText("ready");
     }
 
