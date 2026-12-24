@@ -1,6 +1,7 @@
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using QA.Automation.MSTest;
 using QA.Automation.TestCases;
+using Softly.Extensions;
 
 namespace QA.Automation.MSTest.Tests;
 
@@ -11,6 +12,6 @@ public sealed class AdapterTests : AutomationMSTests
     public async Task SharedDependenciesWorkWithinTheTestLifecycle()
     {
         await SharedScenario.RunAsync();
-        Assert.AreEqual(1, Logging.PassCount);
+        Logging.PassCount.IsEqualTo(1);
     }
 }

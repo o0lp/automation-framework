@@ -1,6 +1,7 @@
 using NUnit.Framework;
 using QA.Automation.NUnit;
 using QA.Automation.TestCases;
+using Softly.Extensions;
 
 namespace QA.Automation.NUnit.Tests;
 
@@ -10,6 +11,6 @@ public sealed class AdapterTests : AutomationNUnitTests
     public async Task SharedDependenciesWorkWithinTheTestLifecycle()
     {
         await SharedScenario.RunAsync();
-        Assert.That(Logging.PassCount, Is.EqualTo(1));
+        Logging.PassCount.IsEqualTo(1);
     }
 }

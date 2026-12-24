@@ -1,5 +1,6 @@
 using QA.Automation.TestCases;
 using QA.Automation.XUnit.V3;
+using Softly;
 using Softly.Exceptions;
 using Softly.Extensions;
 using Softly.Logging;
@@ -17,7 +18,7 @@ public sealed class AdapterTests : AutomationXUnitV3Tests
     public async Task SharedDependenciesWorkWithinTheTestLifecycle()
     {
         await SharedScenario.RunAsync();
-        Assert.Equal(1, Logging.PassCount);
+        Logging.PassCount.IsEqualTo(1);
     }
 
     [Fact]
@@ -29,10 +30,10 @@ public sealed class AdapterTests : AutomationXUnitV3Tests
 
         var disposal = inner.DisposeAsync();
 
-        Assert.Same(outer, TestLogs.Log);
-        var exception = await Assert.ThrowsAsync<SoftlyException>(async () => await disposal);
-        Assert.Contains("inner failure", exception.Message);
-        Assert.Same(outer, TestLogs.Log);
+        TestLogs.Log.IsSameAs(outer);
+        var exception = await Assertions.ThrowsAsync<SoftlyException>(async () => await disposal, outer, "disposal reports failures");
+        exception?.Message.ContainsText("inner failure");
+        TestLogs.Log.IsSameAs(outer);
     }
 
     private sealed class FailingTest(ITestOutputHelper output) : AutomationXUnitV3Tests(output)
