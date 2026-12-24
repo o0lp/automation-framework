@@ -7,6 +7,10 @@
     <File Path="changelog.md" />
   </Folder>
   <Project Path="src/QA.Automation/QA.Automation.csproj" />
+  <Project Path="src/QA.Automation.Selenium/QA.Automation.Selenium.csproj" />
+  <Project Path="src/QA.Automation.Playwright/QA.Automation.Playwright.csproj" />
+  <Project Path="src/QA.Automation.Selenium.Tests/QA.Automation.Selenium.Tests.csproj" />
+  <Project Path="src/QA.Automation.Playwright.Tests/QA.Automation.Playwright.Tests.csproj" />
   <Project Path="src/QA.Automation.MSTest/QA.Automation.MSTest.csproj" />
   <Project Path="src/QA.Automation.NUnit/QA.Automation.NUnit.csproj" />
   <Project Path="src/QA.Automation.XUnit/QA.Automation.XUnit.csproj" />

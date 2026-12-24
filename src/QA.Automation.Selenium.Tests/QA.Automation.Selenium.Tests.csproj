@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>net8.0;net9.0;net10.0;net11.0</TargetFrameworks>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+    <UseVSTest>true</UseVSTest>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../QA.Automation.Selenium/QA.Automation.Selenium.csproj" />
+    <ProjectReference Include="../QA.Automation.MSTest/QA.Automation.MSTest.csproj" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="MSTest.TestAdapter" />
+    <PackageReference Include="MSTest.TestFramework" />
+    <Compile Include="../QA.Automation.TestCases/BrowserApiScenario.cs" Link="BrowserApiScenario.cs" />
+  </ItemGroup>
+</Project>
