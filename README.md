@@ -14,8 +14,10 @@ A starting point for .NET test automation using [Softly](https://github.com/o0lp
 | `QA.Automation.NUnit` | NUnit base class `AutomationNUnitTests`. |
 | `QA.Automation.XUnit` | xUnit v2 base class `AutomationXUnitTests`. |
 | `QA.Automation.XUnit.V3` | xUnit v3 base class `AutomationXUnitV3Tests`. |
+| `QA.Automation.Selenium` | Optional Selenium dependencies and Waitr Selenium waits. |
+| `QA.Automation.Playwright` | Optional Playwright dependencies and Waitr Playwright waits. |
 
-These packages are an initial scaffold and are not yet published. Each adapter depends on `QA.Automation` and the matching Softly adapter. Install a test runner and its test SDK separately in your test project.
+These packages are an initial scaffold and are not yet published. Each adapter depends on `QA.Automation` and the matching Softly adapter. Install a test runner and its test SDK separately in your test project. Browser packages are independent of the runner adapters and can be added alongside whichever adapter you use.
 
 ## Quick start
 
@@ -26,6 +28,7 @@ using Fetchly;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using QA.Automation.MSTest;
 using Softly.Extensions;
+using System.Net;
 
 [TestClass]
 public sealed class ExampleTests : AutomationMSTests
@@ -35,14 +38,14 @@ public sealed class ExampleTests : AutomationMSTests
     {
         var request = new ServiceRequest { Route = "https://example.test/items/42" };
         using var response = await request.ExecuteAsync();
-        response.HttpStatusCode.IsOk();
+        response.HttpStatusCode.IsEqualTo(HttpStatusCode.OK);
     }
 }
 ```
 
 Replace the example URL with an accessible endpoint. `await` is still required for asynchronous requests and waits; condition-based waits are not a replacement for awaiting work.
 
-See the [documentation guide](docs/index.md) for all runner base classes, local builds, and release setup. Packages target .NET Standard 2.0 and 2.1, and .NET 8, 9, 10, and 11. This scaffold has not verified every compatible host, including .NET Framework and Unity; dependencies may impose additional restrictions.
+See the [documentation guide](docs/index.md) for runner base classes, [browser support](docs/browser-testing.md), local builds, and release setup. Packages target .NET Standard 2.0 and 2.1, and .NET 8, 9, 10, and 11. This scaffold has not verified every compatible host, including .NET Framework and Unity; dependencies may impose additional restrictions.
 
 ## Development
 
