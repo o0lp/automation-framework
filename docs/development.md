@@ -9,7 +9,7 @@ CI checks formatting, builds and tests on Linux, Windows, and macOS, packs the p
 Pack them into a folder, with a version that does not exist yet and is higher than the published one:
 
 ```shell
-dotnet pack Softly.Automation.slnx -c Release -p:Version=0.3.1-local.1 -o artifacts
+dotnet pack Softly.Automation.slnx -c Release -p:Version=0.5.1-local.1 -o artifacts
 ```
 
 In the other repository, add that folder as a package source next to nuget.org and reference the version. A `nuget.config` like the one in [`eng/package-check`](../eng/package-check/nuget.config) does this and makes sure that `Softly.Automation*` packages only come from the folder. Raise the number each time you pack: NuGet caches packages by version and does not notice that a file changed.
@@ -17,13 +17,13 @@ In the other repository, add that folder as a package source next to nuget.org a
 To check the packages themselves:
 
 ```shell
-dotnet test eng/package-check -p:SoftlyAutomationVersion=0.3.1-local.1
+dotnet test eng/package-check -p:SoftlyAutomationVersion=0.5.1-local.1
 ```
 
 To check the template, which needs Chrome and PowerShell:
 
 ```shell
-eng/template-check.sh artifacts 0.3.1-local.1
+eng/template-check.sh artifacts 0.5.1-local.1
 ```
 
 CI also attaches the packed files to each run as the `packages` artifact, with the version from `Directory.Build.props`.
@@ -32,12 +32,12 @@ CI also attaches the packed files to each run as the `packages` artifact, with t
 
 The `publish.yml` workflow publishes packages when a version tag such as `v0.3.0` is pushed. The tag must match the shared `<Version>` in `Directory.Build.props`. The workflow builds, tests, and packs the solution and runs the package and template checks. It then attests where the packages were built, publishes them, and creates a GitHub release with the packages and an SBOM for each package that holds code or dependencies.
 
-The `v0.1.0` and `v0.2.0` tags exist, but nothing was published for them. The first predates this workflow, and nuget.org refused the packages of the second, which were still named `QA.Automation`. The first published version is therefore 0.3.0.
+The `v0.1.0` and `v0.2.0` tags exist, but nothing was published for them. The first predates this workflow, and nuget.org refused the packages of the second, which were still named `QA.Automation`. The first published version is therefore 0.3.0. Version 0.4.0 has no tag: its changes were released as part of 0.5.0.
 
 To release a version:
 
 1. Set `<Version>` in `Directory.Build.props`, date its heading in `changelog.md`, and merge.
-2. Publish a GitHub release with a new tag for that version, such as `v0.3.1`. This starts the workflow.
+2. Publish a GitHub release with a new tag for that version, such as `v0.5.1`. This starts the workflow.
 3. Check that all nine packages appear on nuget.org, then update `PackageValidationBaselineVersion`.
 
 The workflow depends on this setup:

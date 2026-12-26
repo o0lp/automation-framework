@@ -26,7 +26,7 @@
     <PublishRepositoryUrl>true</PublishRepositoryUrl>
     <EnablePackageValidation Condition="'$(IsPackable)' != 'false'">true</EnablePackageValidation>
     <!-- Update to the last published version after each release. Packing fails when a change breaks that version's API. -->
-    <PackageValidationBaselineVersion>0.3.0</PackageValidationBaselineVersion>
+    <PackageValidationBaselineVersion>0.5.0</PackageValidationBaselineVersion>
   </PropertyGroup>
   <ItemGroup>
     <!-- A package shows the README in its project folder on nuget.org, or else the one of the repository. -->
