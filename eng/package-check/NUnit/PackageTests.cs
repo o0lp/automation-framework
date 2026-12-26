@@ -5,7 +5,7 @@ using Softly.Extensions;
 
 namespace PackageCheck;
 
-public sealed class PackageTests : AutomationNUnitTests
+public sealed class PackageTests : SoftlyTest
 {
     [Test]
     public async Task RunsAProgramAndWritesAReport()

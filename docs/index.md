@@ -1,6 +1,7 @@
 # Softly.Automation documentation
 
 - [Getting started](getting-started.md): test-framework base classes, with an example for each runner.
+- [Extending the base class](extending.md): shared setup for a team, assertion options, and existing base classes.
 - [Running programs and reporting](running-and-reporting.md): desktop programs, budgets, split and retried suites, and merged reports.
 - [Browser testing](browser-testing.md): optional Selenium and Playwright packages, waits, and screenshots of failed tests.
 - [Development and releases](development.md): project layout, validation, and publication.

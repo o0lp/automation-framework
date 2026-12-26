@@ -7,7 +7,7 @@ using Waitr.Selenium;
 namespace PackageCheck;
 
 [TestClass]
-public sealed class PackageTests : AutomationMSTests
+public sealed class PackageTests : SoftlyTest
 {
     [TestMethod]
     public void ProvidesTheAdapterAndBothBrowserPackages()

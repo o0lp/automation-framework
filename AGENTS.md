@@ -7,7 +7,7 @@ For any coding agent that works in this repository. `CLAUDE.md` and `.github/cop
 NuGet packages named `Softly.Automation*` for .NET test automation, built on Softly (soft assertions), Fetchly (HTTP), and Waitr (waits):
 
 - `src/Softly.Automation`: shared dependencies only, no code.
-- `src/Softly.Automation.{MSTest,NUnit,XUnit,XUnit.V3}`: one base class each, which inherits the matching Softly adapter.
+- `src/Softly.Automation.{MSTest,NUnit,XUnit,XUnit.V3}`: `SoftlyTest`, which inherits the matching Softly adapter, and the older name `Automation*Tests`, which inherits `SoftlyTest`. Use `SoftlyTest` in docs and new code. A class cannot be named `Softly`, because that is a namespace.
 - `src/Softly.Automation.{Selenium,Playwright}`: optional browser dependencies, no code.
 - `src/Softly.Automation.Execution`: runs programs and test suites, checks budgets, and writes reports. It has no dependencies.
 - `src/Softly.Automation.Sample*`: programs and tests that the execution tests start. Some fail, crash, or hang on purpose. Do not fix them.
