@@ -1,10 +1,11 @@
 using System.Globalization;
+using System.Text.RegularExpressions;
 using System.Xml.Linq;
 
 namespace QA.Automation.Execution;
 
 /// <summary>Reads result files that test runners write.</summary>
-public static class TestResultFiles
+public static partial class TestResultFiles
 {
     /// <summary>Reads a TRX file, as written by <c>dotnet test --logger trx</c>.</summary>
     /// <remarks>If the run itself failed, for example because the test process crashed, a failed result is added for it.</remarks>
@@ -34,10 +35,16 @@ public static class TestResultFiles
             }
         }
 
+        // The xUnit adapter also logs each failed test as an error of the run. Those tests already have a result.
+        var failedNames = root.Descendants(ns + "UnitTestResult")
+            .Where(element => Text(element, "outcome") == "Failed")
+            .Select(element => Text(element, "testName"))
+            .ToHashSet();
         var summary = root.Element(ns + "ResultSummary");
         var errors = (summary?.Descendants(ns + "RunInfo") ?? [])
             .Where(info => Text(info, "outcome") == "Error")
             .Select(info => info.Element(ns + "Text")?.Value.Trim() ?? "")
+            .Where(text => !(XUnitFailureLine().Match(text) is { Success: true } line && failedNames.Contains(line.Groups["name"].Value)))
             .ToList();
         var summaryFailed = Text(summary, "outcome") is not ("Completed" or "Passed")
             && !results.Exists(result => result.Outcome == TestOutcome.Failed);
@@ -135,4 +142,7 @@ public static class TestResultFiles
 
     private static string WithoutPrefix(string name, string suite) =>
         suite.Length > 0 && name.StartsWith(suite + ".", StringComparison.Ordinal) ? name[(suite.Length + 1)..] : name;
+
+    [GeneratedRegex(@"^\[xUnit\.net [\d:.]+\]\s+(?<name>.+) \[FAIL\]$", RegexOptions.Singleline)]
+    private static partial Regex XUnitFailureLine();
 }

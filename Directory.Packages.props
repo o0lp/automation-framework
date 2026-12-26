@@ -12,6 +12,7 @@
     <PackageVersion Include="Softly.NUnit" Version="1.0.0" />
     <PackageVersion Include="Softly.XUnit" Version="1.0.0" />
     <PackageVersion Include="Softly.XUnit.V3" Version="1.0.0" />
+    <PackageVersion Include="coverlet.msbuild" Version="6.0.4" />
     <PackageVersion Include="Microsoft.NET.Test.Sdk" Version="18.13.0" />
     <PackageVersion Include="MSTest.TestAdapter" Version="4.5.3" />
     <PackageVersion Include="MSTest.TestFramework" Version="4.5.3" />

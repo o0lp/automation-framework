@@ -1,13 +1,26 @@
 # Changelog
 
-## Unreleased
+## 0.2.0 (unreleased)
 
+- Fix `TestResultFiles.ReadTrx` and `DotNetTestRunner` counting a failed xUnit test a second time as a failure of the run. A flaky xUnit test that passed when run again no longer fails the report. A failed fixture cleanup still does.
+- Fix `DotNetTestRunner` returning no results, instead of the documented error, when the filter in a `.runsettings` file matched no test.
+- Test `DotNetTestRunner` with MSTest and xUnit as well as NUnit, and require 91% line coverage of `QA.Automation.Execution`.
+- Add a package icon and validate that each package's target frameworks offer a compatible API.
+- Check every package from a separate project in CI and before publishing. Attach provenance and SBOMs to releases.
+- Test on macOS, and scan the code with CodeQL.
+- Document each runner's base class, screenshots of failed browser tests, and use in GitHub Actions.
+- Add agent instructions, a security policy, a code of conduct, and issue and pull request templates.
 - Add `QA.Automation.Execution`: run desktop programs with a time limit, check measured budgets, split a suite across processes, run failed tests again without hiding flaky ones, and merge TRX and NUnit results into Markdown and JUnit reports.
 - Update Softly and its test adapters to 1.0.0. `AutomationMSTests` now inherits `SoftlyMSTest`, which replaces the obsolete `SoftlyMSTestTest`.
 - Test the NUnit adapter with NUnit 5.0.0 and NUnit3TestAdapter 6.4.0.
 - Check the packed packages in CI by using them from a separate project.
 - Prepare version-tagged NuGet publishing with NuGet Trusted Publishing.
 - Add GitHub Sponsors and Buy Me a Coffee links to the README and packed package documentation.
+
+## 0.1.0 (2026-12-24)
+
+Tagged on GitHub only. No packages were published.
+
 - Update Softly and its test adapters to 0.5.0 and use its named HTTP status assertions.
 - Add optional Selenium and Playwright packages with their corresponding Waitr integrations.
 - Configure weekly Dependabot updates for NuGet and GitHub Actions.

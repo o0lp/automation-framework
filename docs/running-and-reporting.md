@@ -58,7 +58,7 @@ return report.ExitCode;
 
 ## Splitting and retries
 
-`DotNetTestRunner` takes a **built** test assembly for a project that runs on VSTest. It lists the tests, deals them out to `Processes` processes that run at the same time, and accounts for every test it listed.
+`DotNetTestRunner` takes a **built** test assembly for a project that runs on VSTest. It is tested with NUnit, MSTest, and xUnit. It lists the tests, deals them out to `Processes` processes that run at the same time, and accounts for every test it listed.
 
 - Tests in different processes overlap even if the test framework would not run them in parallel, so they must not share files or ports. One-time setup runs once in each process.
 - With `Retries`, only tests that reported a failure run again, in one process. A test that then passes is `Flaky`: it keeps its first failure message, and the report lists it. It does not fail the report unless you set `FailOnFlaky`.
@@ -71,11 +71,19 @@ return report.ExitCode;
 
 `ReportWriter.Write` creates `summary.md`, `junit.xml`, and an `attachments` folder. `TestReport.ExitCode` is 1 when something failed and also when no test ran at all.
 
-`TestResultFiles` reads TRX files and NUnit 3 XML files, including the Unity Test Framework's `-testResults` output. A run that failed outside a test, such as in a one-time teardown, adds a failure of its own.
+`TestResultFiles` reads TRX files and NUnit 3 XML files, including the Unity Test Framework's `-testResults` output. A run that failed outside a test, such as in a one-time teardown or an xUnit fixture cleanup, adds a failure of its own.
 
-On GitHub Actions, append the summary to the job page:
+On GitHub Actions, run the console project from [One command for everything](#one-command-for-everything), show the summary on the job page, and keep the report and its attachments. This example assumes that the project is in `tests/Checks`:
 
 ```yaml
+- run: dotnet build -c Release
+- run: dotnet run --project tests/Checks -c Release --no-build
 - run: cat TestResults/report/summary.md >> "$GITHUB_STEP_SUMMARY"
   if: always()
+  shell: bash
+- uses: actions/upload-artifact@v7
+  if: always()
+  with:
+    name: test-report
+    path: TestResults/report
 ```

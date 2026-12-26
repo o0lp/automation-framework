@@ -1,11 +1,16 @@
 # QA.Automation
 
 [![CI](https://github.com/o0lp/automation-framework/actions/workflows/ci.yml/badge.svg)](https://github.com/o0lp/automation-framework/actions/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/o0lp/automation-framework/blob/main/LICENSE)
 [![Sponsor](https://img.shields.io/badge/sponsor-GitHub%20Sponsors-ea4aaa?logo=githubsponsors&logoColor=white)](https://github.com/sponsors/o0lp)
 [![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-support-FFDD00?logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/greggismonb)
 
 A starting point for .NET test automation using [Softly](https://github.com/o0lp/Softly) for soft assertions, [Fetchly](https://github.com/o0lp/fetchly) for HTTP requests, and [Waitr](https://github.com/o0lp/waitr) for condition-based waits.
+
+- **One base class per test.** Inherit it and every Softly assertion in the test is recorded, so a test reports all of its failures and not only the first.
+- **API and browser checks together.** Fetchly and Waitr are ready to use, with optional Selenium and Playwright packages.
+- **Reports you can trust.** `QA.Automation.Execution` splits and retries a suite, lists flaky tests instead of hiding them, and treats a crash, a timeout, or a missing result as a failure.
+- **Your runner, your browser.** Works with MSTest, NUnit, xUnit v2, and xUnit v3, and does not wrap the libraries that you already know.
 
 > **Support QA.Automation.** QA.Automation is free and MIT licensed. If it helps your team, please consider [sponsoring on GitHub](https://github.com/sponsors/o0lp) or [buying me a coffee](https://buymeacoffee.com/greggismonb). Your support helps fund maintenance and improvements.
 
@@ -22,7 +27,7 @@ A starting point for .NET test automation using [Softly](https://github.com/o0lp
 | `QA.Automation.Selenium` | Optional Selenium dependencies and Waitr Selenium waits. |
 | `QA.Automation.Playwright` | Optional Playwright dependencies and Waitr Playwright waits. |
 
-These packages are not yet published; see [using them before that](docs/development.md#using-the-packages-before-they-are-published). `QA.Automation.Execution` has no dependencies. Each adapter depends on `QA.Automation` and the matching Softly adapter. Install a test runner and its test SDK separately in your test project. Browser packages are independent of the runner adapters and can be added alongside whichever adapter you use.
+These packages are not yet published; see [using them before that](https://github.com/o0lp/automation-framework/blob/main/docs/development.md#using-the-packages-before-they-are-published). `QA.Automation.Execution` has no dependencies. Each adapter depends on `QA.Automation` and the matching Softly adapter. Install a test runner and its test SDK separately in your test project. Browser packages are independent of the runner adapters and can be added alongside whichever adapter you use.
 
 ## Quick start
 
@@ -49,7 +54,7 @@ public sealed class ExampleTests : AutomationMSTests
 
 Replace the example URL with an accessible endpoint. `await` is still required for asynchronous requests and waits; condition-based waits are not a replacement for awaiting work.
 
-See the [documentation guide](docs/index.md) for runner base classes, [running programs and reporting](docs/running-and-reporting.md), [browser support](docs/browser-testing.md), local builds, and release setup. Packages target .NET Standard 2.0 and 2.1, and .NET 8, 9, 10, and 11, except `QA.Automation.Execution`, which targets only .NET 8 and later. The NUnit adapter is tested with NUnit 5. This repository has not verified every compatible host, including .NET Framework and Unity; dependencies may impose additional restrictions.
+See the [documentation guide](https://github.com/o0lp/automation-framework/blob/main/docs/index.md) for runner base classes, [running programs and reporting](https://github.com/o0lp/automation-framework/blob/main/docs/running-and-reporting.md), [browser support](https://github.com/o0lp/automation-framework/blob/main/docs/browser-testing.md), local builds, and release setup. Packages target .NET Standard 2.0 and 2.1, and .NET 8, 9, 10, and 11, except `QA.Automation.Execution`, which targets only .NET 8 and later. The NUnit adapter is tested with NUnit 5. This repository has not verified every compatible host, including .NET Framework and Unity; dependencies may impose additional restrictions.
 
 ## Development
 
@@ -61,4 +66,4 @@ dotnet test QA.Automation.slnx -c Release --no-build
 dotnet pack QA.Automation.slnx -c Release --no-build -o artifacts
 ```
 
-Running all tests requires the .NET 8, 9, 10, and 11 runtimes. See [CONTRIBUTING.md](CONTRIBUTING.md).
+Running all tests requires the .NET 11 SDK and the .NET 8, 9, and 10 runtimes. See [CONTRIBUTING.md](https://github.com/o0lp/automation-framework/blob/main/CONTRIBUTING.md), and [AGENTS.md](https://github.com/o0lp/automation-framework/blob/main/AGENTS.md) if you work with a coding agent. Report security problems as described in [SECURITY.md](https://github.com/o0lp/automation-framework/blob/main/SECURITY.md).

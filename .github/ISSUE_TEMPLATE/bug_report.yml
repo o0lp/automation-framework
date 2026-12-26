@@ -1,0 +1,31 @@
+name: Bug report
+description: Something does not behave as documented
+labels: [bug]
+body:
+  - type: input
+    id: version
+    attributes:
+      label: Package and version
+      placeholder: QA.Automation.NUnit 0.2.0
+    validations:
+      required: true
+  - type: input
+    id: runtime
+    attributes:
+      label: Operating system, .NET version and test framework
+      placeholder: Windows 11, net10.0, NUnit 5
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Minimal reproduction
+      description: Code and output. Remove secrets and private URLs first.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected and actual behavior
+    validations:
+      required: true

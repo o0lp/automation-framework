@@ -1,5 +1,5 @@
 <Project Sdk="Microsoft.NET.Sdk">
-  <!-- Uses the packed packages from ../../artifacts, before they are published. Not part of the solution. -->
+  <!-- Uses the packed packages from ../../../artifacts, before they are published. Not part of the solution. -->
   <PropertyGroup>
     <TargetFramework>net8.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
