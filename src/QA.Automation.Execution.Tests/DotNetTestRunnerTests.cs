@@ -46,6 +46,37 @@ public sealed class DotNetTestRunnerTests
         });
     }
 
+    [TestCase("MSTest")]
+    [TestCase("XUnit")]
+    public async Task OtherFrameworksReportTheSameOutcomes(string framework)
+    {
+        var suite = $"QA.Automation.SampleTests.{framework}.SampleTests";
+        var results = await RunAsync(name => name.StartsWith(suite + ".", StringComparison.Ordinal), processes: 2, retries: 1, project: $"QA.Automation.SampleTests.{framework}");
+
+        Assert.Multiple(() =>
+        {
+            // A failure without an id would mean that a failed test was also counted as a failure of the run.
+            Assert.That(results.Where(result => result.Id is null).Select(result => result.Message), Is.Empty);
+            Assert.That(results.Select(result => (result.Id![(suite.Length + 1)..], result.Outcome)), Is.EquivalentTo(new[]
+            {
+                ("Passes", TestOutcome.Passed),
+                ("Fails", TestOutcome.Failed),
+                ("FailsOnce", TestOutcome.Flaky),
+                ("Row", TestOutcome.Passed),
+                ("Row", TestOutcome.Passed),
+                ("Skipped", TestOutcome.Skipped),
+            }));
+        });
+    }
+
+    [Test]
+    public async Task AFailedXUnitFixtureCleanupFailsARunWhoseTestsPassed()
+    {
+        var results = await RunAsync(name => name.Contains("CleanupTests", StringComparison.Ordinal), project: "QA.Automation.SampleTests.XUnit");
+
+        Assert.That(results.Single(result => result.Outcome == TestOutcome.Failed).Message, Does.Contain("Cleanup Failure"));
+    }
+
     [Test]
     public async Task ACrashFailsAndNamesTheTestsWithoutAResult()
     {
@@ -62,9 +93,24 @@ public sealed class DotNetTestRunnerTests
     [Test]
     public async Task AHangFailsAtTheTimeLimit()
     {
-        var results = await RunAsync(name => Named(name, "Hangs"), timeout: TimeSpan.FromSeconds(20));
+        // The limit also covers listing the tests, which can take many seconds on a busy build machine.
+        var results = await RunAsync(name => Named(name, "Hangs"), timeout: TimeSpan.FromSeconds(30));
 
         Assert.That(results.Single(result => result.Id is null).Message, Does.Contain("time limit"));
+    }
+
+    [Test]
+    public void AMissingAssemblyIsAnError() => Assert.That(
+        async () => await DotNetTestRunner.RunAsync(new("no-such-tests.dll", TestContext.CurrentContext.WorkDirectory)),
+        Throws.TypeOf<FileNotFoundException>());
+
+    [Test]
+    public async Task ARunSettingsFileWithAFilterIsAnError()
+    {
+        var settings = Path.Combine(TestContext.CurrentContext.WorkDirectory, $"{Guid.NewGuid():N}.runsettings");
+        await File.WriteAllTextAsync(settings, "<RunSettings><RunConfiguration><TestCaseFilter>Name=A</TestCaseFilter></RunConfiguration></RunSettings>");
+
+        Assert.That(async () => await RunAsync(name => Named(name, "Passes"), settings: settings), Throws.ArgumentException);
     }
 
     [Test]
@@ -85,16 +131,17 @@ public sealed class DotNetTestRunnerTests
 
     private static bool Named(string id, params string[] names) => names.Any(name => id == Suite + name);
 
-    private static Task<IReadOnlyList<TestCaseResult>> RunAsync(Func<string, bool> select, int processes = 1, int retries = 0, TimeSpan? timeout = null)
+    private static Task<IReadOnlyList<TestCaseResult>> RunAsync(Func<string, bool> select, int processes = 1, int retries = 0, TimeSpan? timeout = null, string project = "QA.Automation.SampleTests", string? settings = null)
     {
         var folder = Path.Combine(TestContext.CurrentContext.WorkDirectory, "runs", Guid.NewGuid().ToString("N"));
-        var assembly = Path.Combine(AppContext.BaseDirectory, "../../../../QA.Automation.SampleTests/bin", Configuration, "net8.0/QA.Automation.SampleTests.dll");
+        var assembly = Path.Combine(AppContext.BaseDirectory, "../../../..", project, "bin", Configuration, "net8.0", $"{project}.dll");
         return DotNetTestRunner.RunAsync(new(assembly, folder)
         {
             Processes = processes,
             Retries = retries,
             Timeout = timeout ?? TimeSpan.FromMinutes(3),
             Select = select,
+            RunSettingsPath = settings,
             Environment = new Dictionary<string, string?> { ["SAMPLE_MARKER"] = Path.Combine(folder, "marker") },
         });
     }

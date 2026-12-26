@@ -15,6 +15,8 @@ public static class DotNetTestRunner
     /// <param name="request">The tests to run.</param>
     /// <param name="cancellationToken">Stops the run and its processes.</param>
     /// <returns>The merged results.</returns>
+    /// <exception cref="ArgumentException">The run settings file holds a test case filter.</exception>
+    /// <exception cref="FileNotFoundException">The test assembly or the run settings file does not exist.</exception>
     /// <exception cref="InvalidOperationException">The tests in the assembly could not be listed.</exception>
     public static async Task<IReadOnlyList<TestCaseResult>> RunAsync(DotNetTestRequest request, CancellationToken cancellationToken = default)
     {
@@ -26,6 +28,9 @@ public static class DotNetTestRunner
         {
             throw new FileNotFoundException("Build the test project first. The test assembly does not exist.", assembly);
         }
+
+        // Checked before listing, because a filter in the file could leave no tests to report the problem for.
+        _ = CreateSettings(request.RunSettingsPath, []);
 
         var root = Path.Combine(
             Path.GetFullPath(request.ResultsDirectory),

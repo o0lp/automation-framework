@@ -25,7 +25,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, windows-latest]
+        os: [ubuntu-latest, windows-latest, macos-latest]
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-dotnet@v6
@@ -43,12 +43,15 @@ jobs:
       - run: dotnet restore QA.Automation.slnx
       - run: dotnet format QA.Automation.slnx --verify-no-changes --no-restore
       - run: dotnet build QA.Automation.slnx -c Release --no-restore
-      - run: dotnet test QA.Automation.slnx -c Release --no-build --logger trx --results-directory TestResults
+      - name: Test (enforces the line-coverage threshold)
+        run: dotnet test QA.Automation.slnx -c Release --no-build --logger trx --results-directory TestResults
       - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: test-results-${{ matrix.os }}
-          path: TestResults/**
+          path: |
+            TestResults/**
+            src/**/coverage.*.cobertura.xml
           if-no-files-found: ignore
 
   package:
@@ -72,6 +75,12 @@ jobs:
           output=$(dotnet list QA.Automation.slnx package --vulnerable --include-transitive 2>&1) || { echo "$output"; exit 1; }
           echo "$output"
           if echo "$output" | grep -q "has the following vulnerable"; then exit 1; fi
+          # Deprecation is only enforced for the packages that ship. Test-only dependencies are exempt.
+          for name in "" .Execution .MSTest .NUnit .XUnit .XUnit.V3 .Selenium .Playwright; do
+            output=$(dotnet list "src/QA.Automation$name" package --deprecated --include-transitive 2>&1) || { echo "$output"; exit 1; }
+            echo "$output"
+            if echo "$output" | grep -q "has the following deprecated"; then exit 1; fi
+          done
       - uses: actions/upload-artifact@v7
         with:
           name: packages

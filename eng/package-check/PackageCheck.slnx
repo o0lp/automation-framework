@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="MSTest/PackageCheck.MSTest.csproj" />
+  <Project Path="NUnit/PackageCheck.NUnit.csproj" />
+  <Project Path="XUnit/PackageCheck.XUnit.csproj" />
+  <Project Path="XUnit.V3/PackageCheck.XUnit.V3.csproj" />
+</Solution>

@@ -26,6 +26,14 @@ public sealed class ReportTests
     public void AnEmptyReportIsAFailure() => Assert.That(new TestReport("R", []).ExitCode, Is.EqualTo(1));
 
     [Test]
+    public void ListsSkippedTestsAndSaysWhenNothingRan()
+    {
+        var markdown = ReportWriter.ToMarkdown(new("R", [new("S", "Later", TestOutcome.Skipped) { Message = "not yet" }]));
+
+        Assert.That(markdown, Does.Contain("No test ran.").And.Contain("- S: Later (not yet)"));
+    }
+
+    [Test]
     public void WritesTheSummaryJUnitAndAttachments()
     {
         var shot = Path.Combine(_folder, "hole 1.png");
@@ -99,9 +107,63 @@ public sealed class ReportTests
         Assert.That(results.Single(result => result.Outcome == TestOutcome.Failed).Message, Is.EqualTo("teardown broke"));
     }
 
+    [Test]
+    public void ReadsDataRowsAndAttachmentsFromTrx()
+    {
+        var results = ReadTrx("""
+            <UnitTestResult testId="1" testName="Rows" outcome="Failed"><InnerResults>
+              <UnitTestResult testId="1" testName="Rows (1)" outcome="Passed" duration="00:00:01.5" />
+              <UnitTestResult testId="1" testName="Rows (2)" outcome="Failed" relativeResultsDirectory="r">
+                <Output><ErrorInfo><Message>broke</Message><StackTrace>at Rows</StackTrace></ErrorInfo></Output>
+                <ResultFiles><ResultFile path="a.png" /></ResultFiles>
+              </UnitTestResult>
+            </InnerResults></UnitTestResult>
+            """, "Failed");
+
+        Assert.Multiple(() =>
+        {
+            Assert.That(results.Select(result => (result.Name, result.Outcome)), Is.EqualTo(new[] { ("Rows (1)", TestOutcome.Passed), ("Rows (2)", TestOutcome.Failed) }));
+            Assert.That(results.Select(result => result.Id), Is.All.EqualTo("G.T.Rows"));
+            Assert.That(results[0].Duration, Is.EqualTo(TimeSpan.FromSeconds(1.5)));
+            Assert.That((results[1].Message, results[1].Details), Is.EqualTo(("broke", "at Rows")));
+            Assert.That(results[1].Attachments.Single(), Is.EqualTo(Path.Combine(_folder, "In", "r", "a.png")));
+        });
+    }
+
+    [TestCase("[xUnit.net 00:00:00.29]     G.T.Rows [FAIL]", 1)]
+    [TestCase("[xUnit.net 00:00:00.29]     G.T.Other [FAIL]", 2)]
+    [TestCase("[xUnit.net 00:00:00.29]     [Test Class Cleanup Failure (G.T)] System.Exception", 2)]
+    [TestCase("The active test run was aborted.", 2)]
+    public void OnlyTheXUnitLineOfAReportedFailureIsNotAFailureOfTheRun(string error, int failures)
+    {
+        var results = ReadTrx("""<UnitTestResult testId="1" testName="G.T.Rows" outcome="Failed" />""", "Failed", error);
+
+        Assert.That(results.Count(result => result.Outcome == TestOutcome.Failed), Is.EqualTo(failures));
+    }
+
+    [Test]
+    public void AFailedTrxRunWithoutAFailedTestIsAFailure()
+    {
+        var results = ReadTrx("""<UnitTestResult testId="1" testName="Rows" outcome="Passed" />""", "Failed");
+
+        Assert.That(results.Select(result => result.Outcome), Is.EqualTo(new[] { TestOutcome.Passed, TestOutcome.Failed }));
+    }
+
     [TestCase("<test-run>")]
     [TestCase("<other />")]
     public void AnUnreadableFileIsAnError(string content) => Assert.That(() => Read(content), Throws.TypeOf<InvalidDataException>());
+
+    private IReadOnlyList<TestCaseResult> ReadTrx(string results, string outcome, string? error = null)
+    {
+        var info = error is null ? "" : $"""<RunInfos><RunInfo outcome="Error"><Text>{error}</Text></RunInfo></RunInfos>""";
+        var path = Path.Combine(_folder, "results.trx");
+        File.WriteAllText(path, $"""
+            <TestRun xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010"><Results>{results}</Results>
+              <TestDefinitions><UnitTest id="1"><TestMethod className="G.T" name="Rows" /></UnitTest></TestDefinitions>
+              <ResultSummary outcome="{outcome}">{info}</ResultSummary></TestRun>
+            """);
+        return TestResultFiles.ReadTrx(path);
+    }
 
     private IReadOnlyList<TestCaseResult> Read(string content)
     {
