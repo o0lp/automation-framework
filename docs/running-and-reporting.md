@@ -1,6 +1,6 @@
 # Running programs and reporting
 
-`QA.Automation.Execution` holds the parts of a test setup that sit outside a single test: starting a desktop program, checking measured numbers against limits, running a slow suite in several processes, and merging everything into one report. It has no dependencies and works with any test framework.
+`Softly.Automation.Execution` holds the parts of a test setup that sit outside a single test: starting a desktop program, checking measured numbers against limits, running a slow suite in several processes, and merging everything into one report. It has no dependencies and works with any test framework.
 
 It targets .NET 8, 9, 10, and 11. It does not target .NET Standard, so it cannot be loaded inside Unity. Run it beside the program under test instead, and have that program write a JSON or NUnit result file.
 
@@ -9,7 +9,7 @@ It targets .NET 8, 9, 10, and 11. It does not target .NET Standard, so it cannot
 This is the whole of a console project that runs a test suite, a program with a self-test, and a Unity result file, and then exits with 0 or 1:
 
 ```csharp
-using QA.Automation.Execution;
+using Softly.Automation.Execution;
 
 var results = new List<TestCaseResult>();
 

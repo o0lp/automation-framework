@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>netstandard2.0;netstandard2.1;net8.0;net9.0;net10.0;net11.0</TargetFrameworks>
+    <Description>NUnit base class for Softly.Automation.</Description>
+    <PackageTags>testing;qa;automation;nunit</PackageTags>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <WarningsAsErrors>$(WarningsAsErrors);1591</WarningsAsErrors>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../Softly.Automation/Softly.Automation.csproj" />
+    <PackageReference Include="Softly.NUnit" />
+  </ItemGroup>
+</Project>
