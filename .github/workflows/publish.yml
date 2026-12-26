@@ -38,6 +38,8 @@ jobs:
       - run: dotnet pack Softly.Automation.slnx -c Release --no-build -o artifacts
       - name: Use the packed packages
         run: dotnet test eng/package-check -p:SoftlyAutomationVersion="${GITHUB_REF_NAME#v}"
+      - name: Create and test projects from the template
+        run: ./eng/template-check.sh artifacts "${GITHUB_REF_NAME#v}"
       - uses: actions/upload-artifact@v7
         with:
           name: packages

@@ -1,0 +1,164 @@
+{
+  "$schema": "http://json.schemastore.org/template",
+  "author": "o0lp",
+  "classifications": [
+    "Test",
+    "QA",
+    "Automation"
+  ],
+  "identity": "Softly.Automation.Templates.Tests",
+  "groupIdentity": "Softly.Automation.Tests",
+  "name": "QA automation tests (Softly.Automation)",
+  "shortName": "softly-tests",
+  "description": "A test project for API and browser tests that report every failed check, with a sample to start from.",
+  "tags": {
+    "language": "C#",
+    "type": "project"
+  },
+  "sourceName": "Company.Tests",
+  "preferNameDirectory": true,
+  "symbols": {
+    "runner": {
+      "type": "parameter",
+      "datatype": "choice",
+      "defaultValue": "nunit",
+      "description": "The test framework.",
+      "choices": [
+        {
+          "choice": "nunit",
+          "description": "NUnit"
+        },
+        {
+          "choice": "mstest",
+          "description": "MSTest"
+        },
+        {
+          "choice": "xunit",
+          "description": "xUnit v3"
+        }
+      ],
+      "enableQuotelessLiterals": true
+    },
+    "browser": {
+      "type": "parameter",
+      "datatype": "choice",
+      "defaultValue": "none",
+      "description": "The library for browser tests.",
+      "choices": [
+        {
+          "choice": "none",
+          "description": "API tests only"
+        },
+        {
+          "choice": "playwright",
+          "description": "Playwright"
+        },
+        {
+          "choice": "selenium",
+          "description": "Selenium with Chrome"
+        }
+      ],
+      "enableQuotelessLiterals": true
+    },
+    "framework": {
+      "type": "parameter",
+      "datatype": "choice",
+      "defaultValue": "net10.0",
+      "replaces": "net10.0",
+      "description": "The target framework.",
+      "choices": [
+        {
+          "choice": "net8.0",
+          "description": ".NET 8"
+        },
+        {
+          "choice": "net9.0",
+          "description": ".NET 9"
+        },
+        {
+          "choice": "net10.0",
+          "description": ".NET 10"
+        },
+        {
+          "choice": "net11.0",
+          "description": ".NET 11"
+        }
+      ],
+      "enableQuotelessLiterals": true
+    },
+    "packageVersion": {
+      "type": "generated",
+      "generator": "constant",
+      "parameters": {
+        "value": "0.0.0-version"
+      },
+      "replaces": "SOFTLY_AUTOMATION_VERSION"
+    },
+    "NUNIT": {
+      "type": "computed",
+      "value": "(runner == nunit)"
+    },
+    "MSTEST": {
+      "type": "computed",
+      "value": "(runner == mstest)"
+    },
+    "XUNIT": {
+      "type": "computed",
+      "value": "(runner == xunit)"
+    },
+    "PLAYWRIGHT": {
+      "type": "computed",
+      "value": "(browser == playwright)"
+    },
+    "SELENIUM": {
+      "type": "computed",
+      "value": "(browser == selenium)"
+    },
+    "BROWSER": {
+      "type": "computed",
+      "value": "(browser != none)"
+    },
+    "skipRestore": {
+      "type": "parameter",
+      "datatype": "bool",
+      "defaultValue": "false",
+      "description": "Do not restore the NuGet packages of the new project."
+    }
+  },
+  "sources": [
+    {
+      "exclude": [
+        "**/bin/**",
+        "**/obj/**",
+        ".template.config/**"
+      ],
+      "modifiers": [
+        {
+          "condition": "(!BROWSER)",
+          "exclude": [
+            "OrderPage.cs",
+            "OrderPageTests.cs"
+          ]
+        }
+      ]
+    }
+  ],
+  "primaryOutputs": [
+    {
+      "path": "Company.Tests.csproj"
+    }
+  ],
+  "postActions": [
+    {
+      "description": "Restore the NuGet packages of the new project.",
+      "manualInstructions": [
+        {
+          "text": "Run 'dotnet restore'"
+        }
+      ],
+      "actionId": "210D431B-A78B-4D2F-B762-4ED3E3EA9025",
+      "continueOnError": true,
+      "condition": "(!skipRestore)"
+    }
+  ]
+}

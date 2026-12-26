@@ -27,12 +27,23 @@ Softly.Automation is a QA automation testing framework for .NET. Use it to write
 | `Softly.Automation.XUnit.V3` | xUnit v3 base class `SoftlyTest`. |
 | `Softly.Automation.Selenium` | Optional Selenium dependencies and Waitr Selenium waits. |
 | `Softly.Automation.Playwright` | Optional Playwright dependencies and Waitr Playwright waits. |
+| `Softly.Automation.Templates` | `dotnet new softly-tests`, which creates a test project to start from. |
 
 All packages share one version. `Softly.Automation.Execution` has no dependencies. Each adapter depends on `Softly.Automation` and the matching Softly adapter. Install a test runner and its test SDK separately in your test project. Browser packages are independent of the runner adapters and can be added alongside whichever adapter you use.
 
 ## Install
 
-Add the package for your test runner to an existing test project:
+Start a new test project from the template. Its sample tests pass right away:
+
+```shell
+dotnet new install Softly.Automation.Templates
+dotnet new softly-tests -n Shop.Tests --runner nunit --browser selenium
+dotnet test Shop.Tests
+```
+
+`--runner` is `nunit`, `mstest`, or `xunit`, and `--browser` is `none`, `playwright`, or `selenium`. Playwright also needs its [browsers](https://playwright.dev/dotnet/docs/browsers) installed.
+
+Or add the package for your test runner to an existing test project:
 
 ```shell
 dotnet add package Softly.Automation.NUnit       # or .MSTest, .XUnit, .XUnit.V3

@@ -10,6 +10,7 @@ A QA automation testing framework for .NET, published as NuGet packages named `S
 - `src/Softly.Automation.{MSTest,NUnit,XUnit,XUnit.V3}`: `SoftlyTest`, which inherits the matching Softly adapter, and the older name `Automation*Tests`, which inherits `SoftlyTest`. Use `SoftlyTest` in docs and new code. A class cannot be named `Softly`, because that is a namespace.
 - `src/Softly.Automation.{Selenium,Playwright}`: optional browser dependencies, no code.
 - `src/Softly.Automation.Execution`: runs programs and test suites, checks budgets, and writes reports. It has no dependencies.
+- `src/Softly.Automation.Templates`: the `dotnet new softly-tests` template. `content/` is not compiled with the solution, so check a change with `eng/template-check.sh`. Keep its package versions equal to `Directory.Packages.props`; the check compares them.
 - `src/Softly.Automation.Sample*`: programs and tests that the execution tests start. Some fail, crash, or hang on purpose. Do not fix them.
 - `eng/package-check`: uses the packed packages as another repository would. It is outside the solution.
 
@@ -41,7 +42,7 @@ dotnet test Softly.Automation.slnx -c Release --no-build
 - The build must have no warnings. Follow `.editorconfig`, and do not suppress a diagnostic to get past it.
 - `Softly.Automation.Execution` must keep at least 91% line coverage. Do not lower the threshold or exclude hand-written code.
 - Add a regression test for each fix. Test changes to `DotNetTestRunner` or `TestResultFiles` with NUnit, MSTest, and xUnit, because their result files differ.
-- After a packaging change, also run the [package check](docs/development.md#using-the-packages-before-a-release).
+- After a packaging change, also run the [package and template checks](docs/development.md#using-the-packages-before-a-release).
 
 ## Documentation and versions
 

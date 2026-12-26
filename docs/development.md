@@ -1,8 +1,8 @@
 # Development and releases
 
-The solution contains a framework-independent package, an execution and reporting package, four runner adapters, two optional browser packages, and their test projects. Versions are managed in `Directory.Packages.props`; shared build and package metadata are in `Directory.Build.props`. Dependabot checks NuGet packages and GitHub Actions weekly.
+The solution contains a framework-independent package, an execution and reporting package, four runner adapters, two optional browser packages, a package of `dotnet new` templates, and their test projects. Versions are managed in `Directory.Packages.props`; shared build and package metadata are in `Directory.Build.props`. Dependabot checks NuGet packages and GitHub Actions weekly.
 
-CI checks formatting, builds and tests on Linux, Windows, and macOS, packs the packages, and audits dependencies. The tests fail when line coverage of `Softly.Automation.Execution` is below 91%. CodeQL scans that package too. CI also runs `eng/package-check`, small projects outside the solution that use the packed packages as another repository would. Between them they cover every package. The test projects target .NET 8, 9, 10, and 11, while the package projects, except `Softly.Automation.Execution`, additionally build .NET Standard 2.0 and 2.1 assets. The `Softly.Automation.SampleTests*` projects hold tests that fail, crash, or hang on purpose; the execution tests run them, and `dotnet test` on the solution does not. Passing those builds alone does not establish support for all compatible runtimes.
+CI checks formatting, builds and tests on Linux, Windows, and macOS, packs the packages, and audits dependencies. The tests fail when line coverage of `Softly.Automation.Execution` is below 91%. CodeQL scans that package too. CI also runs `eng/package-check`, small projects outside the solution that use the packed packages as another repository would. Between them they cover every package except the templates, which `eng/template-check.sh` covers: it creates a project for each test runner and browser choice and runs its tests. The test projects target .NET 8, 9, 10, and 11, while the package projects, except `Softly.Automation.Execution`, additionally build .NET Standard 2.0 and 2.1 assets. The `Softly.Automation.SampleTests*` projects hold tests that fail, crash, or hang on purpose; the execution tests run them, and `dotnet test` on the solution does not. Passing those builds alone does not establish support for all compatible runtimes.
 
 ## Using the packages before a release
 
@@ -20,11 +20,17 @@ To check the packages themselves:
 dotnet test eng/package-check -p:SoftlyAutomationVersion=0.3.1-local.1
 ```
 
+To check the template, which needs Chrome and PowerShell:
+
+```shell
+eng/template-check.sh artifacts 0.3.1-local.1
+```
+
 CI also attaches the packed files to each run as the `packages` artifact, with the version from `Directory.Build.props`.
 
 ## NuGet releases
 
-The `publish.yml` workflow publishes packages when a version tag such as `v0.3.0` is pushed. The tag must match the shared `<Version>` in `Directory.Build.props`. The workflow builds, tests, and packs the solution and runs the package check. It then attests where the packages were built, publishes them, and creates a GitHub release with the packages and an SBOM for each.
+The `publish.yml` workflow publishes packages when a version tag such as `v0.3.0` is pushed. The tag must match the shared `<Version>` in `Directory.Build.props`. The workflow builds, tests, and packs the solution and runs the package and template checks. It then attests where the packages were built, publishes them, and creates a GitHub release with the packages and an SBOM for each package that holds code or dependencies.
 
 The `v0.1.0` and `v0.2.0` tags exist, but nothing was published for them. The first predates this workflow, and nuget.org refused the packages of the second, which were still named `QA.Automation`. The first published version is therefore 0.3.0.
 
@@ -32,7 +38,7 @@ To release a version:
 
 1. Set `<Version>` in `Directory.Build.props`, date its heading in `changelog.md`, and merge.
 2. Publish a GitHub release with a new tag for that version, such as `v0.3.1`. This starts the workflow.
-3. Check that all eight packages appear on nuget.org, then update `PackageValidationBaselineVersion`.
+3. Check that all nine packages appear on nuget.org, then update `PackageValidationBaselineVersion`.
 
 The workflow depends on this setup:
 
