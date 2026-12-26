@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>net8.0;net9.0;net10.0;net11.0</TargetFrameworks>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../QA.Automation.Execution/QA.Automation.Execution.csproj" />
+    <ProjectReference Include="../QA.Automation.SampleProgram/QA.Automation.SampleProgram.csproj" />
+    <!-- Built with this project and started as a separate process, so it is not referenced as an assembly. -->
+    <ProjectReference Include="../QA.Automation.SampleTests/QA.Automation.SampleTests.csproj" ReferenceOutputAssembly="false" SkipGetTargetFrameworkProperties="true" GlobalPropertiesToRemove="TargetFramework" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="NUnit" />
+    <PackageReference Include="NUnit3TestAdapter" />
+  </ItemGroup>
+</Project>

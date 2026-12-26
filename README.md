@@ -14,6 +14,7 @@ A starting point for .NET test automation using [Softly](https://github.com/o0lp
 | Package | Purpose |
 |---|---|
 | `QA.Automation` | Shared, framework-independent dependencies. |
+| `QA.Automation.Execution` | Runs desktop programs and test suites, checks measured budgets, and writes merged reports. |
 | `QA.Automation.MSTest` | MSTest base class `AutomationMSTests`. |
 | `QA.Automation.NUnit` | NUnit base class `AutomationNUnitTests`. |
 | `QA.Automation.XUnit` | xUnit v2 base class `AutomationXUnitTests`. |
@@ -21,7 +22,7 @@ A starting point for .NET test automation using [Softly](https://github.com/o0lp
 | `QA.Automation.Selenium` | Optional Selenium dependencies and Waitr Selenium waits. |
 | `QA.Automation.Playwright` | Optional Playwright dependencies and Waitr Playwright waits. |
 
-These packages are an initial scaffold and are not yet published. Each adapter depends on `QA.Automation` and the matching Softly adapter. Install a test runner and its test SDK separately in your test project. Browser packages are independent of the runner adapters and can be added alongside whichever adapter you use.
+These packages are not yet published; see [using them before that](docs/development.md#using-the-packages-before-they-are-published). `QA.Automation.Execution` has no dependencies. Each adapter depends on `QA.Automation` and the matching Softly adapter. Install a test runner and its test SDK separately in your test project. Browser packages are independent of the runner adapters and can be added alongside whichever adapter you use.
 
 ## Quick start
 
@@ -48,7 +49,7 @@ public sealed class ExampleTests : AutomationMSTests
 
 Replace the example URL with an accessible endpoint. `await` is still required for asynchronous requests and waits; condition-based waits are not a replacement for awaiting work.
 
-See the [documentation guide](docs/index.md) for runner base classes, [browser support](docs/browser-testing.md), local builds, and release setup. Packages target .NET Standard 2.0 and 2.1, and .NET 8, 9, 10, and 11. This scaffold has not verified every compatible host, including .NET Framework and Unity; dependencies may impose additional restrictions.
+See the [documentation guide](docs/index.md) for runner base classes, [running programs and reporting](docs/running-and-reporting.md), [browser support](docs/browser-testing.md), local builds, and release setup. Packages target .NET Standard 2.0 and 2.1, and .NET 8, 9, 10, and 11, except `QA.Automation.Execution`, which targets only .NET 8 and later. The NUnit adapter is tested with NUnit 5. This repository has not verified every compatible host, including .NET Framework and Unity; dependencies may impose additional restrictions.
 
 ## Development
 
