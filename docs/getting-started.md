@@ -1,6 +1,6 @@
 # Getting started
 
-Add the adapter package matching your test framework, as well as that framework's normal test SDK and runner. Packages are not yet published; during development use project references or a local NuGet feed.
+Add the adapter package matching your test framework, as well as that framework's normal test SDK and runner. Packages are not yet published; during development use project references or a [local NuGet feed](development.md#using-the-packages-before-they-are-published).
 
 | Framework | Namespace | Base class |
 |---|---|---|
