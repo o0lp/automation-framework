@@ -1,5 +1,5 @@
 <Project Sdk="Microsoft.NET.Sdk">
-  <!-- Uses the packed packages from ../../../artifacts, before they are published. Not part of the solution. -->
+  <!-- Uses the packed packages from ../../../artifacts, before a release. Not part of the solution. -->
   <PropertyGroup>
     <TargetFramework>net8.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
@@ -8,9 +8,9 @@
     <UseVSTest>true</UseVSTest>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="QA.Automation.MSTest" Version="$(QAAutomationVersion)" />
-    <PackageReference Include="QA.Automation.Playwright" Version="$(QAAutomationVersion)" />
-    <PackageReference Include="QA.Automation.Selenium" Version="$(QAAutomationVersion)" />
+    <PackageReference Include="Softly.Automation.MSTest" Version="$(SoftlyAutomationVersion)" />
+    <PackageReference Include="Softly.Automation.Playwright" Version="$(SoftlyAutomationVersion)" />
+    <PackageReference Include="Softly.Automation.Selenium" Version="$(SoftlyAutomationVersion)" />
     <PackageReference Include="MSTest.TestAdapter" Version="4.5.3" />
     <PackageReference Include="MSTest.TestFramework" Version="4.5.3" />
     <PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.13.0" />

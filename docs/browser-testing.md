@@ -1,19 +1,19 @@
 # Browser testing
 
-Add `QA.Automation.Selenium` or `QA.Automation.Playwright` alongside the adapter for your test runner. Each browser package depends on `QA.Automation` and the corresponding Waitr browser package; neither browser dependency is added to the core or runner adapters. Packages are not yet published, so use project references or a local NuGet feed while developing.
+Add `Softly.Automation.Selenium` or `Softly.Automation.Playwright` alongside the adapter for your test runner. Each browser package depends on `Softly.Automation` and the corresponding Waitr browser package; neither browser dependency is added to the core or runner adapters.
 
 The packages expose the existing Selenium or Playwright and Waitr APIs through their dependencies. They do not create, share, or dispose browser instances. Create and clean up drivers, browsers, contexts, and pages in your own test lifecycle, and isolate them appropriately for parallel tests.
 
 ## One base class for API and UI
 
-Both browser packages depend on `QA.Automation`, which provides Fetchly, Softly, and Waitr. Add one browser package and one runner adapter to the same test project; inherit only the runner base class. For example, with MSTest and Selenium:
+Both browser packages depend on `Softly.Automation`, which provides Fetchly, Softly, and Waitr. Add one browser package and one runner adapter to the same test project; inherit only the runner base class. For example, with MSTest and Selenium:
 
 ```csharp
 using Fetchly;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using OpenQA.Selenium;
 using OpenQA.Selenium.Chrome;
-using QA.Automation.MSTest;
+using Softly.Automation.MSTest;
 using Softly.Extensions;
 using Waitr.Selenium;
 
@@ -81,7 +81,7 @@ With NUnit and Playwright:
 using Microsoft.Playwright;
 using NUnit.Framework;
 using NUnit.Framework.Interfaces;
-using QA.Automation.NUnit;
+using Softly.Automation.NUnit;
 
 public abstract class BrowserTests : AutomationNUnitTests
 {
@@ -129,7 +129,7 @@ With MSTest and Selenium:
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using OpenQA.Selenium;
 using OpenQA.Selenium.Chrome;
-using QA.Automation.MSTest;
+using Softly.Automation.MSTest;
 
 public abstract class BrowserTests : AutomationMSTests
 {

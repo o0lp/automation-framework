@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>net8.0;net9.0;net10.0;net11.0</TargetFrameworks>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+    <!-- These tests start many processes and check time limits, so running every target at once overloads a build machine. -->
+    <TestTfmsInParallel>false</TestTfmsInParallel>
+    <CollectCoverage>true</CollectCoverage>
+    <CoverletOutputFormat>cobertura</CoverletOutputFormat>
+    <Include>[Softly.Automation.Execution]*</Include>
+    <ExcludeByAttribute>GeneratedCodeAttribute</ExcludeByAttribute>
+    <Threshold>91</Threshold>
+    <ThresholdType>line</ThresholdType>
+    <ThresholdStat>total</ThresholdStat>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../Softly.Automation.Execution/Softly.Automation.Execution.csproj" />
+    <ProjectReference Include="../Softly.Automation.SampleProgram/Softly.Automation.SampleProgram.csproj" />
+    <!-- Built with this project and started as separate processes, so they are not referenced as assemblies. -->
+    <ProjectReference Include="../Softly.Automation.SampleTests/Softly.Automation.SampleTests.csproj" ReferenceOutputAssembly="false" SkipGetTargetFrameworkProperties="true" GlobalPropertiesToRemove="TargetFramework" />
+    <ProjectReference Include="../Softly.Automation.SampleTests.MSTest/Softly.Automation.SampleTests.MSTest.csproj" ReferenceOutputAssembly="false" SkipGetTargetFrameworkProperties="true" GlobalPropertiesToRemove="TargetFramework" />
+    <ProjectReference Include="../Softly.Automation.SampleTests.XUnit/Softly.Automation.SampleTests.XUnit.csproj" ReferenceOutputAssembly="false" SkipGetTargetFrameworkProperties="true" GlobalPropertiesToRemove="TargetFramework" />
+    <PackageReference Include="coverlet.msbuild" PrivateAssets="all" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="NUnit" />
+    <PackageReference Include="NUnit3TestAdapter" />
+  </ItemGroup>
+</Project>

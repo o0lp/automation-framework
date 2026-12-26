@@ -4,13 +4,13 @@ For any coding agent that works in this repository. `CLAUDE.md` and `.github/cop
 
 ## What this is
 
-NuGet packages for .NET test automation, built on Softly (soft assertions), Fetchly (HTTP), and Waitr (waits):
+NuGet packages named `Softly.Automation*` for .NET test automation, built on Softly (soft assertions), Fetchly (HTTP), and Waitr (waits):
 
-- `src/QA.Automation`: shared dependencies only, no code.
-- `src/QA.Automation.{MSTest,NUnit,XUnit,XUnit.V3}`: one base class each, which inherits the matching Softly adapter.
-- `src/QA.Automation.{Selenium,Playwright}`: optional browser dependencies, no code.
-- `src/QA.Automation.Execution`: runs programs and test suites, checks budgets, and writes reports. It has no dependencies.
-- `src/QA.Automation.Sample*`: programs and tests that the execution tests start. Some fail, crash, or hang on purpose. Do not fix them.
+- `src/Softly.Automation`: shared dependencies only, no code.
+- `src/Softly.Automation.{MSTest,NUnit,XUnit,XUnit.V3}`: one base class each, which inherits the matching Softly adapter.
+- `src/Softly.Automation.{Selenium,Playwright}`: optional browser dependencies, no code.
+- `src/Softly.Automation.Execution`: runs programs and test suites, checks budgets, and writes reports. It has no dependencies.
+- `src/Softly.Automation.Sample*`: programs and tests that the execution tests start. Some fail, crash, or hang on purpose. Do not fix them.
 - `eng/package-check`: uses the packed packages as another repository would. It is outside the solution.
 
 ## Do not break consumers
@@ -22,7 +22,7 @@ NuGet packages for .NET test automation, built on Softly (soft assertions), Fetc
 
 ## Design rules
 
-- Keep `QA.Automation.Execution` free of package dependencies and independent of any test framework.
+- Keep `Softly.Automation.Execution` free of package dependencies and independent of any test framework.
 - Do not wrap Softly, Fetchly, Waitr, Selenium, or Playwright. Consumers use those APIs directly, and own their browsers.
 - A run must never look better than it was. A crash, a timeout, a missing result, or a missing measurement is a failure.
 - Fixes to Softly, Fetchly, or Waitr belong in their own repositories.
@@ -32,15 +32,15 @@ NuGet packages for .NET test automation, built on Softly (soft assertions), Fetc
 Run these with the .NET 11 SDK and the .NET 8, 9, and 10 runtimes installed:
 
 ```shell
-dotnet format QA.Automation.slnx
-dotnet build QA.Automation.slnx -c Release
-dotnet test QA.Automation.slnx -c Release --no-build
+dotnet format Softly.Automation.slnx
+dotnet build Softly.Automation.slnx -c Release
+dotnet test Softly.Automation.slnx -c Release --no-build
 ```
 
 - The build must have no warnings. Follow `.editorconfig`, and do not suppress a diagnostic to get past it.
-- `QA.Automation.Execution` must keep at least 91% line coverage. Do not lower the threshold or exclude hand-written code.
+- `Softly.Automation.Execution` must keep at least 91% line coverage. Do not lower the threshold or exclude hand-written code.
 - Add a regression test for each fix. Test changes to `DotNetTestRunner` or `TestResultFiles` with NUnit, MSTest, and xUnit, because their result files differ.
-- After a packaging change, also run the [package check](docs/development.md#using-the-packages-before-they-are-published).
+- After a packaging change, also run the [package check](docs/development.md#using-the-packages-before-a-release).
 
 ## Documentation and versions
 

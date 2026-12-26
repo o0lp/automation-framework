@@ -1,5 +1,5 @@
 using Microsoft.VisualStudio.TestTools.UnitTesting;
-using QA.Automation.MSTest;
+using Softly.Automation.MSTest;
 using Softly.Extensions;
 using Waitr.Playwright;
 using Waitr.Selenium;

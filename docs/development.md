@@ -2,31 +2,31 @@
 
 The solution contains a framework-independent package, an execution and reporting package, four runner adapters, two optional browser packages, and their test projects. Versions are managed in `Directory.Packages.props`; shared build and package metadata are in `Directory.Build.props`. Dependabot checks NuGet packages and GitHub Actions weekly.
 
-CI checks formatting, builds and tests on Linux, Windows, and macOS, packs the packages, and audits dependencies. The tests fail when line coverage of `QA.Automation.Execution` is below 91%. CodeQL scans that package too. CI also runs `eng/package-check`, small projects outside the solution that use the packed packages as another repository would. Between them they cover every package. The test projects target .NET 8, 9, 10, and 11, while the package projects, except `QA.Automation.Execution`, additionally build .NET Standard 2.0 and 2.1 assets. The `QA.Automation.SampleTests*` projects hold tests that fail, crash, or hang on purpose; the execution tests run them, and `dotnet test` on the solution does not. Passing those builds alone does not establish support for all compatible runtimes.
+CI checks formatting, builds and tests on Linux, Windows, and macOS, packs the packages, and audits dependencies. The tests fail when line coverage of `Softly.Automation.Execution` is below 91%. CodeQL scans that package too. CI also runs `eng/package-check`, small projects outside the solution that use the packed packages as another repository would. Between them they cover every package. The test projects target .NET 8, 9, 10, and 11, while the package projects, except `Softly.Automation.Execution`, additionally build .NET Standard 2.0 and 2.1 assets. The `Softly.Automation.SampleTests*` projects hold tests that fail, crash, or hang on purpose; the execution tests run them, and `dotnet test` on the solution does not. Passing those builds alone does not establish support for all compatible runtimes.
 
-## Using the packages before they are published
+## Using the packages before a release
 
 Pack them into a folder, with a version that does not exist yet:
 
 ```shell
-dotnet pack QA.Automation.slnx -c Release -p:Version=0.2.0-local.1 -o artifacts
+dotnet pack Softly.Automation.slnx -c Release -p:Version=0.3.0-local.1 -o artifacts
 ```
 
-In the other repository, add that folder as a package source next to nuget.org and reference the version. A `nuget.config` like the one in [`eng/package-check`](../eng/package-check/nuget.config) does this and makes sure that `QA.Automation*` packages only come from the folder. Raise the number each time you pack: NuGet caches packages by version and does not notice that a file changed.
+In the other repository, add that folder as a package source next to nuget.org and reference the version. A `nuget.config` like the one in [`eng/package-check`](../eng/package-check/nuget.config) does this and makes sure that `Softly.Automation*` packages only come from the folder. Raise the number each time you pack: NuGet caches packages by version and does not notice that a file changed.
 
 To check the packages themselves:
 
 ```shell
-dotnet test eng/package-check -p:QAAutomationVersion=0.2.0-local.1
+dotnet test eng/package-check -p:SoftlyAutomationVersion=0.3.0-local.1
 ```
 
 CI also attaches the packed files to each run as the `packages` artifact, with the version from `Directory.Build.props`.
 
 ## NuGet releases
 
-The `publish.yml` workflow publishes packages when a version tag such as `v0.2.0` is pushed. The tag must match the shared `<Version>` in `Directory.Build.props`. The workflow builds, tests, and packs the solution and runs the package check. It then attests where the packages were built, publishes them, and creates a GitHub release with the packages and an SBOM for each.
+The `publish.yml` workflow publishes packages when a version tag such as `v0.3.0` is pushed. The tag must match the shared `<Version>` in `Directory.Build.props`. The workflow builds, tests, and packs the solution and runs the package check. It then attests where the packages were built, publishes them, and creates a GitHub release with the packages and an SBOM for each.
 
-The `v0.1.0` and `v0.2.0` tags exist, but nothing was published for them. The first predates this workflow, and nuget.org refused the packages of the second. The first published version is therefore later than 0.2.0.
+The `v0.1.0` and `v0.2.0` tags exist, but nothing was published for them. The first predates this workflow, and nuget.org refused the packages of the second, which were still named `QA.Automation`. The first version to publish is therefore 0.3.0.
 
 Before the first release:
 

@@ -1,6 +1,6 @@
 name: Publish
 
-# Publishes to nuget.org when a version tag such as v0.2.0 is pushed.
+# Publishes to nuget.org when a version tag such as v0.3.0 is pushed.
 # The tag must match the <Version> in Directory.Build.props.
 on:
   push:
@@ -29,15 +29,15 @@ jobs:
         shell: bash
         run: |
           tag="${GITHUB_REF_NAME#v}"
-          version=$(dotnet msbuild src/QA.Automation/QA.Automation.csproj -getProperty:Version -nologo)
+          version=$(dotnet msbuild src/Softly.Automation/Softly.Automation.csproj -getProperty:Version -nologo)
           if [ "$tag" != "$version" ]; then
             echo "Tag $tag does not match project version $version"; exit 1
           fi
-      - run: dotnet build QA.Automation.slnx -c Release
-      - run: dotnet test QA.Automation.slnx -c Release --no-build
-      - run: dotnet pack QA.Automation.slnx -c Release --no-build -o artifacts
+      - run: dotnet build Softly.Automation.slnx -c Release
+      - run: dotnet test Softly.Automation.slnx -c Release --no-build
+      - run: dotnet pack Softly.Automation.slnx -c Release --no-build -o artifacts
       - name: Use the packed packages
-        run: dotnet test eng/package-check -p:QAAutomationVersion="${GITHUB_REF_NAME#v}"
+        run: dotnet test eng/package-check -p:SoftlyAutomationVersion="${GITHUB_REF_NAME#v}"
       - uses: actions/upload-artifact@v7
         with:
           name: packages
@@ -70,7 +70,7 @@ jobs:
           dotnet tool install --global CycloneDX --version 6.3.2
           mkdir sbom
           for name in "" .Execution .MSTest .NUnit .XUnit .XUnit.V3 .Selenium .Playwright; do
-            dotnet-CycloneDX "src/QA.Automation$name/QA.Automation$name.csproj" -o sbom -fn "QA.Automation$name.sbom.json" -F Json
+            dotnet-CycloneDX "src/Softly.Automation$name/Softly.Automation$name.csproj" -o sbom -fn "Softly.Automation$name.sbom.json" -F Json
           done
       - name: NuGet login (OIDC to short-lived API key)
         uses: NuGet/login@v1
