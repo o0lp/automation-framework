@@ -47,7 +47,7 @@ dotnet test Softly.Automation.slnx -c Release --no-build
 
 ## Documentation and versions
 
-- `README.md` in a `src/Softly.Automation.*` folder is that package's page on nuget.org. Use absolute links in it, and compile its examples when you change them.
+- `README.md` in a `src/Softly.Automation.*` folder is that package's page on nuget.org. Use absolute links in it, to the website for guides, and compile its examples when you change them.
 - For every pull request, audit `README.md`, the package READMEs, `docs/`, `changelog.md`, `CONTRIBUTING.md`, and this file against the code. Fix what is stale, and summarize the audit in the pull request.
 - A change to a shipped package needs an entry in `changelog.md`. `<Version>` in `Directory.Build.props` follows SemVer and must match the release tag.
 - Do not say that a package is published, or that a platform is supported, unless you checked.

@@ -38,7 +38,7 @@ eng/build-website.sh
 
 Open it with any local web server, for example `python3 -m http.server --directory website/_site`. The build fails on a broken link.
 
-The `website.yml` workflow builds the site for every pull request that changes it. It publishes the site to GitHub Pages from `main`, but only when Pages is turned on: in the repository settings, under Pages, set the source to "GitHub Actions". Then run the workflow once by hand.
+The `website.yml` workflow builds the site for every pull request that changes it. From `main`, it publishes the site to [o0lp.github.io/automation-framework](https://o0lp.github.io/automation-framework/) with GitHub Pages. This needs the source "GitHub Actions" in the repository settings, under Pages. To publish without a change, run the workflow by hand.
 
 ## NuGet releases
 

@@ -1,6 +1,6 @@
 name: Website
 
-# Builds the documentation site, and publishes it from main once GitHub Pages is turned on for the repository.
+# Builds the documentation site, and publishes it from main to GitHub Pages.
 on:
   push:
     branches: [main]

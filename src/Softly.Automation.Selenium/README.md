@@ -43,14 +43,15 @@ public sealed class OrderPageTests : SoftlyTest
 }
 ```
 
-Replace the example URL with one of your own. The [browser testing guide](https://github.com/o0lp/automation-framework/blob/main/docs/browser-testing.md#screenshots-of-failed-tests) shows how to share the browser setup and keep a screenshot when a test fails.
+Replace the example URL with one of your own. The [browser testing guide](https://o0lp.github.io/automation-framework/docs/browser-testing.html#screenshots-of-failed-tests) shows how to share the browser setup and keep a screenshot when a test fails.
 
 ## More
 
-- [Getting started](https://github.com/o0lp/automation-framework/blob/main/docs/getting-started.md)
-- [Shared setup for a team](https://github.com/o0lp/automation-framework/blob/main/docs/extending.md)
-- [Browser testing with Playwright or Selenium](https://github.com/o0lp/automation-framework/blob/main/docs/browser-testing.md)
-- [Split, retry, and report a test suite](https://github.com/o0lp/automation-framework/blob/main/docs/running-and-reporting.md)
+- [Getting started](https://o0lp.github.io/automation-framework/docs/getting-started.html)
+- [Shared setup for a team](https://o0lp.github.io/automation-framework/docs/extending.html)
+- [Browser testing with Playwright or Selenium](https://o0lp.github.io/automation-framework/docs/browser-testing.html)
+- [Split, retry, and report a test suite](https://o0lp.github.io/automation-framework/docs/running-and-reporting.html)
+- [Documentation website](https://o0lp.github.io/automation-framework/)
 - [All packages and source code](https://github.com/o0lp/automation-framework)
 - [Changelog](https://github.com/o0lp/automation-framework/blob/main/changelog.md)
 
