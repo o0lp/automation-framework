@@ -93,8 +93,8 @@ public sealed class DotNetTestRunnerTests
     [Test]
     public async Task AHangFailsAtTheTimeLimit()
     {
-        // The limit also covers listing the tests, which can take longer than 20 seconds on a busy build machine.
-        var results = await RunAsync(name => Named(name, "Hangs"), timeout: TimeSpan.FromSeconds(60));
+        // The limit also covers listing the tests, which can take many seconds on a busy build machine.
+        var results = await RunAsync(name => Named(name, "Hangs"), timeout: TimeSpan.FromSeconds(30));
 
         Assert.That(results.Single(result => result.Id is null).Message, Does.Contain("time limit"));
     }

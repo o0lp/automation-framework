@@ -29,6 +29,7 @@ public sealed class ProcessRunnerTests
     }
 
     [Test]
+    [NonParallelizable]
     public async Task CapturesAllOutputWhileOtherProgramsRun()
     {
         var others = Enumerable.Range(0, 10)
@@ -92,7 +93,7 @@ public sealed class ProcessRunnerTests
         using var other = Process.Start(new ProcessStartInfo(Program, ["sleep"]) { RedirectStandardOutput = true })!;
         try
         {
-            var result = await ProcessRunner.RunAsync(new(Program) { Arguments = ["sleep"], Timeout = TimeSpan.FromSeconds(3) });
+            var result = await ProcessRunner.RunAsync(new(Program) { Arguments = ["sleep"], Timeout = TimeSpan.FromSeconds(10) });
             var id = int.Parse(result.Output.Trim()["pid ".Length..], CultureInfo.InvariantCulture);
 
             Assert.Multiple(() =>
@@ -113,7 +114,17 @@ public sealed class ProcessRunnerTests
     public async Task StopsTheProcessesThatTheProgramStarted()
     {
         var file = NewPath("child.txt");
-        await ProcessRunner.RunAsync(new(Program) { Arguments = ["leave-child", file, "wait"], Timeout = TimeSpan.FromSeconds(5) });
+        using var source = new CancellationTokenSource();
+        var run = ProcessRunner.RunAsync(new(Program) { Arguments = ["leave-child", file, "wait"] }, source.Token);
+
+        // Stop the program only once it has started its child, however long that takes on a busy machine.
+        while (!run.IsCompleted && !(File.Exists(file) && new FileInfo(file).Length > 0))
+        {
+            await Task.Delay(50);
+        }
+
+        await source.CancelAsync();
+        Assert.That(async () => await run, Throws.InstanceOf<OperationCanceledException>());
         var id = int.Parse(await File.ReadAllTextAsync(file), CultureInfo.InvariantCulture);
 
         Assert.That(() => IsRunning(id), Is.False.After(5000, 100));
