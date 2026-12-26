@@ -1,0 +1,33 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Holds files for "dotnet new" and no code. eng/template-check creates and runs projects from it. -->
+  <PropertyGroup>
+    <TargetFramework>netstandard2.0</TargetFramework>
+    <PackageType>Template</PackageType>
+    <Title>Softly.Automation.Templates: project templates for QA automation testing in .NET</Title>
+    <Description>Project template for the Softly.Automation QA automation testing framework. One command creates a .NET test project with a working API test, and optionally a Playwright or Selenium browser test, for NUnit, MSTest or xUnit. Run: dotnet new softly-tests</Description>
+    <PackageTags>dotnet-new;templates;testing;qa;automation;test-automation;playwright;selenium;nunit;mstest;xunit</PackageTags>
+    <IncludeBuildOutput>false</IncludeBuildOutput>
+    <IncludeSymbols>false</IncludeSymbols>
+    <IncludeContentInPack>true</IncludeContentInPack>
+    <SuppressDependenciesWhenPacking>true</SuppressDependenciesWhenPacking>
+    <EnableDefaultItems>false</EnableDefaultItems>
+    <NoDefaultExcludes>true</NoDefaultExcludes>
+    <!-- No package or library to compare: this package has no API. -->
+    <EnablePackageValidation>false</EnablePackageValidation>
+    <NoWarn>$(NoWarn);NU5128</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <None Include="content/**" Exclude="content/**/bin/**;content/**/obj/**;content/**/template.json" Pack="true" PackagePath="content/%(RecursiveDir)%(Filename)%(Extension)" />
+    <None Include="content/tests/.template.config/template.json" />
+  </ItemGroup>
+  <!-- A new project uses the packages of the same version as the template. MSBuild turns a backslash into a slash here, so template.json must not hold one. -->
+  <Target Name="WriteTemplateConfig" BeforeTargets="GenerateNuspec;_GetPackageFiles">
+    <PropertyGroup>
+      <TemplateConfig>$(IntermediateOutputPath)template.json</TemplateConfig>
+    </PropertyGroup>
+    <WriteLinesToFile File="$(TemplateConfig)" Lines="$([System.IO.File]::ReadAllText('$(MSBuildProjectDirectory)/content/tests/.template.config/template.json').Replace('0.0.0-version', '$(Version)').Replace(';', '%3B'))" Overwrite="true" />
+    <ItemGroup>
+      <None Include="$(TemplateConfig)" Pack="true" PackagePath="content/tests/.template.config/template.json" />
+    </ItemGroup>
+  </Target>
+</Project>

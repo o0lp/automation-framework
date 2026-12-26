@@ -1,5 +1,21 @@
 # Getting started
 
+## A new test project
+
+Start a new test project from the template. Its sample tests pass right away:
+
+```shell
+dotnet new install Softly.Automation.Templates
+dotnet new softly-tests -n Shop.Tests --runner nunit --browser selenium
+dotnet test Shop.Tests
+```
+
+`--runner` is `nunit`, `mstest`, or `xunit`, and `--browser` is `none`, `playwright`, or `selenium`. Playwright also needs its [browsers](https://playwright.dev/dotnet/docs/browsers) installed.
+
+The project holds a base class for shared setup, an API test, and with a browser also a page object and a browser test. They run against a small sample site on your computer. Set the `BASE_URL` environment variable to test your own site.
+
+## An existing test project
+
 Add the adapter package matching your test framework, as well as that framework's normal test SDK and runner. For example, for NUnit:
 
 ```shell

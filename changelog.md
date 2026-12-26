@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.5.0 (unreleased)
+
+- Add `Softly.Automation.Templates`. `dotnet new softly-tests` creates a test project with a working API test, and optionally a Playwright or Selenium browser test, for NUnit, MSTest, or xUnit v3.
+
 ## 0.4.0 (2026-12-26)
 
 - Add `SoftlyTest`, a shorter base class with the same name in all four test framework packages. `AutomationMSTests`, `AutomationNUnitTests`, `AutomationXUnitTests`, and `AutomationXUnitV3Tests` still work and now inherit it.

@@ -10,6 +10,7 @@
   </Folder>
   <Project Path="src/Softly.Automation/Softly.Automation.csproj" />
   <Project Path="src/Softly.Automation.Execution/Softly.Automation.Execution.csproj" />
+  <Project Path="src/Softly.Automation.Templates/Softly.Automation.Templates.csproj" />
   <Project Path="src/Softly.Automation.Selenium/Softly.Automation.Selenium.csproj" />
   <Project Path="src/Softly.Automation.Playwright/Softly.Automation.Playwright.csproj" />
   <Project Path="src/Softly.Automation.Selenium.Tests/Softly.Automation.Selenium.Tests.csproj" />
