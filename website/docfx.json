@@ -1,0 +1,96 @@
+{
+  "$schema": "https://raw.githubusercontent.com/dotnet/docfx/main/schemas/docfx.schema.json",
+  "metadata": [
+    {
+      "src": [
+        {
+          "src": "../src",
+          "files": [
+            "Softly.Automation.Execution/*.csproj",
+            "Softly.Automation.MSTest/*.csproj",
+            "Softly.Automation.NUnit/*.csproj",
+            "Softly.Automation.XUnit/*.csproj",
+            "Softly.Automation.XUnit.V3/*.csproj"
+          ]
+        }
+      ],
+      "dest": "api",
+      "properties": {
+        "TargetFramework": "net8.0"
+      }
+    }
+  ],
+  "build": {
+    "content": [
+      {
+        "files": [
+          "index.md",
+          "toc.yml",
+          "api/*.yml"
+        ]
+      },
+      {
+        "src": "../docs",
+        "dest": "docs",
+        "files": [
+          "*.md",
+          "toc.yml"
+        ]
+      },
+      {
+        "src": "..",
+        "files": [
+          "changelog.md"
+        ]
+      }
+    ],
+    "resource": [
+      {
+        "src": "..",
+        "files": [
+          "icon.png"
+        ]
+      }
+    ],
+    "output": "_site",
+    "template": [
+      "default",
+      "modern",
+      "template"
+    ],
+    "postProcessors": [
+      "ExtractSearchIndex"
+    ],
+    "globalMetadata": {
+      "_appTitle": "Softly.Automation for .NET",
+      "_appName": "Softly.Automation",
+      "_appLogoPath": "icon.png",
+      "_appFaviconPath": "icon.png",
+      "_lang": "en",
+      "_enableSearch": true,
+      "_gitContribute": {
+        "repo": "https://github.com/o0lp/automation-framework",
+        "branch": "main"
+      },
+      "_appFooter": "Free and MIT licensed. <a href=\"https://github.com/sponsors/o0lp\">Sponsor on GitHub</a> or <a href=\"https://buymeacoffee.com/greggismonb\">buy me a coffee</a>.",
+      "_disableBreadcrumb": true
+    },
+    "fileMetadata": {
+      "_description": {
+        "../docs/getting-started.md": "Create a .NET QA automation test project with one command, or add Softly.Automation to NUnit, MSTest or xUnit. With C# examples.",
+        "../docs/extending.md": "Share setup across a test team in C#: inherit SoftlyTest, change the soft assertion options, or keep the base class you already have.",
+        "../docs/browser-testing.md": "Browser testing in C# with Playwright or Selenium: waits for page conditions, API and UI checks in one test, and screenshots of failed tests.",
+        "../docs/running-and-reporting.md": "Split a .NET test suite into parallel processes, retry failures, list flaky tests, and write Markdown and JUnit reports in GitHub Actions.",
+        "../docs/development.md": "How to build, test, and release the Softly.Automation packages.",
+        "../docs/index.md": "Guides for Softly.Automation, a QA automation testing framework for .NET.",
+        "../changelog.md": "What changed in each version of Softly.Automation.",
+        "index.md": "A free QA automation testing framework for .NET. Write API, browser and end-to-end tests in C# with NUnit, MSTest or xUnit, and see every failed check from one run."
+      }
+    },
+    "sitemap": {
+      "baseUrl": "https://o0lp.github.io/automation-framework",
+      "changefreq": "weekly",
+      "priority": 0.5
+    }
+  }
+}

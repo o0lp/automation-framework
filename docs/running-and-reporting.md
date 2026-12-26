@@ -1,4 +1,4 @@
-# Running programs and reporting
+# Running programs and reporting test results
 
 `Softly.Automation.Execution` holds the parts of a test setup that sit outside a single test: starting a desktop program, checking measured numbers against limits, running a slow suite in several processes, and merging everything into one report. It has no dependencies and works with any test framework.
 

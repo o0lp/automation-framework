@@ -14,3 +14,7 @@ coverage.cobertura.xml
 coverage.*.cobertura.xml
 TestResults/
 artifacts/
+
+# Documentation website
+website/_site/
+website/api/

@@ -1,0 +1,12 @@
+- name: Guides
+  href: ../docs/
+  homepage: ../docs/getting-started.md
+- name: API reference
+  href: api/
+  homepage: api/Softly.Automation.Execution.yml
+- name: Changelog
+  href: ../changelog.md
+- name: NuGet
+  href: https://www.nuget.org/packages/Softly.Automation
+- name: GitHub
+  href: https://github.com/o0lp/automation-framework

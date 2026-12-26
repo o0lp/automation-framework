@@ -1,0 +1,10 @@
+- name: Getting started
+  href: getting-started.md
+- name: Extending the base class
+  href: extending.md
+- name: Browser testing
+  href: browser-testing.md
+- name: Running and reporting
+  href: running-and-reporting.md
+- name: Development and releases
+  href: development.md
