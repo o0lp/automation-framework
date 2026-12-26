@@ -18,7 +18,7 @@ using Softly.Extensions;
 using Waitr.Selenium;
 
 [TestClass]
-public sealed class OrderTests : AutomationMSTests
+public sealed class OrderTests : SoftlyTest
 {
     [TestMethod]
     public async Task CheckApiAndUi()
@@ -37,7 +37,7 @@ public sealed class OrderTests : AutomationMSTests
 }
 ```
 
-Replace the example URLs with accessible endpoints. The same runner base class also works with the Playwright package; for another test runner inherit its corresponding `Automation*Tests` base class instead.
+Replace the example URLs with accessible endpoints. The same runner base class also works with the Playwright package; for another test runner use the `SoftlyTest` from that runner's package instead.
 
 ## Selenium
 
@@ -83,7 +83,7 @@ using NUnit.Framework;
 using NUnit.Framework.Interfaces;
 using Softly.Automation.NUnit;
 
-public abstract class BrowserTests : AutomationNUnitTests
+public abstract class BrowserTests : SoftlyTest
 {
     private IPlaywright? _playwright;
     private IBrowser? _browser;
@@ -131,7 +131,7 @@ using OpenQA.Selenium;
 using OpenQA.Selenium.Chrome;
 using Softly.Automation.MSTest;
 
-public abstract class BrowserTests : AutomationMSTests
+public abstract class BrowserTests : SoftlyTest
 {
     private IWebDriver? _driver;
 

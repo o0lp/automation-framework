@@ -1,0 +1,52 @@
+# Softly.Automation.NUnit
+
+A QA automation testing framework for .NET with NUnit. Write API, browser, and end-to-end tests in C#. A test keeps going after a failed check and reports every failure at the end, not only the first.
+
+It brings together [Softly](https://github.com/o0lp/Softly) for soft assertions, [Fetchly](https://github.com/o0lp/fetchly) for HTTP requests, and [Waitr](https://github.com/o0lp/waitr) for waits that end as soon as a condition is met.
+
+## Install
+
+In a test project that already runs NUnit tests:
+
+```shell
+dotnet add package Softly.Automation.NUnit
+```
+
+## Write a test
+
+Inherit `SoftlyTest` and use the usual NUnit attributes:
+
+```csharp
+using Fetchly;
+using NUnit.Framework;
+using Softly.Automation.NUnit;
+using Softly.Extensions;
+
+public sealed class OrderTests : SoftlyTest
+{
+    [Test]
+    public async Task ReturnsTheOrder()
+    {
+        var request = new ServiceRequest { Route = "https://example.test/api/orders/42" };
+        using var response = await request.ExecuteAsync();
+
+        response.HttpStatusCode.IsOk();
+        response.Content.ContainsText("42");
+    }
+}
+```
+
+If both checks fail, the test reports both. Replace the example URL with one of your own.
+
+To test in a browser as well, add `Softly.Automation.Playwright` or `Softly.Automation.Selenium`.
+
+## More
+
+- [Getting started](https://github.com/o0lp/automation-framework/blob/main/docs/getting-started.md)
+- [Shared setup for a team](https://github.com/o0lp/automation-framework/blob/main/docs/extending.md)
+- [Browser testing with Playwright or Selenium](https://github.com/o0lp/automation-framework/blob/main/docs/browser-testing.md)
+- [Split, retry, and report a test suite](https://github.com/o0lp/automation-framework/blob/main/docs/running-and-reporting.md)
+- [All packages and source code](https://github.com/o0lp/automation-framework)
+- [Changelog](https://github.com/o0lp/automation-framework/blob/main/changelog.md)
+
+Free and MIT licensed. If it helps your team, please consider [sponsoring on GitHub](https://github.com/sponsors/o0lp) or [buying me a coffee](https://buymeacoffee.com/greggismonb).

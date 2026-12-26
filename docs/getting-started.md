@@ -6,12 +6,14 @@ Add the adapter package matching your test framework, as well as that framework'
 dotnet add package Softly.Automation.NUnit
 ```
 
-| Framework | Namespace | Base class |
-|---|---|---|
-| MSTest | `Softly.Automation.MSTest` | `AutomationMSTests` |
-| NUnit | `Softly.Automation.NUnit` | `AutomationNUnitTests` |
-| xUnit v2 | `Softly.Automation.XUnit` | `AutomationXUnitTests` |
-| xUnit v3 | `Softly.Automation.XUnit.V3` | `AutomationXUnitV3Tests` |
+Then inherit `SoftlyTest`. The name is the same for every framework; only the namespace differs:
+
+| Framework | Package and namespace |
+|---|---|
+| MSTest | `Softly.Automation.MSTest` |
+| NUnit | `Softly.Automation.NUnit` |
+| xUnit v2 | `Softly.Automation.XUnit` |
+| xUnit v3 | `Softly.Automation.XUnit.V3` |
 
 Use the framework's usual test attributes. For xUnit, accept the framework's `ITestOutputHelper` in your test class constructor and pass it to the base constructor. The v2 helper lives in `Xunit.Abstractions`, while the v3 helper lives in `Xunit`.
 
@@ -24,7 +26,7 @@ using NUnit.Framework;
 using Softly.Automation.NUnit;
 using Softly.Extensions;
 
-public sealed class OrderTests : AutomationNUnitTests
+public sealed class OrderTests : SoftlyTest
 {
     [Test]
     public void ReportsEveryFailure()
@@ -37,14 +39,14 @@ public sealed class OrderTests : AutomationNUnitTests
 }
 ```
 
-With xUnit v3. For xUnit v2, use `Softly.Automation.XUnit`, `AutomationXUnitTests`, and `Xunit.Abstractions`:
+With xUnit v3. For xUnit v2, use `Softly.Automation.XUnit` and `Xunit.Abstractions`:
 
 ```csharp
 using Softly.Automation.XUnit.V3;
 using Softly.Extensions;
 using Xunit;
 
-public sealed class OrderTests(ITestOutputHelper output) : AutomationXUnitV3Tests(output)
+public sealed class OrderTests(ITestOutputHelper output) : SoftlyTest(output)
 {
     [Fact]
     public void ReportsEveryFailure()
@@ -61,11 +63,14 @@ The [README](../README.md#quick-start) has an MSTest example. A failed assertion
 
 ## How the base classes work
 
+The names from 0.3.0, such as `AutomationNUnitTests`, still work and behave the same.
+
 The base classes inherit the corresponding Softly adapter, which owns assertion logging and reports recorded failures at test cleanup or disposal. See [Softly's adapter guide](https://github.com/o0lp/Softly/blob/main/docs/framework-adapters.md) for lifecycle and configuration details. Use [Fetchly](https://github.com/o0lp/fetchly) to send requests and [Waitr](https://github.com/o0lp/waitr) for asynchronous condition polling. Dispose Fetchly responses and await asynchronous operations.
 
 A test that forgets the base class has no place to report a failed assertion. Set the environment variable `SOFTLY_REQUIRE_SCOPE=true` in your test run to make Softly throw in such a test, so that it cannot pass by mistake.
 
 ## Next steps
 
+- [Share setup across a team](extending.md), or keep a base class that you already have.
 - [Test in a browser](browser-testing.md) and keep a screenshot when a test fails.
 - [Split, retry, and report a suite](running-and-reporting.md), locally or in GitHub Actions.

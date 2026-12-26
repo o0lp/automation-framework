@@ -3,8 +3,8 @@ using Xunit.Abstractions;
 
 namespace Softly.Automation.XUnit;
 
-/// <summary>Provides the Softly per-test lifecycle for xUnit v2 automation tests.</summary>
-public abstract class AutomationXUnitTests : Softly.XUnit.SoftlyXUnitTest
+/// <summary>Provides the Softly per-test lifecycle for xUnit v2 automation tests. New code can use the shorter <see cref="SoftlyTest"/>.</summary>
+public abstract class AutomationXUnitTests : SoftlyTest
 {
     /// <summary>Creates a test with an xUnit output helper and optional assertion options.</summary>
     /// <param name="output">The output helper provided by xUnit.</param>

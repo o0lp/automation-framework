@@ -1,8 +1,9 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <TargetFrameworks>netstandard2.0;netstandard2.1;net8.0;net9.0;net10.0;net11.0</TargetFrameworks>
-    <Description>Optional Selenium dependencies and Waitr integration for Softly.Automation.</Description>
-    <PackageTags>testing;qa;automation;selenium;waiting</PackageTags>
+    <Title>Softly.Automation.Selenium: Selenium browser test automation for .NET</Title>
+    <Description>Selenium browser testing for the Softly.Automation QA automation testing framework for .NET. Adds Selenium WebDriver and waits for page conditions, so UI tests do not need fixed delays. Use it with the MSTest, NUnit or xUnit package.</Description>
+    <PackageTags>testing;qa;automation;test-automation;selenium;webdriver;browser-testing;ui-testing;waiting</PackageTags>
   </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="../Softly.Automation/Softly.Automation.csproj" />

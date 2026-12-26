@@ -1,6 +1,13 @@
 # Changelog
 
-## 0.3.0
+## 0.4.0 (2026-12-26)
+
+- Add `SoftlyTest`, a shorter base class with the same name in all four test framework packages. `AutomationMSTests`, `AutomationNUnitTests`, `AutomationXUnitTests`, and `AutomationXUnitV3Tests` still work and now inherit it.
+- Describe each package on NuGet as part of a QA automation testing framework, with a page, a title, and search tags of its own.
+- Document how a team can share setup, change the assertion options, or keep its own base class.
+- Fail packing when a change breaks the API of the last published version.
+
+## 0.3.0 (2026-12-26)
 
 The first version on nuget.org.
 

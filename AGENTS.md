@@ -4,10 +4,10 @@ For any coding agent that works in this repository. `CLAUDE.md` and `.github/cop
 
 ## What this is
 
-NuGet packages named `Softly.Automation*` for .NET test automation, built on Softly (soft assertions), Fetchly (HTTP), and Waitr (waits):
+A QA automation testing framework for .NET, published as NuGet packages named `Softly.Automation*`. It is built on Softly (soft assertions), Fetchly (HTTP), and Waitr (waits):
 
 - `src/Softly.Automation`: shared dependencies only, no code.
-- `src/Softly.Automation.{MSTest,NUnit,XUnit,XUnit.V3}`: one base class each, which inherits the matching Softly adapter.
+- `src/Softly.Automation.{MSTest,NUnit,XUnit,XUnit.V3}`: `SoftlyTest`, which inherits the matching Softly adapter, and the older name `Automation*Tests`, which inherits `SoftlyTest`. Use `SoftlyTest` in docs and new code. A class cannot be named `Softly`, because that is a namespace.
 - `src/Softly.Automation.{Selenium,Playwright}`: optional browser dependencies, no code.
 - `src/Softly.Automation.Execution`: runs programs and test suites, checks budgets, and writes reports. It has no dependencies.
 - `src/Softly.Automation.Sample*`: programs and tests that the execution tests start. Some fail, crash, or hang on purpose. Do not fix them.
@@ -16,6 +16,7 @@ NuGet packages named `Softly.Automation*` for .NET test automation, built on Sof
 ## Do not break consumers
 
 - Do not remove, rename, or change the signature of a public type or member. Add a new one, and mark the old one `[Obsolete]` if it must go.
+- Packing compares each package with the last published version and fails on a breaking API change. Do not suppress that error.
 - Do not remove a target framework, rename a package, or change a base class's parent to an unrelated type.
 - Adding a positional parameter to a public record changes its constructor. Add an `init` property instead.
 - Treat documented outcomes, exit codes, and report file names as part of the API.
@@ -44,6 +45,7 @@ dotnet test Softly.Automation.slnx -c Release --no-build
 
 ## Documentation and versions
 
-- For every pull request, audit `README.md`, `docs/`, `changelog.md`, `CONTRIBUTING.md`, and this file against the code. Fix what is stale, and summarize the audit in the pull request.
+- `README.md` in a `src/Softly.Automation.*` folder is that package's page on nuget.org. Use absolute links in it, and compile its examples when you change them.
+- For every pull request, audit `README.md`, the package READMEs, `docs/`, `changelog.md`, `CONTRIBUTING.md`, and this file against the code. Fix what is stale, and summarize the audit in the pull request.
 - A change to a shipped package needs an entry in `changelog.md`. `<Version>` in `Directory.Build.props` follows SemVer and must match the release tag.
 - Do not say that a package is published, or that a platform is supported, unless you checked.

@@ -7,7 +7,7 @@ using Xunit.Abstractions;
 
 namespace PackageCheck;
 
-public sealed class PackageTests(ITestOutputHelper output) : AutomationXUnitTests(output)
+public sealed class PackageTests(ITestOutputHelper output) : SoftlyTest(output)
 {
     [Fact]
     public async Task ProvidesTheAdapterAndSharedDependencies()

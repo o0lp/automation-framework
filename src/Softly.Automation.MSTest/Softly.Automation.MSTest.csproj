@@ -1,8 +1,9 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <TargetFrameworks>netstandard2.0;netstandard2.1;net8.0;net9.0;net10.0;net11.0</TargetFrameworks>
-    <Description>MSTest base class for Softly.Automation.</Description>
-    <PackageTags>testing;qa;automation;mstest</PackageTags>
+    <Title>Softly.Automation.MSTest: QA automation testing framework for MSTest</Title>
+    <Description>QA automation testing framework for .NET with MSTest. Inherit SoftlyTest to write API, browser and end-to-end tests in C# that report every failed check, not only the first. Includes soft assertions (Softly), HTTP requests (Fetchly) and smart waits (Waitr).</Description>
+    <PackageTags>testing;qa;automation;test-automation;mstest;soft-assertions;api-testing</PackageTags>
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
     <WarningsAsErrors>$(WarningsAsErrors);1591</WarningsAsErrors>
   </PropertyGroup>
