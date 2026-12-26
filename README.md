@@ -6,9 +6,9 @@
 [![Sponsor](https://img.shields.io/badge/sponsor-GitHub%20Sponsors-ea4aaa?logo=githubsponsors&logoColor=white)](https://github.com/sponsors/o0lp)
 [![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-support-FFDD00?logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/greggismonb)
 
-A starting point for .NET test automation using [Softly](https://github.com/o0lp/Softly) for soft assertions, [Fetchly](https://github.com/o0lp/fetchly) for HTTP requests, and [Waitr](https://github.com/o0lp/waitr) for condition-based waits.
+Softly.Automation is a QA automation testing framework for .NET. Use it to write API, browser, and end-to-end tests in C#, with [Softly](https://github.com/o0lp/Softly) for soft assertions, [Fetchly](https://github.com/o0lp/fetchly) for HTTP requests, and [Waitr](https://github.com/o0lp/waitr) for condition-based waits.
 
-- **One base class per test.** Inherit it and every Softly assertion in the test is recorded, so a test reports all of its failures and not only the first.
+- **One base class.** Inherit `SoftlyTest` and every Softly assertion in the test is recorded, so a test reports all of its failures and not only the first.
 - **API and browser checks together.** Fetchly and Waitr are ready to use, with optional Selenium and Playwright packages.
 - **Reports you can trust.** `Softly.Automation.Execution` splits and retries a suite, lists flaky tests instead of hiding them, and treats a crash, a timeout, or a missing result as a failure.
 - **Your runner, your browser.** Works with MSTest, NUnit, xUnit v2, and xUnit v3, and does not wrap the libraries that you already know.
@@ -21,18 +21,29 @@ A starting point for .NET test automation using [Softly](https://github.com/o0lp
 |---|---|
 | `Softly.Automation` | Shared, framework-independent dependencies. |
 | `Softly.Automation.Execution` | Runs desktop programs and test suites, checks measured budgets, and writes merged reports. |
-| `Softly.Automation.MSTest` | MSTest base class `AutomationMSTests`. |
-| `Softly.Automation.NUnit` | NUnit base class `AutomationNUnitTests`. |
-| `Softly.Automation.XUnit` | xUnit v2 base class `AutomationXUnitTests`. |
-| `Softly.Automation.XUnit.V3` | xUnit v3 base class `AutomationXUnitV3Tests`. |
+| `Softly.Automation.MSTest` | MSTest base class `SoftlyTest`. |
+| `Softly.Automation.NUnit` | NUnit base class `SoftlyTest`. |
+| `Softly.Automation.XUnit` | xUnit v2 base class `SoftlyTest`. |
+| `Softly.Automation.XUnit.V3` | xUnit v3 base class `SoftlyTest`. |
 | `Softly.Automation.Selenium` | Optional Selenium dependencies and Waitr Selenium waits. |
 | `Softly.Automation.Playwright` | Optional Playwright dependencies and Waitr Playwright waits. |
+| `Softly.Automation.Templates` | `dotnet new softly-tests`, which creates a test project to start from. |
 
 All packages share one version. `Softly.Automation.Execution` has no dependencies. Each adapter depends on `Softly.Automation` and the matching Softly adapter. Install a test runner and its test SDK separately in your test project. Browser packages are independent of the runner adapters and can be added alongside whichever adapter you use.
 
 ## Install
 
-Add the package for your test runner to an existing test project:
+Start a new test project from the template. Its sample tests pass right away:
+
+```shell
+dotnet new install Softly.Automation.Templates
+dotnet new softly-tests -n Shop.Tests --runner nunit --browser selenium
+dotnet test Shop.Tests
+```
+
+`--runner` is `nunit`, `mstest`, or `xunit`, and `--browser` is `none`, `playwright`, or `selenium`. Playwright also needs its [browsers](https://playwright.dev/dotnet/docs/browsers) installed.
+
+Or add the package for your test runner to an existing test project:
 
 ```shell
 dotnet add package Softly.Automation.NUnit       # or .MSTest, .XUnit, .XUnit.V3
@@ -51,7 +62,7 @@ using Softly.Automation.MSTest;
 using Softly.Extensions;
 
 [TestClass]
-public sealed class ExampleTests : AutomationMSTests
+public sealed class ExampleTests : SoftlyTest
 {
     [TestMethod]
     public async Task Example()
@@ -64,6 +75,8 @@ public sealed class ExampleTests : AutomationMSTests
 ```
 
 Replace the example URL with an accessible endpoint. `await` is still required for asynchronous requests and waits; condition-based waits are not a replacement for awaiting work.
+
+Teams can put shared setup in their own class that inherits `SoftlyTest`, or keep an existing base class. See [extending the base class](https://github.com/o0lp/automation-framework/blob/main/docs/extending.md).
 
 See the [documentation guide](https://github.com/o0lp/automation-framework/blob/main/docs/index.md) for runner base classes, [running programs and reporting](https://github.com/o0lp/automation-framework/blob/main/docs/running-and-reporting.md), [browser support](https://github.com/o0lp/automation-framework/blob/main/docs/browser-testing.md), local builds, and release setup. Packages target .NET Standard 2.0 and 2.1, and .NET 8, 9, 10, and 11, except `Softly.Automation.Execution`, which targets only .NET 8 and later. The NUnit adapter is tested with NUnit 5. This repository has not verified every compatible host, including .NET Framework and Unity; dependencies may impose additional restrictions.
 

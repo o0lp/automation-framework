@@ -1,0 +1,39 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <IsPackable>false</IsPackable>
+    <!--#if (MSTEST) -->
+    <UseVSTest>true</UseVSTest>
+    <!--#endif -->
+    <!--#if (XUNIT) -->
+    <OutputType>Exe</OutputType>
+    <IsTestingPlatformApplication>false</IsTestingPlatformApplication>
+    <!--#endif -->
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.13.0" />
+    <!--#if (NUNIT) -->
+    <PackageReference Include="NUnit" Version="5.0.0" />
+    <PackageReference Include="NUnit3TestAdapter" Version="6.4.0" />
+    <PackageReference Include="Softly.Automation.NUnit" Version="SOFTLY_AUTOMATION_VERSION" />
+    <!--#endif -->
+    <!--#if (MSTEST) -->
+    <PackageReference Include="MSTest.TestAdapter" Version="4.5.3" />
+    <PackageReference Include="MSTest.TestFramework" Version="4.5.3" />
+    <PackageReference Include="Softly.Automation.MSTest" Version="SOFTLY_AUTOMATION_VERSION" />
+    <!--#endif -->
+    <!--#if (XUNIT) -->
+    <PackageReference Include="xunit.v3" Version="4.0.4" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="4.0.2" />
+    <PackageReference Include="Softly.Automation.XUnit.V3" Version="SOFTLY_AUTOMATION_VERSION" />
+    <!--#endif -->
+    <!--#if (PLAYWRIGHT) -->
+    <PackageReference Include="Softly.Automation.Playwright" Version="SOFTLY_AUTOMATION_VERSION" />
+    <!--#endif -->
+    <!--#if (SELENIUM) -->
+    <PackageReference Include="Softly.Automation.Selenium" Version="SOFTLY_AUTOMATION_VERSION" />
+    <!--#endif -->
+  </ItemGroup>
+</Project>

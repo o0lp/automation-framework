@@ -69,6 +69,10 @@ jobs:
         run: |
           version=$(dotnet msbuild src/Softly.Automation/Softly.Automation.csproj -getProperty:Version -nologo)
           dotnet test eng/package-check -p:SoftlyAutomationVersion="$version"
+      - name: Create and test projects from the template
+        run: |
+          version=$(dotnet msbuild src/Softly.Automation/Softly.Automation.csproj -getProperty:Version -nologo)
+          ./eng/template-check.sh artifacts "$version"
       - name: Audit dependencies
         shell: bash
         run: |

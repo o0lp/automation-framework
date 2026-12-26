@@ -1,0 +1,7 @@
+namespace Softly.Automation.MSTest;
+
+/// <summary>
+/// The base class for MSTest tests. It gives each test its own Softly log, and fails the test at the end when an assertion failed.
+/// </summary>
+/// <remarks>Inherit it in a test class, or in an abstract class of your own that adds shared setup for a team.</remarks>
+public abstract class SoftlyTest : Softly.MSTest.SoftlyMSTest;

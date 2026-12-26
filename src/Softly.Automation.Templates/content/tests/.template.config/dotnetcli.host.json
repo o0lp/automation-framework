@@ -1,0 +1,21 @@
+{
+  "$schema": "http://json.schemastore.org/dotnetcli.host",
+  "symbolInfo": {
+    "skipRestore": {
+      "longName": "no-restore",
+      "shortName": ""
+    },
+    "runner": {
+      "longName": "runner",
+      "shortName": "r"
+    },
+    "browser": {
+      "longName": "browser",
+      "shortName": "b"
+    },
+    "framework": {
+      "longName": "framework",
+      "shortName": "f"
+    }
+  }
+}

@@ -1,15 +1,15 @@
 # Development and releases
 
-The solution contains a framework-independent package, an execution and reporting package, four runner adapters, two optional browser packages, and their test projects. Versions are managed in `Directory.Packages.props`; shared build and package metadata are in `Directory.Build.props`. Dependabot checks NuGet packages and GitHub Actions weekly.
+The solution contains a framework-independent package, an execution and reporting package, four runner adapters, two optional browser packages, a package of `dotnet new` templates, and their test projects. Versions are managed in `Directory.Packages.props`; shared build and package metadata are in `Directory.Build.props`. Dependabot checks NuGet packages and GitHub Actions weekly.
 
-CI checks formatting, builds and tests on Linux, Windows, and macOS, packs the packages, and audits dependencies. The tests fail when line coverage of `Softly.Automation.Execution` is below 91%. CodeQL scans that package too. CI also runs `eng/package-check`, small projects outside the solution that use the packed packages as another repository would. Between them they cover every package. The test projects target .NET 8, 9, 10, and 11, while the package projects, except `Softly.Automation.Execution`, additionally build .NET Standard 2.0 and 2.1 assets. The `Softly.Automation.SampleTests*` projects hold tests that fail, crash, or hang on purpose; the execution tests run them, and `dotnet test` on the solution does not. Passing those builds alone does not establish support for all compatible runtimes.
+CI checks formatting, builds and tests on Linux, Windows, and macOS, packs the packages, and audits dependencies. The tests fail when line coverage of `Softly.Automation.Execution` is below 91%. CodeQL scans that package too. CI also runs `eng/package-check`, small projects outside the solution that use the packed packages as another repository would. Between them they cover every package except the templates, which `eng/template-check.sh` covers: it creates a project for each test runner and browser choice and runs its tests. The test projects target .NET 8, 9, 10, and 11, while the package projects, except `Softly.Automation.Execution`, additionally build .NET Standard 2.0 and 2.1 assets. The `Softly.Automation.SampleTests*` projects hold tests that fail, crash, or hang on purpose; the execution tests run them, and `dotnet test` on the solution does not. Passing those builds alone does not establish support for all compatible runtimes.
 
 ## Using the packages before a release
 
-Pack them into a folder, with a version that does not exist yet:
+Pack them into a folder, with a version that does not exist yet and is higher than the published one:
 
 ```shell
-dotnet pack Softly.Automation.slnx -c Release -p:Version=0.3.0-local.1 -o artifacts
+dotnet pack Softly.Automation.slnx -c Release -p:Version=0.3.1-local.1 -o artifacts
 ```
 
 In the other repository, add that folder as a package source next to nuget.org and reference the version. A `nuget.config` like the one in [`eng/package-check`](../eng/package-check/nuget.config) does this and makes sure that `Softly.Automation*` packages only come from the folder. Raise the number each time you pack: NuGet caches packages by version and does not notice that a file changed.
@@ -17,25 +17,37 @@ In the other repository, add that folder as a package source next to nuget.org a
 To check the packages themselves:
 
 ```shell
-dotnet test eng/package-check -p:SoftlyAutomationVersion=0.3.0-local.1
+dotnet test eng/package-check -p:SoftlyAutomationVersion=0.3.1-local.1
+```
+
+To check the template, which needs Chrome and PowerShell:
+
+```shell
+eng/template-check.sh artifacts 0.3.1-local.1
 ```
 
 CI also attaches the packed files to each run as the `packages` artifact, with the version from `Directory.Build.props`.
 
 ## NuGet releases
 
-The `publish.yml` workflow publishes packages when a version tag such as `v0.3.0` is pushed. The tag must match the shared `<Version>` in `Directory.Build.props`. The workflow builds, tests, and packs the solution and runs the package check. It then attests where the packages were built, publishes them, and creates a GitHub release with the packages and an SBOM for each.
+The `publish.yml` workflow publishes packages when a version tag such as `v0.3.0` is pushed. The tag must match the shared `<Version>` in `Directory.Build.props`. The workflow builds, tests, and packs the solution and runs the package and template checks. It then attests where the packages were built, publishes them, and creates a GitHub release with the packages and an SBOM for each package that holds code or dependencies.
 
-The `v0.1.0` and `v0.2.0` tags exist, but nothing was published for them. The first predates this workflow, and nuget.org refused the packages of the second, which were still named `QA.Automation`. The first version to publish is therefore 0.3.0.
+The `v0.1.0` and `v0.2.0` tags exist, but nothing was published for them. The first predates this workflow, and nuget.org refused the packages of the second, which were still named `QA.Automation`. The first published version is therefore 0.3.0.
 
-Before the first release:
+To release a version:
 
-- Verify the package IDs and NuGet ownership.
-- Configure NuGet Trusted Publishing for this repository's GitHub Actions workflow and add the NuGet account name as a `NUGET_USER` variable, for the repository or for the `nuget` GitHub Actions environment.
-- Create the `nuget` environment and protect it with required reviewers if publication needs a manual approval gate.
+1. Set `<Version>` in `Directory.Build.props`, date its heading in `changelog.md`, and merge.
+2. Publish a GitHub release with a new tag for that version, such as `v0.3.1`. This starts the workflow.
+3. Check that all nine packages appear on nuget.org, then update `PackageValidationBaselineVersion`.
+
+The workflow depends on this setup:
+
+- A NuGet Trusted Publishing policy for this repository, the `publish.yml` workflow, and the `nuget` environment.
+- The NuGet account name as a `NUGET_USER` variable, for the repository or for the `nuget` GitHub Actions environment.
+- The `nuget` environment itself. Add required reviewers to it if publishing needs manual approval.
 
 The workflow uses NuGet's OIDC login to obtain a short-lived publishing credential; do not store a NuGet API key in repository secrets.
 
 `eng/push-packages.sh` pushes the packages. It skips a version that is already published, so a failed release can be run again, and fails with the reason when nuget.org refuses a package. Do not replace it with `--skip-duplicate`: nuget.org answers 409 for a reserved package ID as well, and that option then reports success although nothing was published. After a release, check that the packages appear on nuget.org.
 
-After the first release, set `PackageValidationBaselineVersion` in `Directory.Build.props` to the published version. Packing then fails when a change would break a consumer of that version. Update it after each release.
+Packing compares the public API of each package with the version in `PackageValidationBaselineVersion`, in `Directory.Build.props`, and fails when a change would break a consumer of that version. After each release, set it to the version just published.
