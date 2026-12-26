@@ -6,10 +6,10 @@ CI checks formatting, builds and tests on Linux, Windows, and macOS, packs the p
 
 ## Using the packages before a release
 
-Pack them into a folder, with a version that does not exist yet:
+Pack them into a folder, with a version that does not exist yet and is higher than the published one:
 
 ```shell
-dotnet pack Softly.Automation.slnx -c Release -p:Version=0.3.0-local.1 -o artifacts
+dotnet pack Softly.Automation.slnx -c Release -p:Version=0.3.1-local.1 -o artifacts
 ```
 
 In the other repository, add that folder as a package source next to nuget.org and reference the version. A `nuget.config` like the one in [`eng/package-check`](../eng/package-check/nuget.config) does this and makes sure that `Softly.Automation*` packages only come from the folder. Raise the number each time you pack: NuGet caches packages by version and does not notice that a file changed.
@@ -17,7 +17,7 @@ In the other repository, add that folder as a package source next to nuget.org a
 To check the packages themselves:
 
 ```shell
-dotnet test eng/package-check -p:SoftlyAutomationVersion=0.3.0-local.1
+dotnet test eng/package-check -p:SoftlyAutomationVersion=0.3.1-local.1
 ```
 
 CI also attaches the packed files to each run as the `packages` artifact, with the version from `Directory.Build.props`.
@@ -26,16 +26,22 @@ CI also attaches the packed files to each run as the `packages` artifact, with t
 
 The `publish.yml` workflow publishes packages when a version tag such as `v0.3.0` is pushed. The tag must match the shared `<Version>` in `Directory.Build.props`. The workflow builds, tests, and packs the solution and runs the package check. It then attests where the packages were built, publishes them, and creates a GitHub release with the packages and an SBOM for each.
 
-The `v0.1.0` and `v0.2.0` tags exist, but nothing was published for them. The first predates this workflow, and nuget.org refused the packages of the second, which were still named `QA.Automation`. The first version to publish is therefore 0.3.0.
+The `v0.1.0` and `v0.2.0` tags exist, but nothing was published for them. The first predates this workflow, and nuget.org refused the packages of the second, which were still named `QA.Automation`. The first published version is therefore 0.3.0.
 
-Before the first release:
+To release a version:
 
-- Verify the package IDs and NuGet ownership.
-- Configure NuGet Trusted Publishing for this repository's GitHub Actions workflow and add the NuGet account name as a `NUGET_USER` variable, for the repository or for the `nuget` GitHub Actions environment.
-- Create the `nuget` environment and protect it with required reviewers if publication needs a manual approval gate.
+1. Set `<Version>` in `Directory.Build.props`, date its heading in `changelog.md`, and merge.
+2. Publish a GitHub release with a new tag for that version, such as `v0.3.1`. This starts the workflow.
+3. Check that all eight packages appear on nuget.org, then update `PackageValidationBaselineVersion`.
+
+The workflow depends on this setup:
+
+- A NuGet Trusted Publishing policy for this repository, the `publish.yml` workflow, and the `nuget` environment.
+- The NuGet account name as a `NUGET_USER` variable, for the repository or for the `nuget` GitHub Actions environment.
+- The `nuget` environment itself. Add required reviewers to it if publishing needs manual approval.
 
 The workflow uses NuGet's OIDC login to obtain a short-lived publishing credential; do not store a NuGet API key in repository secrets.
 
 `eng/push-packages.sh` pushes the packages. It skips a version that is already published, so a failed release can be run again, and fails with the reason when nuget.org refuses a package. Do not replace it with `--skip-duplicate`: nuget.org answers 409 for a reserved package ID as well, and that option then reports success although nothing was published. After a release, check that the packages appear on nuget.org.
 
-After the first release, set `PackageValidationBaselineVersion` in `Directory.Build.props` to the published version. Packing then fails when a change would break a consumer of that version. Update it after each release.
+Packing compares the public API of each package with the version in `PackageValidationBaselineVersion`, in `Directory.Build.props`, and fails when a change would break a consumer of that version. After each release, set it to the version just published.

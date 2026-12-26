@@ -16,6 +16,7 @@ NuGet packages named `Softly.Automation*` for .NET test automation, built on Sof
 ## Do not break consumers
 
 - Do not remove, rename, or change the signature of a public type or member. Add a new one, and mark the old one `[Obsolete]` if it must go.
+- Packing compares each package with the last published version and fails on a breaking API change. Do not suppress that error.
 - Do not remove a target framework, rename a package, or change a base class's parent to an unrelated type.
 - Adding a positional parameter to a public record changes its constructor. Add an `init` property instead.
 - Treat documented outcomes, exit codes, and report file names as part of the API.
