@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.5.1 (2026-12-26)
+
+- Link the packages and their pages on NuGet to the new [documentation website](https://o0lp.github.io/automation-framework/). No code changed.
+
 ## 0.5.0 (2026-12-26)
 
 Version 0.4.0 was not published. Its changes are part of this version.

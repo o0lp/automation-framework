@@ -8,6 +8,8 @@
 
 Softly.Automation is a QA automation testing framework for .NET. Use it to write API, browser, and end-to-end tests in C#, with [Softly](https://github.com/o0lp/Softly) for soft assertions, [Fetchly](https://github.com/o0lp/fetchly) for HTTP requests, and [Waitr](https://github.com/o0lp/waitr) for condition-based waits.
 
+**[Documentation](https://o0lp.github.io/automation-framework/)** · [Getting started](https://o0lp.github.io/automation-framework/docs/getting-started.html) · [API reference](https://o0lp.github.io/automation-framework/api/Softly.Automation.Execution.html) · [Changelog](https://o0lp.github.io/automation-framework/changelog.html)
+
 - **One base class.** Inherit `SoftlyTest` and every Softly assertion in the test is recorded, so a test reports all of its failures and not only the first.
 - **API and browser checks together.** Fetchly and Waitr are ready to use, with optional Selenium and Playwright packages.
 - **Reports you can trust.** `Softly.Automation.Execution` splits and retries a suite, lists flaky tests instead of hiding them, and treats a crash, a timeout, or a missing result as a failure.
@@ -76,9 +78,9 @@ public sealed class ExampleTests : SoftlyTest
 
 Replace the example URL with an accessible endpoint. `await` is still required for asynchronous requests and waits; condition-based waits are not a replacement for awaiting work.
 
-Teams can put shared setup in their own class that inherits `SoftlyTest`, or keep an existing base class. See [extending the base class](https://github.com/o0lp/automation-framework/blob/main/docs/extending.md).
+Teams can put shared setup in their own class that inherits `SoftlyTest`, or keep an existing base class. See [extending the base class](https://o0lp.github.io/automation-framework/docs/extending.html).
 
-See the [documentation guide](https://github.com/o0lp/automation-framework/blob/main/docs/index.md) for runner base classes, [running programs and reporting](https://github.com/o0lp/automation-framework/blob/main/docs/running-and-reporting.md), [browser support](https://github.com/o0lp/automation-framework/blob/main/docs/browser-testing.md), local builds, and release setup. Packages target .NET Standard 2.0 and 2.1, and .NET 8, 9, 10, and 11, except `Softly.Automation.Execution`, which targets only .NET 8 and later. The NUnit adapter is tested with NUnit 5. This repository has not verified every compatible host, including .NET Framework and Unity; dependencies may impose additional restrictions.
+See the [documentation guide](https://o0lp.github.io/automation-framework/docs/) for runner base classes, [running programs and reporting](https://o0lp.github.io/automation-framework/docs/running-and-reporting.html), [browser support](https://o0lp.github.io/automation-framework/docs/browser-testing.html), local builds, and release setup. Packages target .NET Standard 2.0 and 2.1, and .NET 8, 9, 10, and 11, except `Softly.Automation.Execution`, which targets only .NET 8 and later. The NUnit adapter is tested with NUnit 5. This repository has not verified every compatible host, including .NET Framework and Unity; dependencies may impose additional restrictions.
 
 ## Development
 

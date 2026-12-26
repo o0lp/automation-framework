@@ -9,13 +9,13 @@
     <AnalysisLevel>latest-recommended</AnalysisLevel>
   </PropertyGroup>
   <PropertyGroup>
-    <Version>0.5.0</Version>
+    <Version>0.5.1</Version>
     <Authors>o0lp</Authors>
     <Copyright>Copyright (c) o0lp</Copyright>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <PackageIcon>icon.png</PackageIcon>
     <PackageReadmeFile>README.md</PackageReadmeFile>
-    <PackageProjectUrl>https://github.com/o0lp/automation-framework</PackageProjectUrl>
+    <PackageProjectUrl>https://o0lp.github.io/automation-framework/</PackageProjectUrl>
     <RepositoryUrl>https://github.com/o0lp/automation-framework</RepositoryUrl>
     <RepositoryType>git</RepositoryType>
     <PackageReleaseNotes>https://github.com/o0lp/automation-framework/blob/main/changelog.md</PackageReleaseNotes>
