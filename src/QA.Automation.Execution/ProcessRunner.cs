@@ -45,7 +45,7 @@ public static class ProcessRunner
         process.StandardInput.Close();
         var output = new OutputTail(request.MaxOutputCharacters);
         var error = new OutputTail(request.MaxOutputCharacters);
-        var reading = Task.WhenAll(output.ReadAsync(process.StandardOutput), error.ReadAsync(process.StandardError));
+        var reading = Task.WhenAll(ReadAsync(output, process.StandardOutput), ReadAsync(error, process.StandardError));
 
         var stopped = false;
         limit.CancelAfter(request.Timeout);
@@ -78,6 +78,15 @@ public static class ProcessRunner
             ResultFile = resultFile,
         };
     }
+
+    /// <summary>
+    /// Reads a stream to its end. On Windows these pipes only support blocking reads, and "async" reads would each hold a
+    /// thread of the shared pool. When many programs run at once a read could then start too late and lose output, so
+    /// each stream gets a thread of its own there.
+    /// </summary>
+    private static Task ReadAsync(OutputTail tail, StreamReader reader) => OperatingSystem.IsWindows()
+        ? Task.Factory.StartNew(() => tail.Read(reader), CancellationToken.None, TaskCreationOptions.LongRunning, TaskScheduler.Default)
+        : tail.ReadAsync(reader);
 
     private static ProcessStartInfo CreateStartInfo(ProcessRequest request)
     {
@@ -115,6 +124,22 @@ public static class ProcessRunner
     {
         private readonly StringBuilder _text = new();
 
+        public void Read(StreamReader reader)
+        {
+            var buffer = new char[4096];
+            try
+            {
+                int count;
+                while ((count = reader.Read(buffer)) > 0)
+                {
+                    Append(buffer, count);
+                }
+            } catch (Exception exception) when (IsClosed(exception))
+            {
+                // See IsClosed.
+            }
+        }
+
         public async Task ReadAsync(StreamReader reader)
         {
             var buffer = new char[4096];
@@ -123,18 +148,27 @@ public static class ProcessRunner
                 int count;
                 while ((count = await reader.ReadAsync(buffer).ConfigureAwait(false)) > 0)
                 {
-                    lock (_text)
-                    {
-                        _text.Append(buffer, 0, count);
-                        if (_text.Length > limit * 2L)
-                        {
-                            _text.Remove(0, _text.Length - limit);
-                        }
-                    }
+                    Append(buffer, count);
                 }
-            } catch (Exception exception) when (exception is IOException or ObjectDisposedException or OperationCanceledException)
+            } catch (Exception exception) when (IsClosed(exception))
             {
-                // The stream was closed after the wait for a leftover background process ended.
+                // See IsClosed.
+            }
+        }
+
+        /// <summary>Whether the stream was closed after the wait for a leftover background process ended.</summary>
+        private static bool IsClosed(Exception exception) =>
+            exception is IOException or ObjectDisposedException or OperationCanceledException;
+
+        private void Append(char[] buffer, int count)
+        {
+            lock (_text)
+            {
+                _text.Append(buffer, 0, count);
+                if (_text.Length > limit * 2L)
+                {
+                    _text.Remove(0, _text.Length - limit);
+                }
             }
         }
 

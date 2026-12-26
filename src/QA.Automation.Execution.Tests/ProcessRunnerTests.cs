@@ -29,6 +29,22 @@ public sealed class ProcessRunnerTests
     }
 
     [Test]
+    public async Task CapturesAllOutputWhileOtherProgramsRun()
+    {
+        var others = Enumerable.Range(0, 10)
+            .Select(_ => ProcessRunner.RunAsync(new(Program) { Arguments = ["sleep"], Timeout = TimeSpan.FromSeconds(8) })).ToList();
+        var results = await Task.WhenAll(Enumerable.Range(0, 5)
+            .Select(number => ProcessRunner.RunAsync(new(Program) { Arguments = ["echo", $"program {number}"] })));
+        await Task.WhenAll(others);
+
+        Assert.Multiple(() =>
+        {
+            Assert.That(results.Select(result => result.Output), Is.All.Contains("program "));
+            Assert.That(results.Select(result => result.Error), Is.All.Contains("to error é"));
+        });
+    }
+
+    [Test]
     public async Task ReadsOutputInTheEncodingOfTheProgram()
     {
         var result = await ProcessRunner.RunAsync(new(Program) { Arguments = ["echo", "latin1"], OutputEncoding = Encoding.Latin1 });

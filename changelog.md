@@ -4,6 +4,7 @@
 
 - Fix `TestResultFiles.ReadTrx` and `DotNetTestRunner` counting a failed xUnit test a second time as a failure of the run. A flaky xUnit test that passed when run again no longer fails the report. A failed fixture cleanup still does.
 - Fix `DotNetTestRunner` returning no results, instead of the documented error, when the filter in a `.runsettings` file matched no test.
+- Fix `ProcessRunner` sometimes losing output on Windows when many programs run at once.
 - Test `DotNetTestRunner` with MSTest and xUnit as well as NUnit, and require 91% line coverage of `QA.Automation.Execution`.
 - Add a package icon and validate that each package's target frameworks offer a compatible API.
 - Check every package from a separate project in CI and before publishing. Attach provenance and SBOMs to releases.
