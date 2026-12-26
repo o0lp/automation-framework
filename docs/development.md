@@ -30,7 +30,6 @@ The `v0.1.0` tag exists, but it predates this workflow and nothing was published
 
 Before the first release:
 
-- Decide the package names. A published package ID cannot be renamed or reused.
 - Verify the package IDs and NuGet ownership.
 - Configure NuGet Trusted Publishing for this repository's GitHub Actions workflow and add the NuGet account name as the `NUGET_USER` variable in the `nuget` GitHub Actions environment.
 - Create the `nuget` environment and protect it with required reviewers if publication needs a manual approval gate.
