@@ -12,7 +12,7 @@ Pack them into a folder, with a version that does not exist yet and is higher th
 dotnet pack Softly.Automation.slnx -c Release -p:Version=0.5.1-local.1 -o artifacts
 ```
 
-In the other repository, add that folder as a package source next to nuget.org and reference the version. A `nuget.config` like the one in [`eng/package-check`](../eng/package-check/nuget.config) does this and makes sure that `Softly.Automation*` packages only come from the folder. Raise the number each time you pack: NuGet caches packages by version and does not notice that a file changed.
+In the other repository, add that folder as a package source next to nuget.org and reference the version. A `nuget.config` like the one in [`eng/package-check`](https://github.com/o0lp/automation-framework/blob/main/eng/package-check/nuget.config) does this and makes sure that `Softly.Automation*` packages only come from the folder. Raise the number each time you pack: NuGet caches packages by version and does not notice that a file changed.
 
 To check the packages themselves:
 
@@ -27,6 +27,18 @@ eng/template-check.sh artifacts 0.5.1-local.1
 ```
 
 CI also attaches the packed files to each run as the `packages` artifact, with the version from `Directory.Build.props`.
+
+## Documentation website
+
+[DocFX](https://dotnet.github.io/docfx/) builds a website from `docs/`, `changelog.md`, the home page in `website/`, and the XML comments of the packages:
+
+```shell
+eng/build-website.sh
+```
+
+Open it with any local web server, for example `python3 -m http.server --directory website/_site`. The build fails on a broken link.
+
+The `website.yml` workflow builds the site for every pull request that changes it. It publishes the site to GitHub Pages from `main`, but only when Pages is turned on: in the repository settings, under Pages, set the source to "GitHub Actions". Then run the workflow once by hand.
 
 ## NuGet releases
 

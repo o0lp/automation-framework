@@ -1,4 +1,4 @@
-# Getting started
+# Getting started with .NET test automation
 
 ## A new test project
 
@@ -75,7 +75,7 @@ public sealed class OrderTests(ITestOutputHelper output) : SoftlyTest(output)
 }
 ```
 
-The [README](../README.md#quick-start) has an MSTest example. A failed assertion is recorded and the test continues. The test fails at the end with every recorded failure.
+The [README](https://github.com/o0lp/automation-framework/blob/main/README.md#quick-start) has an MSTest example. A failed assertion is recorded and the test continues. The test fails at the end with every recorded failure.
 
 ## How the base classes work
 

@@ -1,0 +1,18 @@
+/* The home page is text, so keep its lines short enough to read. */
+body[data-layout="landing"] article {
+  width: 100%;
+  max-width: 56rem;
+  margin: 0 auto;
+}
+
+#logo {
+  width: 2rem;
+  height: 2rem;
+  margin-right: .5rem;
+}
+
+/* Lets a wide code block scroll instead of widening the page on a phone. */
+main .content,
+main .content > article {
+  min-width: 0;
+}

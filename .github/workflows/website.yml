@@ -1,0 +1,60 @@
+name: Website
+
+# Builds the documentation site, and publishes it from main once GitHub Pages is turned on for the repository.
+on:
+  push:
+    branches: [main]
+    paths: &paths
+      - docs/**
+      - website/**
+      - changelog.md
+      - icon.png
+      - src/**/*.cs
+      - src/**/*.csproj
+      - Directory.Build.props
+      - Directory.Packages.props
+      - eng/build-website.sh
+      - .github/workflows/website.yml
+  pull_request:
+    branches: [main]
+    paths: *paths
+  workflow_dispatch:
+
+concurrency:
+  group: website-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  DOTNET_NOLOGO: true
+  DOTNET_CLI_TELEMETRY_OPTOUT: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 11.0.x
+      - run: ./eng/build-website.sh
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: website/_site
+
+  publish:
+    needs: build
+    # A run by hand always tries to publish, and shows an error when Pages is off.
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || github.event.repository.has_pages)
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    permissions:
+      pages: write
+      id-token: write
+    steps:
+      - uses: actions/deploy-pages@v5
+        id: deploy

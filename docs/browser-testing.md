@@ -1,4 +1,4 @@
-# Browser testing
+# Browser testing in C# with Playwright or Selenium
 
 Add `Softly.Automation.Selenium` or `Softly.Automation.Playwright` alongside the adapter for your test runner. Each browser package depends on `Softly.Automation` and the corresponding Waitr browser package; neither browser dependency is added to the core or runner adapters.
 
