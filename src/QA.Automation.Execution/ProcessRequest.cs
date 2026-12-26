@@ -1,3 +1,5 @@
+using System.Text;
+
 namespace QA.Automation.Execution;
 
 /// <summary>Describes a program to start and how long it may run.</summary>
@@ -18,6 +20,10 @@ public sealed record ProcessRequest(string FileName)
 
     /// <summary>The most characters kept from each output stream. When a program writes more, the end is kept.</summary>
     public int MaxOutputCharacters { get; init; } = 1_000_000;
+
+    /// <summary>How the program encodes its output. The default is UTF-8.</summary>
+    /// <remarks>On Windows, a console program that does not choose an encoding usually writes in the system's older code page.</remarks>
+    public Encoding OutputEncoding { get; init; } = Encoding.UTF8;
 
     /// <summary>
     /// A JSON file that the program writes. It is deleted before the program starts, so that a file left by an

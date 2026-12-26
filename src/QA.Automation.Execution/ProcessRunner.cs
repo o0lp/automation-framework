@@ -89,8 +89,8 @@ public static class ProcessRunner
             RedirectStandardInput = true,
             RedirectStandardOutput = true,
             RedirectStandardError = true,
-            StandardOutputEncoding = Encoding.UTF8,
-            StandardErrorEncoding = Encoding.UTF8,
+            StandardOutputEncoding = request.OutputEncoding,
+            StandardErrorEncoding = request.OutputEncoding,
         };
         foreach (var (name, value) in request.Environment)
         {

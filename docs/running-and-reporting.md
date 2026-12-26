@@ -49,6 +49,7 @@ return report.ExitCode;
 - At the time limit, only the process that was started and the processes it started are stopped. Other copies of the same program keep running.
 - Standard input is closed, so a program that waits for input does not hang.
 - `ResultFile` is deleted before the program starts. A file left by an earlier run is never read as the result of this one. A relative path is resolved against `WorkingDirectory`, and `ProcessResult.ResultFile` holds the full path.
+- Output is read as UTF-8. On Windows, a console program that does not choose an encoding usually writes in an older code page, which garbles accented letters; set `OutputEncoding` for such a program.
 - Each stream keeps its last `MaxOutputCharacters` characters.
 
 ## Budgets

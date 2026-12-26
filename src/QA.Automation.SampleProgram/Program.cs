@@ -1,10 +1,13 @@
 using System.Diagnostics;
 using System.Globalization;
+using System.Text;
 
 // A stand-in for a desktop program under test. The first argument picks what it does.
 switch (args[0])
 {
     case "echo":
+        // Without this, Windows would use its older code page.
+        Console.OutputEncoding = args[1] == "latin1" ? Encoding.Latin1 : Encoding.UTF8;
         await Console.Out.WriteLineAsync(string.Join('|', args[1..]));
         await Console.Out.WriteLineAsync(Environment.GetEnvironmentVariable("SAMPLE_VALUE"));
         await Console.Error.WriteLineAsync("to error é");

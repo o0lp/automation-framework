@@ -1,6 +1,7 @@
 using NUnit.Framework;
 using System.Diagnostics;
 using System.Globalization;
+using System.Text;
 
 namespace QA.Automation.Execution.Tests;
 
@@ -25,6 +26,14 @@ public sealed class ProcessRunnerTests
             Assert.That(result.Output, Does.Contain("two words|\"quoted\"|").And.Contain("from the test"));
             Assert.That(result.Error, Does.Contain("to error é"));
         });
+    }
+
+    [Test]
+    public async Task ReadsOutputInTheEncodingOfTheProgram()
+    {
+        var result = await ProcessRunner.RunAsync(new(Program) { Arguments = ["echo", "latin1"], OutputEncoding = Encoding.Latin1 });
+
+        Assert.That(result.Error, Does.Contain("to error é"));
     }
 
     [Test]
