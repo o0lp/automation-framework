@@ -71,4 +71,101 @@ await page.GetByRole(AriaRole.Button, new() { Name = "Save" }).ClickAsync();
 
 Playwright already auto-waits for actionability. Waitr's page-ready helper checks document readiness and detected jQuery and AngularJS 1.x activity; it is not a general network-idle guarantee. `ForAllAsync` operates on a snapshot, applies the timeout per element, and succeeds for an empty snapshot. Use a native locator wait when an element must exist.
 
+## Screenshots of failed tests
+
+The packages do not own the browser, so take the screenshot in your own cleanup. Check `Logging.FailCount` as well as the runner's outcome: Softly reports its recorded failures in the base class's cleanup, which runs after yours, so until then the runner still sees a passing test.
+
+With NUnit and Playwright:
+
+```csharp
+using Microsoft.Playwright;
+using NUnit.Framework;
+using NUnit.Framework.Interfaces;
+using QA.Automation.NUnit;
+
+public abstract class BrowserTests : AutomationNUnitTests
+{
+    private IPlaywright? _playwright;
+    private IBrowser? _browser;
+
+    protected IPage Page { get; private set; } = null!;
+
+    [SetUp]
+    public async Task OpenPage()
+    {
+        _playwright = await Playwright.CreateAsync();
+        _browser = await _playwright.Chromium.LaunchAsync();
+        Page = await _browser.NewPageAsync();
+    }
+
+    [TearDown]
+    public async Task ClosePage()
+    {
+        try
+        {
+            var failed = Logging.FailCount > 0 || TestContext.CurrentContext.Result.Outcome.Status == TestStatus.Failed;
+            if (failed && Page is not null)
+            {
+                var file = Path.Combine(TestContext.CurrentContext.WorkDirectory, $"{Guid.NewGuid():N}.png");
+                await Page.ScreenshotAsync(new() { Path = file, FullPage = true });
+                TestContext.AddTestAttachment(file, "Page when the test failed");
+            }
+        } finally
+        {
+            if (_browser is not null)
+            {
+                await _browser.DisposeAsync();
+            }
+
+            _playwright?.Dispose();
+        }
+    }
+}
+```
+
+With MSTest and Selenium:
+
+```csharp
+using Microsoft.VisualStudio.TestTools.UnitTesting;
+using OpenQA.Selenium;
+using OpenQA.Selenium.Chrome;
+using QA.Automation.MSTest;
+
+public abstract class BrowserTests : AutomationMSTests
+{
+    private IWebDriver? _driver;
+
+    protected IWebDriver Driver => _driver ?? throw new InvalidOperationException("The browser is not open.");
+
+    [TestInitialize]
+    public void OpenBrowser()
+    {
+        var options = new ChromeOptions();
+        options.AddArgument("--headless=new");
+        _driver = new ChromeDriver(options);
+    }
+
+    [TestCleanup]
+    public void CloseBrowser()
+    {
+        try
+        {
+            var failed = Logging.FailCount > 0 || TestContext.CurrentTestOutcome == UnitTestOutcome.Failed;
+            if (failed && _driver is ITakesScreenshot camera)
+            {
+                var file = Path.Combine(TestContext.TestRunResultsDirectory!, $"{Guid.NewGuid():N}.png");
+                Directory.CreateDirectory(Path.GetDirectoryName(file)!);
+                camera.GetScreenshot().SaveAsFile(file);
+                TestContext.AddResultFile(file);
+            }
+        } finally
+        {
+            _driver?.Dispose();
+        }
+    }
+}
+```
+
+`DotNetTestRunner` picks up these attachments from the result file, and `ReportWriter` copies them next to the report.
+
 See [Waitr's documentation](https://github.com/o0lp/waitr) for the full behavior and limitations of both integrations.
