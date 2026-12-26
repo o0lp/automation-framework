@@ -6,7 +6,7 @@
 [![Sponsor](https://img.shields.io/badge/sponsor-GitHub%20Sponsors-ea4aaa?logo=githubsponsors&logoColor=white)](https://github.com/sponsors/o0lp)
 [![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-support-FFDD00?logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/greggismonb)
 
-A starting point for .NET test automation using [Softly](https://github.com/o0lp/Softly) for soft assertions, [Fetchly](https://github.com/o0lp/fetchly) for HTTP requests, and [Waitr](https://github.com/o0lp/waitr) for condition-based waits.
+Softly.Automation is a QA automation testing framework for .NET. Use it to write API, browser, and end-to-end tests in C#, with [Softly](https://github.com/o0lp/Softly) for soft assertions, [Fetchly](https://github.com/o0lp/fetchly) for HTTP requests, and [Waitr](https://github.com/o0lp/waitr) for condition-based waits.
 
 - **One base class.** Inherit `SoftlyTest` and every Softly assertion in the test is recorded, so a test reports all of its failures and not only the first.
 - **API and browser checks together.** Fetchly and Waitr are ready to use, with optional Selenium and Playwright packages.

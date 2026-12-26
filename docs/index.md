@@ -1,5 +1,7 @@
 # Softly.Automation documentation
 
+Softly.Automation is a QA automation testing framework for .NET, for API, browser, and end-to-end tests.
+
 - [Getting started](getting-started.md): test-framework base classes, with an example for each runner.
 - [Extending the base class](extending.md): shared setup for a team, assertion options, and existing base classes.
 - [Running programs and reporting](running-and-reporting.md): desktop programs, budgets, split and retried suites, and merged reports.

@@ -4,7 +4,7 @@ For any coding agent that works in this repository. `CLAUDE.md` and `.github/cop
 
 ## What this is
 
-NuGet packages named `Softly.Automation*` for .NET test automation, built on Softly (soft assertions), Fetchly (HTTP), and Waitr (waits):
+A QA automation testing framework for .NET, published as NuGet packages named `Softly.Automation*`. It is built on Softly (soft assertions), Fetchly (HTTP), and Waitr (waits):
 
 - `src/Softly.Automation`: shared dependencies only, no code.
 - `src/Softly.Automation.{MSTest,NUnit,XUnit,XUnit.V3}`: `SoftlyTest`, which inherits the matching Softly adapter, and the older name `Automation*Tests`, which inherits `SoftlyTest`. Use `SoftlyTest` in docs and new code. A class cannot be named `Softly`, because that is a namespace.
@@ -45,6 +45,7 @@ dotnet test Softly.Automation.slnx -c Release --no-build
 
 ## Documentation and versions
 
-- For every pull request, audit `README.md`, `docs/`, `changelog.md`, `CONTRIBUTING.md`, and this file against the code. Fix what is stale, and summarize the audit in the pull request.
+- `README.md` in a `src/Softly.Automation.*` folder is that package's page on nuget.org. Use absolute links in it, and compile its examples when you change them.
+- For every pull request, audit `README.md`, the package READMEs, `docs/`, `changelog.md`, `CONTRIBUTING.md`, and this file against the code. Fix what is stale, and summarize the audit in the pull request.
 - A change to a shipped package needs an entry in `changelog.md`. `<Version>` in `Directory.Build.props` follows SemVer and must match the release tag.
 - Do not say that a package is published, or that a platform is supported, unless you checked.
