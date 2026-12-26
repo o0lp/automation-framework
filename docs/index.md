@@ -3,6 +3,7 @@
 This repository starts with the same solution, centrally managed package versions, multi-targeted projects, and CI layout as Softly.
 
 - [Getting started](getting-started.md): test-framework base classes and dependency usage.
+- [Running programs and reporting](running-and-reporting.md): desktop programs, budgets, split and retried suites, and merged reports.
 - [Browser testing](browser-testing.md): optional Selenium and Playwright packages and waits.
 - [Development and releases](development.md): project layout, validation, and publication.
 
