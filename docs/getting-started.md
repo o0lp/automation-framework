@@ -1,13 +1,17 @@
 # Getting started
 
-Add the adapter package matching your test framework, as well as that framework's normal test SDK and runner. Packages are not yet published; during development use project references or a [local NuGet feed](development.md#using-the-packages-before-they-are-published).
+Add the adapter package matching your test framework, as well as that framework's normal test SDK and runner. For example, for NUnit:
+
+```shell
+dotnet add package Softly.Automation.NUnit
+```
 
 | Framework | Namespace | Base class |
 |---|---|---|
-| MSTest | `QA.Automation.MSTest` | `AutomationMSTests` |
-| NUnit | `QA.Automation.NUnit` | `AutomationNUnitTests` |
-| xUnit v2 | `QA.Automation.XUnit` | `AutomationXUnitTests` |
-| xUnit v3 | `QA.Automation.XUnit.V3` | `AutomationXUnitV3Tests` |
+| MSTest | `Softly.Automation.MSTest` | `AutomationMSTests` |
+| NUnit | `Softly.Automation.NUnit` | `AutomationNUnitTests` |
+| xUnit v2 | `Softly.Automation.XUnit` | `AutomationXUnitTests` |
+| xUnit v3 | `Softly.Automation.XUnit.V3` | `AutomationXUnitV3Tests` |
 
 Use the framework's usual test attributes. For xUnit, accept the framework's `ITestOutputHelper` in your test class constructor and pass it to the base constructor. The v2 helper lives in `Xunit.Abstractions`, while the v3 helper lives in `Xunit`.
 
@@ -17,7 +21,7 @@ With NUnit:
 
 ```csharp
 using NUnit.Framework;
-using QA.Automation.NUnit;
+using Softly.Automation.NUnit;
 using Softly.Extensions;
 
 public sealed class OrderTests : AutomationNUnitTests
@@ -33,10 +37,10 @@ public sealed class OrderTests : AutomationNUnitTests
 }
 ```
 
-With xUnit v3. For xUnit v2, use `QA.Automation.XUnit`, `AutomationXUnitTests`, and `Xunit.Abstractions`:
+With xUnit v3. For xUnit v2, use `Softly.Automation.XUnit`, `AutomationXUnitTests`, and `Xunit.Abstractions`:
 
 ```csharp
-using QA.Automation.XUnit.V3;
+using Softly.Automation.XUnit.V3;
 using Softly.Extensions;
 using Xunit;
 

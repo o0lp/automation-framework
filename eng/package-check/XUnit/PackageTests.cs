@@ -1,5 +1,5 @@
 using Fetchly;
-using QA.Automation.XUnit;
+using Softly.Automation.XUnit;
 using Softly.Extensions;
 using Waitr;
 using Xunit;

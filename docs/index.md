@@ -1,4 +1,4 @@
-# QA.Automation documentation
+# Softly.Automation documentation
 
 - [Getting started](getting-started.md): test-framework base classes, with an example for each runner.
 - [Running programs and reporting](running-and-reporting.md): desktop programs, budgets, split and retried suites, and merged reports.

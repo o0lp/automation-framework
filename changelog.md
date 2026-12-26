@@ -1,6 +1,15 @@
 # Changelog
 
-## 0.2.0 (unreleased)
+## 0.3.0
+
+The first version on nuget.org.
+
+- Rename the packages and namespaces from `QA.Automation` to `Softly.Automation`, for example `QA.Automation.NUnit` to `Softly.Automation.NUnit`. Type names are unchanged. If you used the packages from source or from a local folder, update the package names and the `using` lines.
+- Fail the publish job, and show the reason, when nuget.org refuses a package.
+
+## 0.2.0 (2026-12-26)
+
+Tagged on GitHub only. nuget.org refused the `QA.Automation` packages, so none were published.
 
 - Fix `TestResultFiles.ReadTrx` and `DotNetTestRunner` counting a failed xUnit test a second time as a failure of the run. A flaky xUnit test that passed when run again no longer fails the report. A failed fixture cleanup still does.
 - Fix `DotNetTestRunner` returning no results, instead of the documented error, when the filter in a `.runsettings` file matched no test.

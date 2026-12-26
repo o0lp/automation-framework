@@ -1,0 +1,30 @@
+<Solution>
+  <Folder Name="/Solution Items/">
+    <File Path=".editorconfig" />
+    <File Path="AGENTS.md" />
+    <File Path="CONTRIBUTING.md" />
+    <File Path="Directory.Build.props" />
+    <File Path="Directory.Packages.props" />
+    <File Path="README.md" />
+    <File Path="changelog.md" />
+  </Folder>
+  <Project Path="src/Softly.Automation/Softly.Automation.csproj" />
+  <Project Path="src/Softly.Automation.Execution/Softly.Automation.Execution.csproj" />
+  <Project Path="src/Softly.Automation.Selenium/Softly.Automation.Selenium.csproj" />
+  <Project Path="src/Softly.Automation.Playwright/Softly.Automation.Playwright.csproj" />
+  <Project Path="src/Softly.Automation.Selenium.Tests/Softly.Automation.Selenium.Tests.csproj" />
+  <Project Path="src/Softly.Automation.Playwright.Tests/Softly.Automation.Playwright.Tests.csproj" />
+  <Project Path="src/Softly.Automation.MSTest/Softly.Automation.MSTest.csproj" />
+  <Project Path="src/Softly.Automation.NUnit/Softly.Automation.NUnit.csproj" />
+  <Project Path="src/Softly.Automation.XUnit/Softly.Automation.XUnit.csproj" />
+  <Project Path="src/Softly.Automation.XUnit.V3/Softly.Automation.XUnit.V3.csproj" />
+  <Project Path="src/Softly.Automation.MSTest.Tests/Softly.Automation.MSTest.Tests.csproj" />
+  <Project Path="src/Softly.Automation.NUnit.Tests/Softly.Automation.NUnit.Tests.csproj" />
+  <Project Path="src/Softly.Automation.XUnit.Tests/Softly.Automation.XUnit.Tests.csproj" />
+  <Project Path="src/Softly.Automation.XUnit.V3.Tests/Softly.Automation.XUnit.V3.Tests.csproj" />
+  <Project Path="src/Softly.Automation.Execution.Tests/Softly.Automation.Execution.Tests.csproj" />
+  <Project Path="src/Softly.Automation.SampleProgram/Softly.Automation.SampleProgram.csproj" />
+  <Project Path="src/Softly.Automation.SampleTests/Softly.Automation.SampleTests.csproj" />
+  <Project Path="src/Softly.Automation.SampleTests.MSTest/Softly.Automation.SampleTests.MSTest.csproj" />
+  <Project Path="src/Softly.Automation.SampleTests.XUnit/Softly.Automation.SampleTests.XUnit.csproj" />
+</Solution>

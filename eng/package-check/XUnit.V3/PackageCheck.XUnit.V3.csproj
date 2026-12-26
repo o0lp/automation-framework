@@ -1,5 +1,5 @@
 <Project Sdk="Microsoft.NET.Sdk">
-  <!-- Uses the packed packages from ../../../artifacts, before they are published. Not part of the solution. -->
+  <!-- Uses the packed packages from ../../../artifacts, before a release. Not part of the solution. -->
   <PropertyGroup>
     <TargetFramework>net8.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
@@ -9,7 +9,7 @@
     <IsTestingPlatformApplication>false</IsTestingPlatformApplication>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="QA.Automation.XUnit.V3" Version="$(QAAutomationVersion)" />
+    <PackageReference Include="Softly.Automation.XUnit.V3" Version="$(SoftlyAutomationVersion)" />
     <PackageReference Include="xunit.v3" Version="4.0.4" />
     <PackageReference Include="xunit.runner.visualstudio" Version="4.0.2" />
     <PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.13.0" />

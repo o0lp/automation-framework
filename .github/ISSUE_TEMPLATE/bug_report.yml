@@ -6,7 +6,7 @@ body:
     id: version
     attributes:
       label: Package and version
-      placeholder: QA.Automation.NUnit 0.2.0
+      placeholder: Softly.Automation.NUnit 0.3.0
     validations:
       required: true
   - type: input

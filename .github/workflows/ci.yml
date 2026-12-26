@@ -40,11 +40,11 @@ jobs:
           path: ~/.nuget/packages
           key: nuget-${{ runner.os }}-${{ hashFiles('**/*.csproj', 'Directory.Packages.props') }}
           restore-keys: nuget-${{ runner.os }}-
-      - run: dotnet restore QA.Automation.slnx
-      - run: dotnet format QA.Automation.slnx --verify-no-changes --no-restore
-      - run: dotnet build QA.Automation.slnx -c Release --no-restore
+      - run: dotnet restore Softly.Automation.slnx
+      - run: dotnet format Softly.Automation.slnx --verify-no-changes --no-restore
+      - run: dotnet build Softly.Automation.slnx -c Release --no-restore
       - name: Test (enforces the line-coverage threshold)
-        run: dotnet test QA.Automation.slnx -c Release --no-build --logger trx --results-directory TestResults
+        run: dotnet test Softly.Automation.slnx -c Release --no-build --logger trx --results-directory TestResults
       - uses: actions/upload-artifact@v7
         if: always()
         with:
@@ -64,20 +64,20 @@ jobs:
           dotnet-version: |
             8.0.x
             11.0.x
-      - run: dotnet pack QA.Automation.slnx -c Release -o artifacts
+      - run: dotnet pack Softly.Automation.slnx -c Release -o artifacts
       - name: Use the packed packages
         run: |
-          version=$(dotnet msbuild src/QA.Automation/QA.Automation.csproj -getProperty:Version -nologo)
-          dotnet test eng/package-check -p:QAAutomationVersion="$version"
+          version=$(dotnet msbuild src/Softly.Automation/Softly.Automation.csproj -getProperty:Version -nologo)
+          dotnet test eng/package-check -p:SoftlyAutomationVersion="$version"
       - name: Audit dependencies
         shell: bash
         run: |
-          output=$(dotnet list QA.Automation.slnx package --vulnerable --include-transitive 2>&1) || { echo "$output"; exit 1; }
+          output=$(dotnet list Softly.Automation.slnx package --vulnerable --include-transitive 2>&1) || { echo "$output"; exit 1; }
           echo "$output"
           if echo "$output" | grep -q "has the following vulnerable"; then exit 1; fi
           # Deprecation is only enforced for the packages that ship. Test-only dependencies are exempt.
           for name in "" .Execution .MSTest .NUnit .XUnit .XUnit.V3 .Selenium .Playwright; do
-            output=$(dotnet list "src/QA.Automation$name" package --deprecated --include-transitive 2>&1) || { echo "$output"; exit 1; }
+            output=$(dotnet list "src/Softly.Automation$name" package --deprecated --include-transitive 2>&1) || { echo "$output"; exit 1; }
             echo "$output"
             if echo "$output" | grep -q "has the following deprecated"; then exit 1; fi
           done

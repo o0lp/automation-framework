@@ -1,6 +1,6 @@
 using NUnit.Framework;
-using QA.Automation.Execution;
-using QA.Automation.NUnit;
+using Softly.Automation.Execution;
+using Softly.Automation.NUnit;
 using Softly.Extensions;
 
 namespace PackageCheck;
