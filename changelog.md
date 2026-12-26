@@ -12,7 +12,8 @@
 - Document each runner's base class, screenshots of failed browser tests, and use in GitHub Actions.
 - Add agent instructions, a security policy, a code of conduct, and issue and pull request templates.
 - Add `QA.Automation.Execution`: run desktop programs with a time limit, check measured budgets, split a suite across processes, run failed tests again without hiding flaky ones, and merge TRX and NUnit results into Markdown and JUnit reports.
-- Update Softly and its test adapters to 1.0.0. `AutomationMSTests` now inherits `SoftlyMSTest`, which replaces the obsolete `SoftlyMSTestTest`.
+- Update Softly and its test adapters, Fetchly, and Waitr to 1.1.0. Failed assertions now show the source file and line.
+- `AutomationMSTests` now inherits `SoftlyMSTest`, which replaces the obsolete `SoftlyMSTestTest`.
 - Test the NUnit adapter with NUnit 5.0.0 and NUnit3TestAdapter 6.4.0.
 - Check the packed packages in CI by using them from a separate project.
 - Prepare version-tagged NuGet publishing with NuGet Trusted Publishing.
