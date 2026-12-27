@@ -10,6 +10,7 @@ Items follow the [backlog standard](https://github.com/o0lp/o0lp-site/blob/main/
 
 ## Website
 
+- [ ] **Copyright notice (Website).** Asked for by the owner on 2026-12-27. Acceptance criteria: every page shows “© 2026 o0lp” at the bottom, and a test checks it.
 - [ ] **Firefox and WebKit (Website tests).** The suites in `website/tests` only run in Chromium. Acceptance criteria: the smoke and regression suites pass in all three browsers in CI.
 
 ## Suggested order
