@@ -6,4 +6,6 @@ Run the restore, format, build, test, and pack commands in the [README](README.m
 
 Changes must not break existing users of the packages. [AGENTS.md](AGENTS.md) lists the compatibility and design rules; they apply to people as well as to coding agents.
 
+Planned work is in the [backlog](docs/BACKLOG.md). Add new work there before you build it.
+
 Report security problems as described in [SECURITY.md](SECURITY.md). This project has a [code of conduct](CODE_OF_CONDUCT.md).
