@@ -38,12 +38,6 @@ esac
 appium=$!
 curl --silent --show-error --fail --output /dev/null --retry 30 --retry-delay 1 --retry-all-errors http://127.0.0.1:4723/status
 
-# TEMPORARY: finds out why this test sometimes fails.
-if [ "$MOBILE_PLATFORM" = android ]; then
-  for i in 1 2 3 4 5 6 7 8; do
-    dotnet test Shop.Mobile --no-build --filter FullyQualifiedName~SettingsAppTests || { adb shell dumpsys window | grep -E 'mCurrentFocus|mFocusedApp'; grep -iE 'swipe|scroll|not found|StaleObject|exception' "$results/appium.log" | tail -40; }
-  done
-fi
 dotnet test Shop.Mobile --no-build --logger "trx;LogFileName=mobile.trx" --results-directory "$results" | tee "$results/tests.log"
 # An API test, a test of an app, and a test in the browser. Fewer means that one did not run.
 grep -qE 'Passed! .*Passed: +3,' "$results/tests.log"

@@ -30,6 +30,10 @@ env:
 jobs:
   android:
     name: Android emulator
+    strategy: # TEMPORARY: finds out why this sometimes fails.
+      fail-fast: false
+      matrix:
+        try: [1, 2, 3, 4, 5, 6]
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
@@ -58,7 +62,7 @@ jobs:
       - uses: actions/upload-artifact@v7
         if: always()
         with:
-          name: mobile-android
+          name: mobile-android-${{ matrix.try }}
           path: TestResults
 
   ios:

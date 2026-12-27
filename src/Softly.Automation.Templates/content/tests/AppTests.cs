@@ -70,6 +70,7 @@ public abstract class AppTests : SoftlyTest
             options.AutomationName = "XCUITest";
             options.AddAdditionalAppiumOption("simulatorStartupTimeout", 300_000);
             options.AddAdditionalAppiumOption("wdaLaunchTimeout", 600_000);
+            options.AddAdditionalAppiumOption("webviewConnectTimeout", 60_000);
             return new IOSDriver(server, options, startTimeout);
         }
 

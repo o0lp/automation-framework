@@ -212,7 +212,7 @@ using var driver = new AndroidDriver(new Uri("http://127.0.0.1:4723"), options, 
 driver.Navigate().GoToUrl("https://practice-automation.o0lp.com/");
 ```
 
-On iOS, use `IOSDriver` with `iOS`, `XCUITest`, and `Safari`. In both browsers, find elements with `By.CssSelector`, as in Selenium.
+On iOS, use `IOSDriver` with `iOS`, `XCUITest`, and `Safari`. Safari can need more than the five seconds that Appium gives it to start, so also set `webviewConnectTimeout` to `60_000`. In both browsers, find elements with `By.CssSelector`, as in Selenium.
 
 Chrome needs a ChromeDriver of the same version as the Chrome on the device. Let Appium download it:
 
