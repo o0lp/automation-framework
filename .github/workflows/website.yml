@@ -34,12 +34,21 @@ env:
 jobs:
   build:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: read
     steps:
       - uses: actions/checkout@v7
+      # Gives the address in the Pages settings, so that a custom domain needs no change here.
+      - uses: actions/configure-pages@v6
+        id: pages
+        if: github.event_name != 'pull_request' && github.event.repository.has_pages
       - uses: actions/setup-dotnet@v6
         with:
           dotnet-version: 11.0.x
       - run: ./eng/build-website.sh
+        env:
+          SITE_URL: ${{ steps.pages.outputs.base_url }}
       - uses: actions/upload-pages-artifact@v5
         with:
           path: website/_site
