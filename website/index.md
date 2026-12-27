@@ -3,11 +3,43 @@ _layout: landing
 title: QA automation testing framework
 ---
 
-# A QA automation testing framework for .NET
+<section class="hero" data-testid="hero">
+<h1>A QA automation testing framework for .NET</h1>
+<p>Write API, browser, and end-to-end tests in C#. When a test finds three problems, it reports all three, not only the first.</p>
+<p class="actions"><a class="go" href="../docs/getting-started.md" data-testid="get-started-link">Get started</a> <a href="https://github.com/o0lp/automation-framework" data-testid="github-link">See it on GitHub</a></p>
+<svg viewBox="0 0 900 400" role="img" aria-label="Eighteen example tests run in three processes and end in one report: sixteen passed, one failed, and one was flaky">
+<path d="M590 96h26q24 0 24 24v176q0 24-24 24h-26M590 208h60" class="pipe"/><path d="M640 208h40" class="pipe"/>
+<text x="34" y="56" class="lbl">Process 1</text><rect x="30" y="70" width="560" height="52" rx="26" class="rail"/><rect x="42" y="104" width="536" height="8" rx="4" class="slot"/>
+<g transform="translate(76 96)"><circle r="24" class="puck"/><circle r="17" class="face"/><path d="M-7 0l5 6 9-11" class="tick"/></g>
+<g transform="translate(168 96)"><circle r="24" class="puck"/><circle r="17" class="face"/><path d="M-7 0l5 6 9-11" class="tick"/></g>
+<g transform="translate(260 96)"><circle r="24" class="puck"/><circle r="17" class="face"/><path d="M-7 0l5 6 9-11" class="tick"/></g>
+<g transform="translate(352 96)"><circle r="24" class="puck"/><circle r="17" class="face"/><path d="M-7 0l5 6 9-11" class="tick"/></g>
+<g transform="translate(444 96)"><circle r="24" class="puck"/><circle r="17" class="face"/><path d="M-7 0l5 6 9-11" class="tick"/></g>
+<g transform="translate(536 96)"><circle r="24" class="puck"/><circle r="17" class="face"/><path d="M-7 0l5 6 9-11" class="tick"/></g>
+<text x="34" y="168" class="lbl">Process 2</text><rect x="30" y="182" width="560" height="52" rx="26" class="rail"/><rect x="42" y="216" width="536" height="8" rx="4" class="slot"/>
+<g transform="translate(76 208)"><circle r="24" class="puck"/><circle r="17" class="face"/><path d="M-7 0l5 6 9-11" class="tick"/></g>
+<g transform="translate(168 208)"><circle r="24" class="puck"/><circle r="17" class="face"/><path d="M-7 0l5 6 9-11" class="tick"/></g>
+<g transform="translate(260 208)"><circle r="24" class="puck bad"/><circle r="17" class="face"/><path d="M-6-6L6 6M6-6L-6 6" class="cross"/></g>
+<g transform="translate(352 208)"><circle r="24" class="puck"/><circle r="17" class="face"/><path d="M-7 0l5 6 9-11" class="tick"/></g>
+<g transform="translate(444 208)"><circle r="24" class="puck"/><circle r="17" class="face"/><path d="M-7 0l5 6 9-11" class="tick"/></g>
+<g transform="translate(536 208)"><circle r="24" class="puck"/><circle r="17" class="face"/><path d="M-7 0l5 6 9-11" class="tick"/></g>
+<text x="34" y="280" class="lbl">Process 3</text><rect x="30" y="294" width="560" height="52" rx="26" class="rail"/><rect x="42" y="328" width="536" height="8" rx="4" class="slot"/>
+<g transform="translate(76 320)"><circle r="24" class="puck"/><circle r="17" class="face"/><path d="M-7 0l5 6 9-11" class="tick"/></g>
+<g transform="translate(168 320)"><circle r="24" class="puck"/><circle r="17" class="face"/><path d="M-7 0l5 6 9-11" class="tick"/></g>
+<g transform="translate(260 320)"><circle r="24" class="puck"/><circle r="17" class="face"/><path d="M-7 0l5 6 9-11" class="tick"/></g>
+<g transform="translate(352 320)"><circle r="24" class="puck"/><circle r="17" class="face"/><path d="M-7 0l5 6 9-11" class="tick"/></g>
+<g transform="translate(444 320)"><circle r="24" class="puck flaky"/><circle r="17" class="face"/><path d="M7-4A8 8 0 1 0 8 3M8-10v7h-7" class="again"/></g>
+<g transform="translate(536 320)"><circle r="24" class="puck"/><circle r="17" class="face"/><path d="M-7 0l5 6 9-11" class="tick"/></g>
+<rect x="680" y="60" width="196" height="296" rx="6" class="paper"/><rect x="680" y="60" width="196" height="44" rx="6" class="paper-top"/><text x="698" y="89" class="paper-title">One report</text>
+<text x="698" y="146" class="num">16</text><text x="750" y="146" class="lbl">passed</text>
+<text x="698" y="200" class="num hot">1</text><text x="750" y="200" class="lbl">failed</text>
+<text x="698" y="254" class="num">1</text><text x="750" y="254" class="lbl">flaky, listed</text>
+<text x="698" y="276" class="lbl">by name</text>
+<rect x="698" y="306" width="160" height="32" rx="4" class="stamp"/><text x="778" y="327" text-anchor="middle" class="stamp-text">Run failed</text>
+</svg>
+</section>
 
-Write API, browser, and end-to-end tests in C#. When a test finds three problems, it reports all three, not only the first.
-
-[Get started](../docs/getting-started.md) · [See it on GitHub](https://github.com/o0lp/automation-framework)
+## Start with three commands
 
 ```shell
 dotnet new install Softly.Automation.Templates
