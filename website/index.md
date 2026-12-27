@@ -5,7 +5,7 @@ title: QA automation testing framework
 
 <section class="hero" data-testid="hero">
 <h1>A QA automation testing framework for .NET</h1>
-<p>Write API, browser, and end-to-end tests in C#. When a test finds three problems, it reports all three, not only the first.</p>
+<p>Write API, browser, mobile, and end-to-end tests in C#. When a test finds three problems, it reports all three, not only the first.</p>
 <p class="actions"><a class="go" href="#install" data-testid="get-started-link">Install and use</a> <a href="../docs/getting-started.md" data-testid="guide-link">Read the guide</a> <a href="https://github.com/o0lp/automation-framework" data-testid="github-link">See it on GitHub</a></p>
 <svg viewBox="0 0 900 400" role="img" aria-label="Eighteen example tests run in three processes and end in one report: sixteen passed, one failed, and one was flaky">
 <path d="M590 96h26q24 0 24 24v176q0 24-24 24h-26M590 208h60" class="pipe"/><path d="M640 208h40" class="pipe"/>
@@ -51,7 +51,7 @@ dotnet new softly-tests -n Shop.Tests --runner nunit --browser selenium
 dotnet test Shop.Tests
 ```
 
-These commands create a test project with a working API test and a browser test, and run them. The runner can be `nunit`, `mstest`, or `xunit`, and the browser can be `none`, `playwright`, or `selenium`.
+These commands create a test project with a working API test and a browser test, and run them. The runner can be `nunit`, `mstest`, or `xunit`, and the browser can be `none`, `playwright`, or `selenium`. Add `--mobile` for a [test of an Android or iOS app](../docs/mobile-testing.md).
 
 ### Or add it to a project that you have
 
@@ -102,12 +102,14 @@ Run it with `dotnet test`. Each check is recorded and the test continues. At the
 |---|---|
 | `Softly.Automation.Playwright` | Playwright, and waits for it |
 | `Softly.Automation.Selenium` | Selenium, and waits for it |
+| `Softly.Automation.Appium` | [Tests of Android and iOS apps](../docs/mobile-testing.md), and waits for them |
 | `Softly.Automation.Execution` | [Parallel runs, retries, and one report](../docs/running-and-reporting.md), from a small console project |
 
 ## What you get
 
 - **Every failure from one run.** Soft assertions come from [Softly](https://github.com/o0lp/Softly). Inherit `SoftlyTest` and use your usual test attributes.
 - **API and browser checks in one test.** Send requests with [Fetchly](https://github.com/o0lp/fetchly), and use [Playwright or Selenium](../docs/browser-testing.md) directly, without a wrapper.
+- **Phones too.** [Test Android and iOS apps](../docs/mobile-testing.md) with Appium, and websites on phone screens.
 - **No fixed delays.** [Waitr](https://github.com/o0lp/waitr) waits until a condition is met.
 - **Faster suites and honest reports.** [Split a suite](../docs/running-and-reporting.md) into parallel processes, retry failures, and see flaky tests by name. A crash or a missing result always counts as a failure.
 - **Room for your team.** [Put shared setup in your own base class](../docs/extending.md), or keep the one you have.
@@ -121,6 +123,10 @@ NUnit, MSTest, xUnit v2, and xUnit v3. The base class has the same name in all o
 ### Can I add it to tests that I already have?
 
 Yes. Add the package for your test framework and change the base class of one test class at a time. Your other tests keep working as before.
+
+### Can it test mobile apps?
+
+Yes, Android and iOS apps, and websites in the browser of a phone. This uses Appium, so you need its free server and a device, an emulator, or a simulator. iOS also needs a Mac. [Mobile testing](../docs/mobile-testing.md) shows how to set it up.
 
 ### Which versions of .NET are supported?
 

@@ -1,15 +1,15 @@
 # Development and releases
 
-The solution contains a framework-independent package, an execution and reporting package, four runner adapters, two optional browser packages, a package of `dotnet new` templates, and their test projects. Versions are managed in `Directory.Packages.props`; shared build and package metadata are in `Directory.Build.props`. Dependabot checks NuGet packages and GitHub Actions weekly.
+The solution contains a framework-independent package, an execution and reporting package, four runner adapters, two optional browser packages, an optional mobile package, a package of `dotnet new` templates, and their test projects. Versions are managed in `Directory.Packages.props`; shared build and package metadata are in `Directory.Build.props`. Dependabot checks NuGet packages and GitHub Actions weekly.
 
-CI checks formatting, builds and tests on Linux, Windows, and macOS, packs the packages, and audits dependencies. The tests fail when line coverage of `Softly.Automation.Execution` is below 91%. CodeQL scans that package too. CI also runs `eng/package-check`, small projects outside the solution that use the packed packages as another repository would. Between them they cover every package except the templates, which `eng/template-check.sh` covers: it creates a project for each test runner and browser choice and runs its tests. The test projects target .NET 8, 9, 10, and 11, while the package projects, except `Softly.Automation.Execution`, additionally build .NET Standard 2.0 and 2.1 assets. The `Softly.Automation.SampleTests*` projects hold tests that fail, crash, or hang on purpose; the execution tests run them, and `dotnet test` on the solution does not. Passing those builds alone does not establish support for all compatible runtimes.
+CI checks formatting, builds and tests on Linux, Windows, and macOS, packs the packages, and audits dependencies. The tests fail when line coverage of `Softly.Automation.Execution` is below 91%. CodeQL scans that package too. CI also runs `eng/package-check`, small projects outside the solution that use the packed packages as another repository would. Between them they cover every package except the templates, which `eng/template-check.sh` covers: it creates a project for each test runner and browser choice, and one with the mobile sample for each runner, and runs their tests. The mobile test in them runs in the `mobile.yml` workflow instead, on an Android emulator and an iPhone simulator. The test projects target .NET 8, 9, 10, and 11, while the package projects, except `Softly.Automation.Execution`, additionally build .NET Standard 2.0 and 2.1 assets. The `Softly.Automation.SampleTests*` projects hold tests that fail, crash, or hang on purpose; the execution tests run them, and `dotnet test` on the solution does not. Passing those builds alone does not establish support for all compatible runtimes.
 
 ## Using the packages before a release
 
 Pack them into a folder, with a version that does not exist yet and is higher than the published one:
 
 ```shell
-dotnet pack Softly.Automation.slnx -c Release -p:Version=0.6.0-local.1 -o artifacts
+dotnet pack Softly.Automation.slnx -c Release -p:Version=0.7.0-local.1 -o artifacts
 ```
 
 In the other repository, add that folder as a package source next to nuget.org and reference the version. A `nuget.config` like the one in [`eng/package-check`](https://github.com/o0lp/automation-framework/blob/main/eng/package-check/nuget.config) does this and makes sure that `Softly.Automation*` packages only come from the folder. Raise the number each time you pack: NuGet caches packages by version and does not notice that a file changed.
@@ -17,13 +17,20 @@ In the other repository, add that folder as a package source next to nuget.org a
 To check the packages themselves:
 
 ```shell
-dotnet test eng/package-check -p:SoftlyAutomationVersion=0.6.0-local.1
+dotnet test eng/package-check -p:SoftlyAutomationVersion=0.7.0-local.1
 ```
 
 To check the template, which needs Chrome and PowerShell:
 
 ```shell
-eng/template-check.sh artifacts 0.6.0-local.1
+eng/template-check.sh artifacts 0.7.0-local.1
+```
+
+To run the mobile tests, start an Android emulator or an iOS simulator. The script installs Appium in a temporary folder:
+
+```shell
+eng/mobile-check.sh artifacts 0.7.0-local.1 android
+MOBILE_DEVICE="iPhone 17" eng/mobile-check.sh artifacts 0.7.0-local.1 ios
 ```
 
 CI also attaches the packed files to each run as the `packages` artifact, with the version from `Directory.Build.props`.
@@ -70,8 +77,8 @@ The `v0.1.0` and `v0.2.0` tags exist, but nothing was published for them. The fi
 To release a version:
 
 1. Set `<Version>` in `Directory.Build.props`, date its heading in `changelog.md`, and merge.
-2. Publish a GitHub release with a new tag for that version, such as `v0.6.0`. This starts the workflow.
-3. Check that all nine packages appear on nuget.org, then update `PackageValidationBaselineVersion`.
+2. Publish a GitHub release with a new tag for that version, such as `v0.7.0`. This starts the workflow.
+3. Check that all ten packages appear on nuget.org, then update `PackageValidationBaselineVersion`. After 0.7.0, also remove the empty one from `Softly.Automation.Appium.csproj`.
 
 The workflow depends on this setup:
 

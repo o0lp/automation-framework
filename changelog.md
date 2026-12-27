@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.7.0 (unreleased)
+
+- Add `Softly.Automation.Appium` for tests of Android and iOS apps, and of websites in the browser of a device. It brings Appium's client for .NET and Waitr's waits.
+- Add `--mobile` to `dotnet new softly-tests`. The new project gets a base class, a screen object, and a test that runs on Android and iOS.
+- Document [mobile testing](https://automation-framework.o0lp.com/docs/mobile-testing.html): set-up, locators, waits, gestures, screenshots, emulated phones, and emulators in GitHub Actions.
+- Update Softly and its test adapters to 1.1.1. With NUnit 5, a failed soft assertion no longer hides an exception later in the same test.
+
 ## 0.6.0 (2026-12-27)
 
 - Add `CoverageEvidence` and `CoverageItem` to `Softly.Automation.Execution`. Each test notes what it did, such as the pages it opened, and the run fails when a page, control, or address has no passing test.

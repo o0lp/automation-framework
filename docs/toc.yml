@@ -4,6 +4,8 @@
   href: extending.md
 - name: Browser testing
   href: browser-testing.md
+- name: Mobile testing
+  href: mobile-testing.md
 - name: Running and reporting
   href: running-and-reporting.md
 - name: Test pipeline from scratch

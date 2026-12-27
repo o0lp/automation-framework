@@ -168,4 +168,8 @@ public abstract class BrowserTests : SoftlyTest
 
 `DotNetTestRunner` picks up these attachments from the result file, and `ReportWriter` copies them next to the report.
 
+## Phones and small screens
+
+Playwright and Selenium can both [act as a phone](mobile-testing.md#test-a-website-on-an-emulated-phone). To test in the real Chrome or Safari of a device, or to test an app, use [`Softly.Automation.Appium`](mobile-testing.md).
+
 See [Waitr's documentation](https://github.com/o0lp/waitr) for the full behavior and limitations of both integrations.

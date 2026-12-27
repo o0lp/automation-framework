@@ -1,12 +1,13 @@
 # Softly.Automation documentation
 
-Softly.Automation is a QA automation testing framework for .NET, for API, browser, and end-to-end tests.
+Softly.Automation is a QA automation testing framework for .NET, for API, browser, mobile, and end-to-end tests.
 
 - [Getting started](getting-started.md): test-framework base classes, with an example for each runner.
 - [Extending the base class](extending.md): shared setup for a team, assertion options, and existing base classes.
 - [Running programs and reporting](running-and-reporting.md): desktop programs, budgets, split and retried suites, and merged reports.
 - [Test pipeline from scratch](test-pipeline.md): smoke and regression suites in GitHub Actions, from an empty folder to a check of the live site.
 - [Browser testing](browser-testing.md): optional Selenium and Playwright packages, waits, and screenshots of failed tests.
+- [Mobile testing](mobile-testing.md): Android and iOS apps with Appium, websites on phones, and emulators in GitHub Actions.
 - [Development and releases](development.md): project layout, validation, and publication.
 
-The adapters inherit Softly's lifecycle rather than implementing a second assertion scope. Fetchly, Waitr, Selenium, and Playwright are consumed through their own APIs; the browser packages do not manage browser lifetimes or introduce wrapper APIs.
+The adapters inherit Softly's lifecycle rather than implementing a second assertion scope. Fetchly, Waitr, Selenium, Playwright, and Appium are consumed through their own APIs; the browser and mobile packages do not manage the lifetime of browsers or apps or introduce wrapper APIs.
