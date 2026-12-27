@@ -8,6 +8,10 @@ updates:
     directory: /website
     schedule:
       interval: weekly
+  - package-ecosystem: nuget
+    directory: /website/tests
+    schedule:
+      interval: weekly
   - package-ecosystem: github-actions
     directory: /
     schedule:

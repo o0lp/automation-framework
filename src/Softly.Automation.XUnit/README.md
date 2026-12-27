@@ -43,11 +43,11 @@ To test in a browser as well, add `Softly.Automation.Playwright` or `Softly.Auto
 
 ## More
 
-- [Getting started](https://o0lp.github.io/automation-framework/docs/getting-started.html)
-- [Shared setup for a team](https://o0lp.github.io/automation-framework/docs/extending.html)
-- [Browser testing with Playwright or Selenium](https://o0lp.github.io/automation-framework/docs/browser-testing.html)
-- [Split, retry, and report a test suite](https://o0lp.github.io/automation-framework/docs/running-and-reporting.html)
-- [Documentation website](https://o0lp.github.io/automation-framework/)
+- [Getting started](https://automation-framework.o0lp.com/docs/getting-started.html)
+- [Shared setup for a team](https://automation-framework.o0lp.com/docs/extending.html)
+- [Browser testing with Playwright or Selenium](https://automation-framework.o0lp.com/docs/browser-testing.html)
+- [Split, retry, and report a test suite](https://automation-framework.o0lp.com/docs/running-and-reporting.html)
+- [Documentation website](https://automation-framework.o0lp.com/)
 - [All packages and source code](https://github.com/o0lp/automation-framework)
 - [Changelog](https://github.com/o0lp/automation-framework/blob/main/changelog.md)
 

@@ -5,6 +5,7 @@ Test runner and reporting tools for QA automation in .NET. Use it from a small c
 - **Split a slow suite** into several processes that run at the same time.
 - **Retry failures and list flaky tests**, instead of hiding them.
 - **Run desktop programs** with a time limit, and check their measurements against performance budgets.
+- **Find what has no test.** Tests note the pages, controls, or addresses that they used, and a gap fails the run.
 - **Write one report** in Markdown and JUnit XML from TRX files, NUnit XML files, and your own results.
 
 A crash, a timeout, or a missing result always counts as a failure. It works with NUnit, MSTest, and xUnit test projects that run on VSTest, needs .NET 8 or later, and has no dependencies.
@@ -34,15 +35,16 @@ ReportWriter.Write(report, "TestResults/report");
 return report.ExitCode;
 ```
 
-The [guide](https://o0lp.github.io/automation-framework/docs/running-and-reporting.html) covers desktop programs, budgets, and GitHub Actions.
+The [guide](https://automation-framework.o0lp.com/docs/running-and-reporting.html) covers desktop programs, budgets, coverage, and GitHub Actions.
 
 ## More
 
-- [Getting started](https://o0lp.github.io/automation-framework/docs/getting-started.html)
-- [Shared setup for a team](https://o0lp.github.io/automation-framework/docs/extending.html)
-- [Browser testing with Playwright or Selenium](https://o0lp.github.io/automation-framework/docs/browser-testing.html)
-- [Split, retry, and report a test suite](https://o0lp.github.io/automation-framework/docs/running-and-reporting.html)
-- [Documentation website](https://o0lp.github.io/automation-framework/)
+- [Getting started](https://automation-framework.o0lp.com/docs/getting-started.html)
+- [Shared setup for a team](https://automation-framework.o0lp.com/docs/extending.html)
+- [Browser testing with Playwright or Selenium](https://automation-framework.o0lp.com/docs/browser-testing.html)
+- [Set up a test pipeline from scratch](https://automation-framework.o0lp.com/docs/test-pipeline.html)
+- [Split, retry, and report a test suite](https://automation-framework.o0lp.com/docs/running-and-reporting.html)
+- [Documentation website](https://automation-framework.o0lp.com/)
 - [All packages and source code](https://github.com/o0lp/automation-framework)
 - [Changelog](https://github.com/o0lp/automation-framework/blob/main/changelog.md)
 

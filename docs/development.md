@@ -9,7 +9,7 @@ CI checks formatting, builds and tests on Linux, Windows, and macOS, packs the p
 Pack them into a folder, with a version that does not exist yet and is higher than the published one:
 
 ```shell
-dotnet pack Softly.Automation.slnx -c Release -p:Version=0.5.1-local.1 -o artifacts
+dotnet pack Softly.Automation.slnx -c Release -p:Version=0.6.0-local.1 -o artifacts
 ```
 
 In the other repository, add that folder as a package source next to nuget.org and reference the version. A `nuget.config` like the one in [`eng/package-check`](https://github.com/o0lp/automation-framework/blob/main/eng/package-check/nuget.config) does this and makes sure that `Softly.Automation*` packages only come from the folder. Raise the number each time you pack: NuGet caches packages by version and does not notice that a file changed.
@@ -17,13 +17,13 @@ In the other repository, add that folder as a package source next to nuget.org a
 To check the packages themselves:
 
 ```shell
-dotnet test eng/package-check -p:SoftlyAutomationVersion=0.5.1-local.1
+dotnet test eng/package-check -p:SoftlyAutomationVersion=0.6.0-local.1
 ```
 
 To check the template, which needs Chrome and PowerShell:
 
 ```shell
-eng/template-check.sh artifacts 0.5.1-local.1
+eng/template-check.sh artifacts 0.6.0-local.1
 ```
 
 CI also attaches the packed files to each run as the `packages` artifact, with the version from `Directory.Build.props`.
@@ -38,21 +38,28 @@ eng/build-website.sh
 
 Open it with any local web server, for example `python3 -m http.server --directory website/_site`. The build fails on a broken link.
 
-The `website.yml` workflow builds the site for every pull request that changes it. From `main`, it publishes the site to [o0lp.github.io/automation-framework](https://o0lp.github.io/automation-framework/) with GitHub Pages. This needs the source "GitHub Actions" in the repository settings, under Pages. To publish without a change, run the workflow by hand.
+`website/tests` holds smoke and regression suites for the site, built with the packages in `src`. They open every page, use every control, and check accessibility, small screens, links, and what search engines read. With the site from the command above on port 8080:
+
+```shell
+python3 -m http.server 8080 --directory website/_site &
+cd website/tests
+dotnet build -c Release
+pwsh Suites/bin/Release/net10.0/playwright.ps1 install chromium
+dotnet run --project Runner -c Release --no-build -- smoke
+dotnet run --project Runner -c Release --no-build -- regression
+```
+
+The report is in `results/<suite>/summary.md`. Set `BASE_URL` to test a published copy, and `CHROMIUM_PATH` to use a browser that you already have. The run also fails when a page or a control has no passing test.
+
+The `website.yml` workflow builds the site for every pull request that changes it, and runs both suites on it. From `main`, it publishes the site to [automation-framework.o0lp.com](https://automation-framework.o0lp.com/) with GitHub Pages. This needs the source "GitHub Actions" in the repository settings, under Pages. After that, it runs the smoke suite on the published site. To publish without a change, run the workflow by hand.
 
 The colors and type are in `website/template/public/main.css`, the home page is `website/index.md`, and `website/social.png` (1200 × 630) is shown when somebody shares a link.
 
-### Move the site to a subdomain of o0lp.com
+### The address
 
-The build is ready for `automation-framework.o0lp.com`. The workflow reads the address from the Pages settings and uses it for the canonical links and the sitemap. On that address, the pages also load the analytics, ads, and privacy choices that all o0lp sites share, from o0lp.com. GitHub redirects the old address to the new one, so links in published packages should keep working. Step 5 checks this.
+The site moved from `o0lp.github.io/automation-framework` to `automation-framework.o0lp.com` in December 2026. GitHub redirects the old address, which is in packages up to 0.5.1. Keep the custom domain in [Settings > Pages](https://github.com/o0lp/automation-framework/settings/pages), and the CNAME record `automation-framework` to `o0lp.github.io` with the proxy status "DNS only" in Cloudflare, or those links stop working.
 
-1. Publish o0lp.com first, because the shared script comes from there.
-2. In the [Cloudflare DNS records](https://dash.cloudflare.com/?to=/:account/o0lp.com/dns/records), add a CNAME record named `automation-framework` with the target `o0lp.github.io` and the proxy status "DNS only".
-3. In this repository, under [Settings > Pages](https://github.com/o0lp/automation-framework/settings/pages), set the custom domain to `automation-framework.o0lp.com`. When GitHub offers it, select "Enforce HTTPS".
-4. Run the [Website workflow](https://github.com/o0lp/automation-framework/actions/workflows/website.yml) on `main`, so that the pages get the new address.
-5. Check that an old link, such as [the getting started guide](https://o0lp.github.io/automation-framework/docs/getting-started.html), opens the new address. Then change the links in the README files and `PackageProjectUrl` with the next release.
-
-To see the result before the move, run `SITE_URL=https://automation-framework.o0lp.com eng/build-website.sh`.
+The workflow reads the address from the Pages settings and uses it for the canonical links and the sitemap. On a subdomain of o0lp.com, the pages also load the analytics, ads, and privacy choices that all o0lp sites share, from o0lp.com. To build for another address, set `SITE_URL`.
 
 ## NuGet releases
 
@@ -63,7 +70,7 @@ The `v0.1.0` and `v0.2.0` tags exist, but nothing was published for them. The fi
 To release a version:
 
 1. Set `<Version>` in `Directory.Build.props`, date its heading in `changelog.md`, and merge.
-2. Publish a GitHub release with a new tag for that version, such as `v0.5.1`. This starts the workflow.
+2. Publish a GitHub release with a new tag for that version, such as `v0.6.0`. This starts the workflow.
 3. Check that all nine packages appear on nuget.org, then update `PackageValidationBaselineVersion`.
 
 The workflow depends on this setup:

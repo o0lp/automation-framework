@@ -30,11 +30,11 @@ To test your own site, set the `BASE_URL` environment variable, change the tests
 
 ## More
 
-- [Getting started](https://o0lp.github.io/automation-framework/docs/getting-started.html)
-- [Shared setup for a team](https://o0lp.github.io/automation-framework/docs/extending.html)
-- [Browser testing and screenshots of failed tests](https://o0lp.github.io/automation-framework/docs/browser-testing.html)
-- [Split, retry, and report a test suite](https://o0lp.github.io/automation-framework/docs/running-and-reporting.html)
-- [Documentation website](https://o0lp.github.io/automation-framework/)
+- [Getting started](https://automation-framework.o0lp.com/docs/getting-started.html)
+- [Shared setup for a team](https://automation-framework.o0lp.com/docs/extending.html)
+- [Browser testing and screenshots of failed tests](https://automation-framework.o0lp.com/docs/browser-testing.html)
+- [Split, retry, and report a test suite](https://automation-framework.o0lp.com/docs/running-and-reporting.html)
+- [Documentation website](https://automation-framework.o0lp.com/)
 - [All packages and source code](https://github.com/o0lp/automation-framework)
 
 Free and MIT licensed. If it helps your team, please consider [sponsoring on GitHub](https://github.com/sponsors/o0lp) or [buying me a coffee](https://buymeacoffee.com/greggismonb).
