@@ -19,6 +19,11 @@ export APPIUM_HOME="$root/appium"
 appium=
 trap '[ -z "$appium" ] || kill "$appium" 2> /dev/null || true; rm -rf "$root"' EXIT
 
+if [ "$MOBILE_PLATFORM" = android ]; then
+  # On a slow emulator, Android shows "Pixel Launcher isn't responding" on top of the app under test.
+  adb shell settings put global hide_error_dialogs 1
+fi
+
 sed "s#../../artifacts#$artifacts#; /globalPackagesFolder/d" "$repository/eng/package-check/nuget.config" > "$root/nuget.config"
 cd "$root"
 dotnet new install "$artifacts/Softly.Automation.Templates.$version.nupkg"

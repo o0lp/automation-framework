@@ -292,7 +292,9 @@ jobs:
           target: google_apis
           arch: x86_64
           profile: pixel_7
-          script: dotnet test Shop.Tests --no-build
+          script: |
+            adb shell settings put global hide_error_dialogs 1
+            dotnet test Shop.Tests --no-build
 
   ios:
     runs-on: macos-latest
@@ -318,6 +320,8 @@ jobs:
       - run: curl --silent --show-error --fail --output /dev/null --retry 30 --retry-delay 1 --retry-all-errors http://127.0.0.1:4723/status
       - run: dotnet test Shop.Tests --no-build
 ```
+
+The `adb` line hides messages such as "Pixel Launcher isn't responding". A slow emulator shows them on top of your app, and then a test fails now and then without a fault in the app.
 
 Mac machines cost more minutes in a private repository. Run the Android job for every change, and the iOS job once a day, if that matters to you.
 
