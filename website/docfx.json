@@ -80,7 +80,7 @@
         "repo": "https://github.com/o0lp/automation-framework",
         "branch": "main"
       },
-      "_appFooter": "<span>Free and MIT licensed.</span> <a href=\"https://github.com/sponsors/o0lp\" data-testid=\"github-sponsors\">Sponsor on GitHub</a> <a href=\"https://buymeacoffee.com/greggismonb\" data-testid=\"buy-me-a-coffee\">Buy me a coffee</a>",
+      "_appFooter": "<span>Free and MIT licensed.</span> <a href=\"https://github.com/sponsors/o0lp\" data-testid=\"github-sponsors\">Sponsor on GitHub</a> <a href=\"https://buymeacoffee.com/greggismonb\" data-testid=\"buy-me-a-coffee\">Buy me a coffee</a> <a href=\"https://o0lp.com/contact?about=automation-framework\" data-testid=\"contact-link\">Contact and feedback</a>",
       "_disableBreadcrumb": true
     },
     "fileMetadata": {
