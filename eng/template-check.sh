@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Creates a project from the packed template for each test runner and browser choice, and runs its tests.
+# Creates a project from the packed template for each test runner and browser choice, and one with the mobile sample, and runs its tests.
 # Needs Chrome, and a runtime for the framework in TEMPLATE_FRAMEWORK. Set PLAYWRIGHT_INSTALL=false to only build the
 # Playwright projects, on a computer that cannot download Playwright's browsers.
 set -uo pipefail
@@ -21,7 +21,8 @@ fail() { echo "::error::$1"; touch "$root/failed"; }
 
 create() {
   local name=$1 runner=$2 browser=$3
-  dotnet new softly-tests -n "$name" --runner "$runner" --browser "$browser" --framework "$framework" --no-restore > /dev/null \
+  shift 3
+  dotnet new softly-tests -n "$name" --runner "$runner" --browser "$browser" --framework "$framework" --no-restore "$@" > /dev/null \
     || { fail "$name was not created."; return 1; }
   if grep -rnE '^#(if|elif|else|endif)|<!--#|Company\.Tests|SOFTLY_AUTOMATION_VERSION' "$name"; then
     fail "$name still holds template markers."
@@ -40,7 +41,8 @@ check() {
     flock "$root/lock" pwsh "$name/bin/Debug/$framework/playwright.ps1" install --with-deps chromium || { fail "Playwright's browser was not installed."; return; }
   fi
   [ "$browser" = none ] || expected=2
-  output=$(dotnet test "$name" --no-build 2>&1)
+  # The mobile test needs a device. eng/mobile-check.sh runs it.
+  output=$(dotnet test "$name" --no-build --filter 'FullyQualifiedName!~SettingsAppTests' 2>&1)
   if grep -qE "Passed! .*Passed: +$expected," <<< "$output"; then
     echo "$name builds and passes $expected test(s)."
   else
@@ -59,6 +61,7 @@ for runner in nunit mstest xunit; do
   for browser in none selenium playwright; do
     create "Shop.$runner.$browser" "$runner" "$browser"
   done
+  create "Shop.$runner.mobile" "$runner" none --mobile
 done
 for runner in nunit mstest xunit; do
   for browser in none selenium playwright; do
@@ -66,6 +69,9 @@ for runner in nunit mstest xunit; do
       check "Shop.$runner.$browser" "$browser"
     fi
   done &
+  if [ -d "Shop.$runner.mobile" ]; then
+    check "Shop.$runner.mobile" none &
+  fi
 done
 wait
 [ ! -e "$root/failed" ]

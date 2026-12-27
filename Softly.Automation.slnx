@@ -13,8 +13,10 @@
   <Project Path="src/Softly.Automation.Templates/Softly.Automation.Templates.csproj" />
   <Project Path="src/Softly.Automation.Selenium/Softly.Automation.Selenium.csproj" />
   <Project Path="src/Softly.Automation.Playwright/Softly.Automation.Playwright.csproj" />
+  <Project Path="src/Softly.Automation.Appium/Softly.Automation.Appium.csproj" />
   <Project Path="src/Softly.Automation.Selenium.Tests/Softly.Automation.Selenium.Tests.csproj" />
   <Project Path="src/Softly.Automation.Playwright.Tests/Softly.Automation.Playwright.Tests.csproj" />
+  <Project Path="src/Softly.Automation.Appium.Tests/Softly.Automation.Appium.Tests.csproj" />
   <Project Path="src/Softly.Automation.MSTest/Softly.Automation.MSTest.csproj" />
   <Project Path="src/Softly.Automation.NUnit/Softly.Automation.NUnit.csproj" />
   <Project Path="src/Softly.Automation.XUnit/Softly.Automation.XUnit.csproj" />

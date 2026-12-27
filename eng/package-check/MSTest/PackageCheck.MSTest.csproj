@@ -8,6 +8,7 @@
     <UseVSTest>true</UseVSTest>
   </PropertyGroup>
   <ItemGroup>
+    <PackageReference Include="Softly.Automation.Appium" Version="$(SoftlyAutomationVersion)" />
     <PackageReference Include="Softly.Automation.MSTest" Version="$(SoftlyAutomationVersion)" />
     <PackageReference Include="Softly.Automation.Playwright" Version="$(SoftlyAutomationVersion)" />
     <PackageReference Include="Softly.Automation.Selenium" Version="$(SoftlyAutomationVersion)" />

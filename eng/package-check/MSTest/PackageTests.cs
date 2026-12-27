@@ -1,4 +1,5 @@
 using Microsoft.VisualStudio.TestTools.UnitTesting;
+using OpenQA.Selenium.Appium;
 using Softly.Automation.MSTest;
 using Softly.Extensions;
 using Waitr.Playwright;
@@ -10,10 +11,11 @@ namespace PackageCheck;
 public sealed class PackageTests : SoftlyTest
 {
     [TestMethod]
-    public void ProvidesTheAdapterAndBothBrowserPackages()
+    public void ProvidesTheAdapterAndTheBrowserAndMobilePackages()
     {
         typeof(SeleniumWait).Assembly.GetName().Name.IsEqualTo("Waitr.Selenium");
         typeof(PlaywrightWait).Assembly.GetName().Name.IsEqualTo("Waitr.Playwright");
-        Logging.PassCount.IsEqualTo(2);
+        typeof(AppiumDriver).Assembly.GetName().Name.IsEqualTo("Appium.Net");
+        Logging.PassCount.IsEqualTo(3);
     }
 }

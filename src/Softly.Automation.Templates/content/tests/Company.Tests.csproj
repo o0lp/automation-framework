@@ -35,5 +35,8 @@
     <!--#if (SELENIUM) -->
     <PackageReference Include="Softly.Automation.Selenium" Version="SOFTLY_AUTOMATION_VERSION" />
     <!--#endif -->
+    <!--#if (MOBILE) -->
+    <PackageReference Include="Softly.Automation.Appium" Version="SOFTLY_AUTOMATION_VERSION" />
+    <!--#endif -->
   </ItemGroup>
 </Project>

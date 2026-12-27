@@ -71,7 +71,7 @@ jobs:
         run: |
           dotnet tool install --global CycloneDX --version 6.3.2
           mkdir sbom
-          for name in "" .Execution .MSTest .NUnit .XUnit .XUnit.V3 .Selenium .Playwright; do
+          for name in "" .Execution .MSTest .NUnit .XUnit .XUnit.V3 .Selenium .Playwright .Appium; do
             dotnet-CycloneDX "src/Softly.Automation$name/Softly.Automation$name.csproj" -o sbom -fn "Softly.Automation$name.sbom.json" -F Json
           done
       - name: NuGet login (OIDC to short-lived API key)
