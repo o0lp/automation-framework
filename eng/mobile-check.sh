@@ -17,7 +17,16 @@ export DOTNET_CLI_HOME="$root/home" # Keeps the template out of the computer's o
 export NUGET_PACKAGES="$root/packages"
 export APPIUM_HOME="$root/appium"
 appium=
-trap '[ -z "$appium" ] || kill "$appium" 2> /dev/null || true; rm -rf "$root"' EXIT
+clean_up() {
+  status=$?
+  [ -z "$appium" ] || kill "$appium" 2> /dev/null || true
+  if [ "$status" != 0 ] && [ -f "$results/appium.log" ]; then
+    echo "The end of Appium's log:"
+    tail -n 400 "$results/appium.log" | cut -c 1-400
+  fi
+  rm -rf "$root"
+}
+trap clean_up EXIT
 
 if [ "$MOBILE_PLATFORM" = android ]; then
   # On a slow emulator, Android shows "Pixel Launcher isn't responding" on top of the app under test.
@@ -38,6 +47,16 @@ case $MOBILE_PLATFORM in
   ios) ./server/node_modules/.bin/appium driver install xcuitest ;;
   *) echo "$usage"; exit 2 ;;
 esac
+
+if [ "$MOBILE_PLATFORM" = ios ]; then
+  # The first build of Appium's helper app takes minutes. Without this, the first test waits for it.
+  ios=$(xcrun simctl list devices | awk '/^-- /{version=$3} /\(Booted\)/ && !found++ {print version}')
+  ./server/node_modules/.bin/appium driver run xcuitest build-wda --sdk "$ios" > "$results/build-wda.log" 2>&1 \
+    || { tail -n 100 "$results/build-wda.log"; exit 1; }
+  # The first start of Safari on a new simulator is slow too.
+  xcrun simctl openurl "${MOBILE_DEVICE:-booted}" https://practice-automation.o0lp.com/
+fi
+
 # The option lets Appium download the ChromeDriver that fits the Chrome on the device.
 ./server/node_modules/.bin/appium --address 127.0.0.1 --allow-insecure uiautomator2:chromedriver_autodownload > "$results/appium.log" 2>&1 &
 appium=$!
