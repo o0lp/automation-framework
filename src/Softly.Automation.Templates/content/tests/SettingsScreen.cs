@@ -16,6 +16,14 @@ public sealed class SettingsScreen(AppiumDriver driver, bool isIOS)
     {
         var wait = SeleniumWait.Create(driver, TimeSpan.FromSeconds(30), TimeSpan.FromMilliseconds(250));
         wait.IgnoreExceptionTypes(typeof(NoSuchElementException));
-        return wait.Until(d => d.FindElement(locator));
+        try
+        {
+            return wait.Until(d => d.FindElement(locator));
+        }
+        catch (WebDriverTimeoutException exception)
+        {
+            // The elements that are on the screen instead, with the IDs to find them by.
+            throw new WebDriverTimeoutException($"{locator} is not on the screen:\n{driver.PageSource}", exception);
+        }
     }
 }
