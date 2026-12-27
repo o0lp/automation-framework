@@ -51,3 +51,5 @@ dotnet test Softly.Automation.slnx -c Release --no-build
 - For every pull request, audit `README.md`, the package READMEs, `docs/`, `changelog.md`, `CONTRIBUTING.md`, and this file against the code. Fix what is stale, and summarize the audit in the pull request.
 - A change to a shipped package needs an entry in `changelog.md`. `<Version>` in `Directory.Build.props` follows SemVer and must match the release tag.
 - Do not say that a package is published, or that a platform is supported, unless you checked.
+- Merging to `main` publishes the website. When a change affects what a visitor reads, check `website/index.md` as well as `docs/`.
+- o0lp.com also describes this project, in [o0lp/o0lp-site](https://github.com/o0lp/o0lp-site). When a change makes that wrong, open a pull request there too and link the two. Follow [its guide](https://github.com/o0lp/o0lp-site/blob/main/docs/keeping-in-step.md). Say in the pull request here what the website and o0lp.com need, or that they need nothing.

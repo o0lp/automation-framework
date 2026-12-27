@@ -9,3 +9,4 @@
 - [ ] Tests added or updated, and the coverage threshold holds
 - [ ] No breaking change to a public API, package ID, or target framework
 - [ ] Docs, `changelog.md`, and `AGENTS.md` updated where the change affects them
+- [ ] `website/index.md` and the project's tile on o0lp.com still true (see `AGENTS.md`)
