@@ -294,6 +294,7 @@ jobs:
           profile: pixel_7
           script: |
             adb shell settings put global hide_error_dialogs 1
+            adb shell am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS
             dotnet test Shop.Tests --no-build
 
   ios:
@@ -321,7 +322,7 @@ jobs:
       - run: dotnet test Shop.Tests --no-build
 ```
 
-The `adb` line hides messages such as "Pixel Launcher isn't responding". A slow emulator shows them on top of your app, and then a test fails now and then without a fault in the app.
+The `adb` lines hide and close messages such as "Pixel Launcher isn't responding". A slow emulator shows them on top of your app, and then a test fails now and then without a fault in the app.
 
 Mac machines cost more minutes in a private repository. Run the Android job for every change, and the iOS job once a day, if that matters to you.
 

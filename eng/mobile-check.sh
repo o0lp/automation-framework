@@ -43,6 +43,11 @@ esac
 appium=$!
 curl --silent --show-error --fail --output /dev/null --retry 30 --retry-delay 1 --retry-all-errors http://127.0.0.1:4723/status
 
+if [ "$MOBILE_PLATFORM" = android ]; then
+  # Closes a message that was there before the setting above.
+  adb shell am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS
+fi
+
 dotnet test Shop.Mobile --no-build --logger "trx;LogFileName=mobile.trx" --results-directory "$results" | tee "$results/tests.log"
 # An API test, a test of an app, and a test in the browser. Fewer means that one did not run.
 grep -qE 'Passed! .*Passed: +3,' "$results/tests.log"
