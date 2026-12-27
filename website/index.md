@@ -6,7 +6,7 @@ title: QA automation testing framework
 <section class="hero" data-testid="hero">
 <h1>A QA automation testing framework for .NET</h1>
 <p>Write API, browser, and end-to-end tests in C#. When a test finds three problems, it reports all three, not only the first.</p>
-<p class="actions"><a class="go" href="../docs/getting-started.md" data-testid="get-started-link">Get started</a> <a href="https://github.com/o0lp/automation-framework" data-testid="github-link">See it on GitHub</a></p>
+<p class="actions"><a class="go" href="#install" data-testid="get-started-link">Install and use</a> <a href="../docs/getting-started.md" data-testid="guide-link">Read the guide</a> <a href="https://github.com/o0lp/automation-framework" data-testid="github-link">See it on GitHub</a></p>
 <svg viewBox="0 0 900 400" role="img" aria-label="Eighteen example tests run in three processes and end in one report: sixteen passed, one failed, and one was flaky">
 <path d="M590 96h26q24 0 24 24v176q0 24-24 24h-26M590 208h60" class="pipe"/><path d="M640 208h40" class="pipe"/>
 <text x="34" y="56" class="lbl">Process 1</text><rect x="30" y="70" width="560" height="52" rx="26" class="rail"/><rect x="42" y="104" width="536" height="8" rx="4" class="slot"/>
@@ -39,7 +39,11 @@ title: QA automation testing framework
 </svg>
 </section>
 
-## Start with three commands
+<h2 id="install">Install and use Softly.Automation</h2>
+
+You need the [.NET SDK](https://dotnet.microsoft.com/download), version 8 or later.
+
+### Start a new test project
 
 ```shell
 dotnet new install Softly.Automation.Templates
@@ -47,9 +51,26 @@ dotnet new softly-tests -n Shop.Tests --runner nunit --browser selenium
 dotnet test Shop.Tests
 ```
 
-These commands create a test project with a working API test and a browser test, and run them.
+These commands create a test project with a working API test and a browser test, and run them. The runner can be `nunit`, `mstest`, or `xunit`, and the browser can be `none`, `playwright`, or `selenium`.
 
-## A test looks like this
+### Or add it to a project that you have
+
+Run the command for your test framework in the folder of your test project:
+
+| Framework | Command |
+|---|---|
+| NUnit | `dotnet add package Softly.Automation.NUnit` |
+| MSTest | `dotnet add package Softly.Automation.MSTest` |
+| xUnit v2 | `dotnet add package Softly.Automation.XUnit` |
+| xUnit v3 | `dotnet add package Softly.Automation.XUnit.V3` |
+
+With MSTest, run `dotnet add package MSTest` first. An older MSTest finds no tests next to this package.
+
+In Visual Studio or Rider, search for the same package name in the NuGet window.
+
+### Write a test
+
+Inherit `SoftlyTest`. This example calls the free API of [Practice Automation](https://practice-automation.o0lp.com/), so you can run it as it is:
 
 ```csharp
 using Fetchly;
@@ -57,22 +78,31 @@ using NUnit.Framework;
 using Softly.Automation.NUnit;
 using Softly.Extensions;
 
-public sealed class OrderTests : SoftlyTest
+public sealed class ProductTests : SoftlyTest
 {
     [Test]
-    public async Task ReturnsTheOrder()
+    public async Task ReadsAProduct()
     {
-        var request = new ServiceRequest { Route = "https://example.test/api/orders/42" };
+        var request = new ServiceRequest { Route = "https://practice-automation.o0lp.com/api/products/1" };
+        request.Headers["X-Sandbox-Id"] = "my-first-test"; // Your own copy of the shop's data
         using var response = await request.ExecuteAsync();
 
         response.HttpStatusCode.IsOk();
-        response.Content.ContainsText("42");
-        response.Content.ContainsText("Shipped");
+        response.Content.ContainsText("price");
+        response.Content.ContainsText("stock");
     }
 }
 ```
 
-Each check is recorded and the test continues. At the end, the test fails with every check that failed.
+Run it with `dotnet test`. Each check is recorded and the test continues. At the end, the test fails with every check that failed.
+
+### Add more when you need it
+
+| Package | What it adds |
+|---|---|
+| `Softly.Automation.Playwright` | Playwright, and waits for it |
+| `Softly.Automation.Selenium` | Selenium, and waits for it |
+| `Softly.Automation.Execution` | [Parallel runs, retries, and one report](../docs/running-and-reporting.md), from a small console project |
 
 ## What you get
 
