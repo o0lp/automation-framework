@@ -125,6 +125,22 @@ public sealed class PageTests : BrowserTest
         await Expect(Page.Locator("#examples")).ToBeInViewportAsync();
     }
 
+    [Test]
+    public async Task Visitors_can_change_their_privacy_choice()
+    {
+        await OpenAsync(Guide);
+        var choices = Get("privacy-choices");
+        if (await choices.CountAsync() == 0)
+        {
+            Assert.Ignore("Only a website that is built for a subdomain of o0lp.com has privacy choices.");
+        }
+
+        await choices.ClickAsync();
+        await Expect(Get("privacy-message")).ToBeVisibleAsync();
+        await Get("privacy-denied").ClickAsync();
+        await Expect(Get("privacy-message")).ToBeHiddenAsync();
+    }
+
     private async Task ChooseAsync(string theme)
     {
         await Get("theme-toggle").ClickAsync();

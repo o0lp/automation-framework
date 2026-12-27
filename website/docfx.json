@@ -94,7 +94,7 @@
       }
     },
     "sitemap": {
-      "baseUrl": "https://o0lp.github.io/automation-framework",
+      "baseUrl": "https://automation-framework.o0lp.com",
       "changefreq": "weekly",
       "priority": 0.5
     }

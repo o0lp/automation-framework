@@ -51,21 +51,15 @@ dotnet run --project Runner -c Release --no-build -- regression
 
 The report is in `results/<suite>/summary.md`. Set `BASE_URL` to test a published copy, and `CHROMIUM_PATH` to use a browser that you already have. The run also fails when a page or a control has no passing test.
 
-The `website.yml` workflow builds the site for every pull request that changes it, and runs both suites on it. From `main`, it publishes the site to [o0lp.github.io/automation-framework](https://o0lp.github.io/automation-framework/) with GitHub Pages. This needs the source "GitHub Actions" in the repository settings, under Pages. After that, it runs the smoke suite on the published site. To publish without a change, run the workflow by hand.
+The `website.yml` workflow builds the site for every pull request that changes it, and runs both suites on it. From `main`, it publishes the site to [automation-framework.o0lp.com](https://automation-framework.o0lp.com/) with GitHub Pages. This needs the source "GitHub Actions" in the repository settings, under Pages. After that, it runs the smoke suite on the published site. To publish without a change, run the workflow by hand.
 
 The colors and type are in `website/template/public/main.css`, the home page is `website/index.md`, and `website/social.png` (1200 × 630) is shown when somebody shares a link.
 
-### Move the site to a subdomain of o0lp.com
+### The address
 
-The build is ready for `automation-framework.o0lp.com`. The workflow reads the address from the Pages settings and uses it for the canonical links and the sitemap. On that address, the pages also load the analytics, ads, and privacy choices that all o0lp sites share, from o0lp.com. GitHub redirects the old address to the new one, so links in published packages should keep working. Step 5 checks this.
+The site moved from `o0lp.github.io/automation-framework` to `automation-framework.o0lp.com` in December 2026. GitHub redirects the old address, which is in packages up to 0.5.1. Keep the custom domain in [Settings > Pages](https://github.com/o0lp/automation-framework/settings/pages), and the CNAME record `automation-framework` to `o0lp.github.io` with the proxy status "DNS only" in Cloudflare, or those links stop working.
 
-1. Publish o0lp.com first, because the shared script comes from there.
-2. In the [Cloudflare DNS records](https://dash.cloudflare.com/?to=/:account/o0lp.com/dns/records), add a CNAME record named `automation-framework` with the target `o0lp.github.io` and the proxy status "DNS only".
-3. In this repository, under [Settings > Pages](https://github.com/o0lp/automation-framework/settings/pages), set the custom domain to `automation-framework.o0lp.com`. When GitHub offers it, select "Enforce HTTPS".
-4. Run the [Website workflow](https://github.com/o0lp/automation-framework/actions/workflows/website.yml) on `main`, so that the pages get the new address.
-5. Check that an old link, such as [the getting started guide](https://o0lp.github.io/automation-framework/docs/getting-started.html), opens the new address. Then change the links in the README files and `PackageProjectUrl` with the next release.
-
-To see the result before the move, run `SITE_URL=https://automation-framework.o0lp.com eng/build-website.sh`.
+The workflow reads the address from the Pages settings and uses it for the canonical links and the sitemap. On a subdomain of o0lp.com, the pages also load the analytics, ads, and privacy choices that all o0lp sites share, from o0lp.com. To build for another address, set `SITE_URL`.
 
 ## NuGet releases
 

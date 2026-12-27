@@ -54,7 +54,12 @@ public abstract class BrowserTest : SiteTest
     public async Task OpenBrowserAsync()
     {
         var browser = await SharedBrowser.GetAsync();
-        Context = await browser.NewContextAsync(new() { ColorScheme = ColorScheme.Light });
+        Context = await browser.NewContextAsync(new()
+        {
+            ColorScheme = ColorScheme.Light,
+            // Visitors in Europe get a question about cookies first. It would cover a part of each page.
+            TimezoneId = "America/New_York",
+        });
         Context.SetDefaultTimeout(10_000);
         await Context.ExposeFunctionAsync("noteControl", (string control) => Evidence.Add("Controls", control));
         await Context.AddInitScriptAsync(WatchControls);

@@ -4,7 +4,7 @@ set -euo pipefail
 
 cd "$(dirname "$0")/../website"
 # The address that the pages, the sitemap and search engines get. The workflow takes it from the GitHub Pages settings.
-site=${SITE_URL:-https://o0lp.github.io/automation-framework}
+site=${SITE_URL:-https://automation-framework.o0lp.com}
 site=${site%/}
 # Proves to Google Search Console who owns the site. It is public, and Google checks it again from time to time: keep it.
 export GOOGLE_VERIFICATION=b2Zc_1nS0mYb7qc6CGYfCF5JueTlU1tCMLlzUvsn4_k
@@ -38,7 +38,7 @@ find _site -name '*.html' ! -name 'toc.html' | while read -r file; do
     s/\s*<\/head>/\n      $tags  <\/head>/;' "$file"
 done
 
-sed -i.bak "s|https://o0lp.github.io/automation-framework|$site|g" _site/sitemap.xml
+sed -i.bak "s|https://automation-framework.o0lp.com|$site|g" _site/sitemap.xml
 rm _site/sitemap.xml.bak
 printf 'User-agent: *\nAllow: /\n\nSitemap: %s/sitemap.xml\n' "$site" > _site/robots.txt
 echo "Built website/_site for $site"
