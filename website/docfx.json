@@ -50,6 +50,11 @@
         "files": [
           "icon.png"
         ]
+      },
+      {
+        "files": [
+          "social.png"
+        ]
       }
     ],
     "output": "_site",
@@ -72,7 +77,7 @@
         "repo": "https://github.com/o0lp/automation-framework",
         "branch": "main"
       },
-      "_appFooter": "Free and MIT licensed. <a href=\"https://github.com/sponsors/o0lp\">Sponsor on GitHub</a> or <a href=\"https://buymeacoffee.com/greggismonb\">buy me a coffee</a>.",
+      "_appFooter": "<span>Free and MIT licensed.</span> <a href=\"https://github.com/sponsors/o0lp\" data-testid=\"github-sponsors\">Sponsor on GitHub</a> <a href=\"https://buymeacoffee.com/greggismonb\" data-testid=\"buy-me-a-coffee\">Buy me a coffee</a>",
       "_disableBreadcrumb": true
     },
     "fileMetadata": {

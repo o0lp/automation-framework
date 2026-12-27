@@ -22,6 +22,8 @@ Add the adapter package matching your test framework, as well as that framework'
 dotnet add package Softly.Automation.NUnit
 ```
 
+With MSTest or xUnit v3, update the framework first, for example with `dotnet add package MSTest`. These adapters need MSTest 4.5.3 or xUnit v3 4.0.4 at least. With an older version, `dotnet test` can report that no test is available.
+
 Then inherit `SoftlyTest`. The name is the same for every framework; only the namespace differs:
 
 | Framework | Package and namespace |
