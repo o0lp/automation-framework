@@ -317,12 +317,19 @@ jobs:
           device=$(xcrun simctl create test-phone "iPhone 17")
           xcrun simctl bootstatus "$device" -b
           echo "MOBILE_DEVICE=$device" >> "$GITHUB_ENV"
+      - name: Build Appium's helper app and start Safari once
+        run: |
+          ios=$(xcrun simctl list devices | awk '/^-- /{version=$3} /\(Booted\)/ && !found++ {print version}')
+          appium driver run xcuitest build-wda --sdk "$ios"
+          xcrun simctl openurl "$MOBILE_DEVICE" https://practice-automation.o0lp.com/
       - run: appium > appium.log 2>&1 &
       - run: curl --silent --show-error --fail --output /dev/null --retry 30 --retry-delay 1 --retry-all-errors http://127.0.0.1:4723/status
       - run: dotnet test Shop.Tests --no-build
 ```
 
 The `adb` lines hide and close messages such as "Pixel Launcher isn't responding". A slow emulator shows them on top of your app, and then a test fails now and then without a fault in the app.
+
+The first build of Appium's helper app and the first start of Safari take minutes on a new Mac. The iOS job does both before the tests, so that the first test doesn't wait for them.
 
 Mac machines cost more minutes in a private repository. Run the Android job for every change, and the iOS job once a day, if that matters to you.
 
