@@ -29,6 +29,7 @@ public sealed class SmokeTests : BrowserTest
             await OpenAsync(path);
             await Expect(Get("page-title")).ToBeVisibleAsync();
             await Expect(Get("github-sponsors")).ToHaveAttributeAsync("href", "https://github.com/sponsors/o0lp");
+            await Expect(Get("contact-link")).ToHaveAttributeAsync("href", "https://o0lp.com/contact?about=automation-framework");
             foreach (var control in await Page.Locator(Controls).EvaluateAllAsync<string[]>("controls => controls.map((control) => control.dataset.testid ?? `without a test id: ${control.outerHTML.slice(0, 90)}`)"))
             {
                 control.DoesNotContainText("without a test id", $"control on {path}");
