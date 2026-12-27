@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.7.0 (unreleased)
+## 0.7.0 (2026-12-27)
 
 - Add `Softly.Automation.Appium` for tests of Android and iOS apps, and of websites in the browser of a device. It brings Appium's client for .NET and Waitr's waits.
 - Add `--mobile` to `dotnet new softly-tests`. The new project gets a base class, a screen object, and a test that runs on Android and iOS.

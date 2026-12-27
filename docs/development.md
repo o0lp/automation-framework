@@ -78,7 +78,7 @@ To release a version:
 
 1. Set `<Version>` in `Directory.Build.props`, date its heading in `changelog.md`, and merge.
 2. Publish a GitHub release with a new tag for that version, such as `v0.7.0`. This starts the workflow.
-3. Check that all ten packages appear on nuget.org, then update `PackageValidationBaselineVersion`. After 0.7.0, also remove the empty one from `Softly.Automation.Appium.csproj`.
+3. Check that all ten packages appear on nuget.org, then update `PackageValidationBaselineVersion`.
 
 The workflow depends on this setup:
 

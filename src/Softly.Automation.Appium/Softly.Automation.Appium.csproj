@@ -4,8 +4,6 @@
     <Title>Softly.Automation.Appium: Android and iOS mobile test automation for .NET</Title>
     <Description>Mobile app testing for the Softly.Automation QA automation testing framework for .NET. Adds Appium for Android and iOS apps and mobile browsers, and waits for screen conditions, so mobile tests do not need fixed delays. Use it with the MSTest, NUnit or xUnit package.</Description>
     <PackageTags>testing;qa;automation;test-automation;appium;mobile-testing;android;ios;ui-testing;waiting</PackageTags>
-    <!-- New in 0.7.0, so there is no published version to compare with. Remove this line after that release. -->
-    <PackageValidationBaselineVersion></PackageValidationBaselineVersion>
   </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="../Softly.Automation/Softly.Automation.csproj" />
