@@ -91,4 +91,5 @@ A test that forgets the base class has no place to report a failed assertion. Se
 
 - [Share setup across a team](extending.md), or keep a base class that you already have.
 - [Test in a browser](browser-testing.md) and keep a screenshot when a test fails.
+- [Set up a test pipeline](test-pipeline.md) with smoke and regression suites, from scratch.
 - [Split, retry, and report a suite](running-and-reporting.md), locally or in GitHub Actions.

@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.6.0 (unreleased)
+
+- Add `CoverageEvidence` and `CoverageItem` to `Softly.Automation.Execution`. Each test notes what it did, such as the pages it opened, and the run fails when a page, control, or address has no passing test.
+- Document how to [set up a test pipeline from scratch](https://o0lp.github.io/automation-framework/docs/test-pipeline.html).
+
 ## 0.5.1 (2026-12-26)
 
 - Link the packages and their pages on NuGet to the new [documentation website](https://o0lp.github.io/automation-framework/). No code changed.

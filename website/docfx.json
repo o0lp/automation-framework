@@ -86,6 +86,7 @@
         "../docs/extending.md": "Share setup across a test team in C#: inherit SoftlyTest, change the soft assertion options, or keep the base class you already have.",
         "../docs/browser-testing.md": "Browser testing in C# with Playwright or Selenium: waits for page conditions, API and UI checks in one test, and screenshots of failed tests.",
         "../docs/running-and-reporting.md": "Split a .NET test suite into parallel processes, retry failures, list flaky tests, and write Markdown and JUnit reports in GitHub Actions.",
+        "../docs/test-pipeline.md": "Build a test automation pipeline in C# from scratch: smoke and regression suites, GitHub Actions, one report, and a check of the live site.",
         "../docs/development.md": "How to build, test, and release the Softly.Automation packages.",
         "../docs/index.md": "Guides for Softly.Automation, a QA automation testing framework for .NET.",
         "../changelog.md": "What changed in each version of Softly.Automation.",

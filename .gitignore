@@ -18,3 +18,4 @@ artifacts/
 # Documentation website
 website/_site/
 website/api/
+website/tests/results/

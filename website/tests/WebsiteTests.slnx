@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="Suites/WebsiteTests.Suites.csproj" />
+  <Project Path="Runner/WebsiteTests.Runner.csproj" />
+</Solution>

@@ -22,7 +22,7 @@ Softly.Automation is a QA automation testing framework for .NET. Use it to write
 | Package | Purpose |
 |---|---|
 | `Softly.Automation` | Shared, framework-independent dependencies. |
-| `Softly.Automation.Execution` | Runs desktop programs and test suites, checks measured budgets, and writes merged reports. |
+| `Softly.Automation.Execution` | Runs desktop programs and test suites, checks measured budgets, finds what has no test, and writes merged reports. |
 | `Softly.Automation.MSTest` | MSTest base class `SoftlyTest`. |
 | `Softly.Automation.NUnit` | NUnit base class `SoftlyTest`. |
 | `Softly.Automation.XUnit` | xUnit v2 base class `SoftlyTest`. |
@@ -80,7 +80,7 @@ Replace the example URL with an accessible endpoint. `await` is still required f
 
 Teams can put shared setup in their own class that inherits `SoftlyTest`, or keep an existing base class. See [extending the base class](https://o0lp.github.io/automation-framework/docs/extending.html).
 
-See the [documentation guide](https://o0lp.github.io/automation-framework/docs/) for runner base classes, [running programs and reporting](https://o0lp.github.io/automation-framework/docs/running-and-reporting.html), [browser support](https://o0lp.github.io/automation-framework/docs/browser-testing.html), local builds, and release setup. Packages target .NET Standard 2.0 and 2.1, and .NET 8, 9, 10, and 11, except `Softly.Automation.Execution`, which targets only .NET 8 and later. The NUnit adapter is tested with NUnit 5. This repository has not verified every compatible host, including .NET Framework and Unity; dependencies may impose additional restrictions.
+See the [documentation guide](https://o0lp.github.io/automation-framework/docs/) for runner base classes, [a test pipeline from scratch](https://o0lp.github.io/automation-framework/docs/test-pipeline.html), [running programs and reporting](https://o0lp.github.io/automation-framework/docs/running-and-reporting.html), [browser support](https://o0lp.github.io/automation-framework/docs/browser-testing.html), local builds, and release setup. Packages target .NET Standard 2.0 and 2.1, and .NET 8, 9, 10, and 11, except `Softly.Automation.Execution`, which targets only .NET 8 and later. The NUnit adapter is tested with NUnit 5. This repository has not verified every compatible host, including .NET Framework and Unity; dependencies may impose additional restrictions.
 
 ## Development
 

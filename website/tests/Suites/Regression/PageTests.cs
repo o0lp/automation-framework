@@ -1,0 +1,133 @@
+using Deque.AxeCore.Commons;
+using Deque.AxeCore.Playwright;
+
+namespace WebsiteTests.Suites.Regression;
+
+/// <summary>What a visitor can do on the pages.</summary>
+[Category("Ui")]
+public sealed class PageTests : BrowserTest
+{
+    private const string Guide = "/docs/getting-started.html";
+
+    [Test]
+    public async Task Pages_fit_every_screen([Values(320, 768, 1440)] int width)
+    {
+        await Page.SetViewportSizeAsync(width, 800);
+        foreach (var path in await Site.PagesAsync())
+        {
+            await OpenAsync(path);
+            var tooWide = await Page.EvaluateAsync<int>("document.documentElement.scrollWidth - innerWidth");
+            Math.Max(tooWide, 0).IsEqualTo(0, $"pixels that {path} is too wide at {width}");
+        }
+    }
+
+    [Test]
+    public async Task Guides_are_accessible([Values(ColorScheme.Light, ColorScheme.Dark)] ColorScheme theme)
+    {
+        // Without reduced motion, the colors fade in, and the check can see one that is halfway.
+        await Page.EmulateMediaAsync(new() { ColorScheme = theme, ReducedMotion = ReducedMotion.Reduce });
+        foreach (var path in (await Site.PagesAsync()).Where(path => !path.StartsWith("/api/", StringComparison.Ordinal)))
+        {
+            await OpenAsync(path);
+            await Expect(Page.Locator("html")).ToHaveAttributeAsync("data-bs-theme", theme == ColorScheme.Dark ? "dark" : "light");
+            var result = await Page.RunAxe(new AxeRunOptions());
+            result.Violations.Select(violation => $"{violation.Id}: {violation.Nodes[0].Html}").IsEmpty($"accessibility problems on {path} in {theme}");
+        }
+    }
+
+    [Test]
+    public async Task Search_finds_a_guide()
+    {
+        await OpenAsync(Guide);
+        await Get("search").PressSequentiallyAsync("flaky");
+        var result = Get("search-result").Filter(new() { HasText = "Running programs and reporting" });
+        await Expect(result).ToBeVisibleAsync();
+        var opened = await Context.RunAndWaitForPageAsync(() => result.ClickAsync());
+        await Expect(opened).ToHaveURLAsync(new Regex("/docs/running-and-reporting\\.html"));
+    }
+
+    [Test]
+    public async Task The_theme_changes_and_is_remembered()
+    {
+        await OpenAsync(Guide);
+        foreach (var theme in new[] { "dark", "light" })
+        {
+            await ChooseAsync(theme);
+            await Expect(Page.Locator("html")).ToHaveAttributeAsync("data-bs-theme", theme);
+            await Page.ReloadAsync();
+            await ReadyAsync();
+            await Expect(Page.Locator("html")).ToHaveAttributeAsync("data-bs-theme", theme);
+        }
+
+        await Page.EmulateMediaAsync(new() { ColorScheme = ColorScheme.Dark });
+        await ChooseAsync("auto");
+        await Expect(Page.Locator("html")).ToHaveAttributeAsync("data-bs-theme", "dark");
+    }
+
+    [Test]
+    public async Task The_theme_can_be_chosen_with_the_keyboard()
+    {
+        await OpenAsync(Guide);
+        await Get("theme-toggle").FocusAsync();
+        await Page.Keyboard.PressAsync("Enter");
+        await Expect(Get("theme-dark")).ToBeVisibleAsync();
+        await Get("theme-dark").FocusAsync();
+        await Page.Keyboard.PressAsync("Enter");
+        await Expect(Page.Locator("html")).ToHaveAttributeAsync("data-bs-theme", "dark");
+    }
+
+    [Test]
+    public async Task The_list_of_guides_can_be_filtered()
+    {
+        await OpenAsync(Guide);
+        await Get("contents-filter").PressSequentiallyAsync("browser");
+        await Expect(Get("contents-extending-the-base-class")).ToHaveCountAsync(0);
+        await Get("contents-browser-testing").ClickAsync();
+        await Expect(Page).ToHaveURLAsync($"{Site.BaseUrl}/docs/browser-testing.html");
+    }
+
+    [Test]
+    public async Task Code_can_be_copied()
+    {
+        await Context.GrantPermissionsAsync(["clipboard-read", "clipboard-write"]);
+        await OpenAsync(Guide);
+        var code = Page.Locator("article pre").First;
+        await code.HoverAsync();
+        await code.GetByTestId("copy-code").ClickAsync();
+        (await Page.EvaluateAsync<string>("navigator.clipboard.readText()")).ContainsText("dotnet new softly-tests -n Shop.Tests");
+    }
+
+    [Test]
+    public async Task On_a_phone_both_menus_open()
+    {
+        await Page.SetViewportSizeAsync(390, 800);
+        await OpenAsync(Guide);
+        await Expect(Get("nav-changelog")).ToBeHiddenAsync();
+        await Get("menu-toggle").ClickAsync();
+        await Expect(Get("nav-changelog")).ToBeVisibleAsync();
+        // A click while the menu is still opening does nothing.
+        await Expect(Page.Locator("#navpanel")).ToHaveClassAsync(new Regex("\\bshow\\b"));
+        await Get("menu-toggle").ClickAsync();
+        await Expect(Get("nav-changelog")).ToBeHiddenAsync();
+
+        await Get("contents-open").ClickAsync();
+        await Expect(Get("contents-browser-testing")).ToBeInViewportAsync();
+        await Get("contents-close").ClickAsync();
+        await Expect(Get("contents-browser-testing")).Not.ToBeInViewportAsync();
+    }
+
+    [Test]
+    public async Task The_page_lists_its_own_parts()
+    {
+        await OpenAsync(Guide);
+        await Get("on-this-page-examples").ClickAsync();
+        await Expect(Page).ToHaveURLAsync($"{Site.BaseUrl}{Guide}#examples");
+        await Expect(Page.Locator("#examples")).ToBeInViewportAsync();
+    }
+
+    private async Task ChooseAsync(string theme)
+    {
+        await Get("theme-toggle").ClickAsync();
+        await Get($"theme-{theme}").ClickAsync();
+    }
+}

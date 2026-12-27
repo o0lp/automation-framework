@@ -9,7 +9,7 @@ CI checks formatting, builds and tests on Linux, Windows, and macOS, packs the p
 Pack them into a folder, with a version that does not exist yet and is higher than the published one:
 
 ```shell
-dotnet pack Softly.Automation.slnx -c Release -p:Version=0.5.1-local.1 -o artifacts
+dotnet pack Softly.Automation.slnx -c Release -p:Version=0.6.0-local.1 -o artifacts
 ```
 
 In the other repository, add that folder as a package source next to nuget.org and reference the version. A `nuget.config` like the one in [`eng/package-check`](https://github.com/o0lp/automation-framework/blob/main/eng/package-check/nuget.config) does this and makes sure that `Softly.Automation*` packages only come from the folder. Raise the number each time you pack: NuGet caches packages by version and does not notice that a file changed.
@@ -17,13 +17,13 @@ In the other repository, add that folder as a package source next to nuget.org a
 To check the packages themselves:
 
 ```shell
-dotnet test eng/package-check -p:SoftlyAutomationVersion=0.5.1-local.1
+dotnet test eng/package-check -p:SoftlyAutomationVersion=0.6.0-local.1
 ```
 
 To check the template, which needs Chrome and PowerShell:
 
 ```shell
-eng/template-check.sh artifacts 0.5.1-local.1
+eng/template-check.sh artifacts 0.6.0-local.1
 ```
 
 CI also attaches the packed files to each run as the `packages` artifact, with the version from `Directory.Build.props`.
@@ -38,7 +38,20 @@ eng/build-website.sh
 
 Open it with any local web server, for example `python3 -m http.server --directory website/_site`. The build fails on a broken link.
 
-The `website.yml` workflow builds the site for every pull request that changes it. From `main`, it publishes the site to [o0lp.github.io/automation-framework](https://o0lp.github.io/automation-framework/) with GitHub Pages. This needs the source "GitHub Actions" in the repository settings, under Pages. To publish without a change, run the workflow by hand.
+`website/tests` holds smoke and regression suites for the site, built with the packages in `src`. They open every page, use every control, and check accessibility, small screens, links, and what search engines read. With the site from the command above on port 8080:
+
+```shell
+python3 -m http.server 8080 --directory website/_site &
+cd website/tests
+dotnet build -c Release
+pwsh Suites/bin/Release/net10.0/playwright.ps1 install chromium
+dotnet run --project Runner -c Release --no-build -- smoke
+dotnet run --project Runner -c Release --no-build -- regression
+```
+
+The report is in `results/<suite>/summary.md`. Set `BASE_URL` to test a published copy, and `CHROMIUM_PATH` to use a browser that you already have. The run also fails when a page or a control has no passing test.
+
+The `website.yml` workflow builds the site for every pull request that changes it, and runs both suites on it. From `main`, it publishes the site to [o0lp.github.io/automation-framework](https://o0lp.github.io/automation-framework/) with GitHub Pages. This needs the source "GitHub Actions" in the repository settings, under Pages. After that, it runs the smoke suite on the published site. To publish without a change, run the workflow by hand.
 
 The colors and type are in `website/template/public/main.css`, the home page is `website/index.md`, and `website/social.png` (1200 × 630) is shown when somebody shares a link.
 
@@ -63,7 +76,7 @@ The `v0.1.0` and `v0.2.0` tags exist, but nothing was published for them. The fi
 To release a version:
 
 1. Set `<Version>` in `Directory.Build.props`, date its heading in `changelog.md`, and merge.
-2. Publish a GitHub release with a new tag for that version, such as `v0.5.1`. This starts the workflow.
+2. Publish a GitHub release with a new tag for that version, such as `v0.6.0`. This starts the workflow.
 3. Check that all nine packages appear on nuget.org, then update `PackageValidationBaselineVersion`.
 
 The workflow depends on this setup:

@@ -67,13 +67,38 @@ return report.ExitCode;
 - NUnit skips explicit tests unless a process has nothing else to run. Select only explicit tests to run them.
 - Each run gets its own folder in the results directory, with the TRX files and console output. Old folders are not deleted.
 
+## Coverage of what should be tested
+
+This part needs version 0.6.0 or later.
+
+A test can pass while a page, a control, or an address has no test at all. With `CoverageEvidence`, each test notes what it did and saves that when it ends. After the run, compare the notes of the passing tests with everything that should be tested:
+
+```csharp
+var evidence = Path.GetFullPath("TestResults/evidence");
+CoverageEvidence.Clear(evidence);
+var results = await DotNetTestRunner.RunAsync(new("tests/bin/Release/net8.0/Shop.Tests.dll", "TestResults")
+{
+    Environment = new Dictionary<string, string?> { [CoverageEvidence.DirectoryVariable] = evidence },
+});
+
+var coverage = CoverageEvidence.ReadPassed(evidence, results).Check("Pages", ["/", "/cart", "/checkout"]);
+var report = new TestReport("Shop checks", [.. results, .. CoverageItem.ToTestResults(coverage)]);
+```
+
+- In a test, call `Add("Pages", "/cart")` when it did something, and `Save` with the fully qualified name of the test in the cleanup. In NUnit, that name is `TestContext.CurrentContext.Test.FullName`.
+- Only a test that passed counts, also when it passed on a retry. When several cases share a name, all of them must pass.
+- What has no passing test becomes a failed result, so it shows in the report and in the exit code. `CoverageItem.ToMarkdown` makes a table of it.
+- When the variable is not set, `Save` does nothing, so the same tests run in an editor.
+
+[Set up a test pipeline from scratch](test-pipeline.md#6-find-what-has-no-test) has the test side of this example.
+
 ## Reports
 
 `ReportWriter.Write` creates `summary.md`, `junit.xml`, and an `attachments` folder. `TestReport.ExitCode` is 1 when something failed and also when no test ran at all.
 
 `TestResultFiles` reads TRX files and NUnit 3 XML files, including the Unity Test Framework's `-testResults` output. A run that failed outside a test, such as in a one-time teardown or an xUnit fixture cleanup, adds a failure of its own.
 
-On GitHub Actions, run the console project from [One command for everything](#one-command-for-everything), show the summary on the job page, and keep the report and its attachments. This example assumes that the project is in `tests/Checks`:
+[Set up a test pipeline from scratch](test-pipeline.md) goes through a complete pipeline step by step. In short: on GitHub Actions, run the console project from [One command for everything](#one-command-for-everything), show the summary on the job page, and keep the report and its attachments. This example assumes that the project is in `tests/Checks`:
 
 ```yaml
 - run: dotnet build -c Release

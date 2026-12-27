@@ -9,10 +9,11 @@ A QA automation testing framework for .NET, published as NuGet packages named `S
 - `src/Softly.Automation`: shared dependencies only, no code.
 - `src/Softly.Automation.{MSTest,NUnit,XUnit,XUnit.V3}`: `SoftlyTest`, which inherits the matching Softly adapter, and the older name `Automation*Tests`, which inherits `SoftlyTest`. Use `SoftlyTest` in docs and new code. A class cannot be named `Softly`, because that is a namespace.
 - `src/Softly.Automation.{Selenium,Playwright}`: optional browser dependencies, no code.
-- `src/Softly.Automation.Execution`: runs programs and test suites, checks budgets, and writes reports. It has no dependencies.
+- `src/Softly.Automation.Execution`: runs programs and test suites, checks budgets, compares what passing tests did with what should be tested, and writes reports. It has no dependencies.
 - `src/Softly.Automation.Templates`: the `dotnet new softly-tests` template. `content/` is not compiled with the solution, so check a change with `eng/template-check.sh`. Keep its package versions equal to `Directory.Packages.props`; the check compares them.
 - `src/Softly.Automation.Sample*`: programs and tests that the execution tests start. Some fail, crash, or hang on purpose. Do not fix them.
 - `website/`: the documentation site, built from `docs/` and the XML comments with `eng/build-website.sh`. The build fails on a broken link. The address comes from the GitHub Pages settings, so do not write it into the build. In `docs/`, link to files outside that folder with absolute GitHub links, and give a new page an entry in `docs/toc.yml` and a description in `website/docfx.json`.
+- `website/tests`: smoke and regression suites for that site, outside the solution. They use the packages from `src`. A page or a control without a passing test fails the run, so add its test there. `website/template/public/main.js` gives the parts that DocFX makes their test ids.
 - `eng/package-check`: uses the packed packages as another repository would. It is outside the solution.
 
 ## Do not break consumers
