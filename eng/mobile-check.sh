@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Creates a project from the packed template, and runs its mobile tests on a running emulator or simulator.
 # Needs Node.js, and for Android the Android SDK and Java, or for iOS a Mac with Xcode.
-# Set MOBILE_DEVICE to the name of an iOS simulator.
+# Set MOBILE_DEVICE to the ID of the device, if there is more than one.
 set -euo pipefail
 
 usage='Usage: mobile-check.sh <folder> <version> android|ios'

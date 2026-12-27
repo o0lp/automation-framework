@@ -35,20 +35,8 @@ public abstract class AppTests : SoftlyTest
     /// <summary>Opens the app in MOBILE_APP, a path to an .apk, .app or .ipa file, or else the device's Settings app.</summary>
     protected static AppiumDriver OpenApp()
     {
-        var server = new Uri(Environment.GetEnvironmentVariable("APPIUM_URL") ?? "http://127.0.0.1:4723");
-        var app = Environment.GetEnvironmentVariable("MOBILE_APP");
-        var options = new AppiumOptions
-        {
-            PlatformName = IsIOS ? "iOS" : "Android",
-            AutomationName = IsIOS ? "XCUITest" : "UiAutomator2",
-        };
-
-        if (Environment.GetEnvironmentVariable("MOBILE_DEVICE") is { Length: > 0 } device)
-        {
-            options.DeviceName = device;
-        }
-
-        if (app is { Length: > 0 })
+        var options = new AppiumOptions();
+        if (Environment.GetEnvironmentVariable("MOBILE_APP") is { Length: > 0 } app)
         {
             options.App = Path.GetFullPath(app);
         }
@@ -62,8 +50,31 @@ public abstract class AppTests : SoftlyTest
             options.AddAdditionalAppiumOption("appActivity", ".Settings");
         }
 
-        // The first start takes minutes, because Appium installs its helper app on the device.
-        var startTimeout = TimeSpan.FromMinutes(10);
-        return IsIOS ? new IOSDriver(server, options, startTimeout) : new AndroidDriver(server, options, startTimeout);
+        return Start(options);
+    }
+
+    /// <summary>Starts what the options ask for, on the device in MOBILE_DEVICE or else on the one that Appium finds.</summary>
+    protected static AppiumDriver Start(AppiumOptions options)
+    {
+        var server = new Uri(Environment.GetEnvironmentVariable("APPIUM_URL") ?? "http://127.0.0.1:4723");
+        if (Environment.GetEnvironmentVariable("MOBILE_DEVICE") is { Length: > 0 } device)
+        {
+            options.AddAdditionalAppiumOption("udid", device);
+        }
+
+        // The first start takes minutes, because Appium installs its helper app on the device. On iOS, it also builds it.
+        var startTimeout = TimeSpan.FromMinutes(15);
+        if (IsIOS)
+        {
+            options.PlatformName = "iOS";
+            options.AutomationName = "XCUITest";
+            options.AddAdditionalAppiumOption("simulatorStartupTimeout", 300_000);
+            options.AddAdditionalAppiumOption("wdaLaunchTimeout", 600_000);
+            return new IOSDriver(server, options, startTimeout);
+        }
+
+        options.PlatformName = "Android";
+        options.AutomationName = "UiAutomator2";
+        return new AndroidDriver(server, options, startTimeout);
     }
 }

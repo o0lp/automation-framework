@@ -5,7 +5,7 @@ Items follow the [backlog standard](https://github.com/o0lp/o0lp-site/blob/main/
 
 ## Waiting for a person
 
-- [ ] **Publish version 0.6.0 (Release).** Built: `CoverageEvidence`, the pipeline guide and the new website address. Still needed: the owner's yes and the `v0.6.0` release. Acceptance criteria: every package is on nuget.org as 0.6.0; `changelog.md` has the date; `PackageValidationBaselineVersion` is 0.6.0; the o0lp.com tile is still true. After that, [o0lp-site](https://github.com/o0lp/o0lp-site/blob/main/docs/BACKLOG.md) and [practice-automation](https://github.com/o0lp/practice-automation/blob/main/docs/BACKLOG.md) can use `CoverageEvidence`.
+- [ ] **Publish version 0.7.0 (Release).** Built: `Softly.Automation.Appium`, `--mobile` in the template, and the mobile testing guide. Still needed: the owner's yes and the `v0.7.0` release. Acceptance criteria: all ten packages are on nuget.org as 0.7.0; `changelog.md` has the date; `PackageValidationBaselineVersion` is 0.7.0, also for the Appium package; the pull request for the o0lp.com tile is merged.
 
 ## Website
 
@@ -13,5 +13,5 @@ Items follow the [backlog standard](https://github.com/o0lp/o0lp-site/blob/main/
 
 ## Suggested order
 
-1. **Version 0.6.0,** because two other repositories wait for it.
+1. **Version 0.7.0.**
 2. **Firefox and WebKit.**

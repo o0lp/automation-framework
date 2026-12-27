@@ -30,7 +30,7 @@ To run the mobile tests, start an Android emulator or an iOS simulator. The scri
 
 ```shell
 eng/mobile-check.sh artifacts 0.7.0-local.1 android
-MOBILE_DEVICE="iPhone 17" eng/mobile-check.sh artifacts 0.7.0-local.1 ios
+MOBILE_DEVICE=<ID of the simulator> eng/mobile-check.sh artifacts 0.7.0-local.1 ios
 ```
 
 CI also attaches the packed files to each run as the `packages` artifact, with the version from `Directory.Build.props`.

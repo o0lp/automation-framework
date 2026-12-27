@@ -1,8 +1,6 @@
 using NUnit.Framework;
 using OpenQA.Selenium;
 using OpenQA.Selenium.Appium;
-using OpenQA.Selenium.Appium.Android;
-using OpenQA.Selenium.Appium.iOS;
 using Softly.Extensions;
 using Waitr.Selenium;
 
@@ -14,22 +12,7 @@ public sealed class MobileBrowserTests : AppTests
     [Test]
     public void ShowsAPageInTheBrowserOfTheDevice()
     {
-        var options = new AppiumOptions
-        {
-            PlatformName = IsIOS ? "iOS" : "Android",
-            AutomationName = IsIOS ? "XCUITest" : "UiAutomator2",
-            BrowserName = IsIOS ? "Safari" : "Chrome",
-        };
-        if (Environment.GetEnvironmentVariable("MOBILE_DEVICE") is { Length: > 0 } device)
-        {
-            options.DeviceName = device;
-        }
-
-        var server = new Uri("http://127.0.0.1:4723");
-        var startTimeout = TimeSpan.FromMinutes(10);
-        using AppiumDriver driver = IsIOS
-            ? new IOSDriver(server, options, startTimeout)
-            : new AndroidDriver(server, options, startTimeout);
+        using var driver = Start(new AppiumOptions { BrowserName = IsIOS ? "Safari" : "Chrome" });
         driver.Navigate().GoToUrl("https://practice-automation.o0lp.com/");
 
         var wait = SeleniumWait.Create(driver, TimeSpan.FromSeconds(30), TimeSpan.FromMilliseconds(250));

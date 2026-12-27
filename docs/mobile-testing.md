@@ -43,7 +43,7 @@ These environment variables choose what it tests:
 | Variable | Value |
 |---|---|
 | `MOBILE_PLATFORM` | `android` (default) or `ios` |
-| `MOBILE_DEVICE` | The name of an iOS simulator, such as `iPhone 17`. On Android, Appium takes the device that is connected. |
+| `MOBILE_DEVICE` | The ID of the device. `adb devices` and `xcrun simctl list devices booted` show it. Without it, Appium takes the Android device that is connected, or a simulator of its choice. |
 | `MOBILE_APP` | Your app: a path to an `.apk`, `.app`, or `.ipa` file |
 | `APPIUM_URL` | The Appium server, if it is not `http://127.0.0.1:4723` |
 
@@ -97,9 +97,9 @@ public sealed class OrderScreenTests : SoftlyTest
 }
 ```
 
-Replace the example address and app with your own. For iOS, use `IOSDriver` from `OpenQA.Selenium.Appium.iOS`, the platform `iOS`, and the automation name `XCUITest`, and set `DeviceName` to a simulator.
+Replace the example address and app with your own. For iOS, use `IOSDriver` from `OpenQA.Selenium.Appium.iOS`, the platform `iOS`, and the automation name `XCUITest`, and set `udid` to the ID of the simulator with `options.AddAdditionalAppiumOption("udid", "...")`.
 
-The first start takes minutes, because Appium installs a helper app on the device. The last argument of the driver is the time that a request to Appium may take. Keep it long, or the first test of the day fails.
+The first start takes minutes, because Appium installs a helper app on the device. The last argument of the driver is the time that a request to Appium may take. Keep it long, or the first test of the day fails. On iOS, Appium also builds that app and gives up after one minute, which is too short on a slow Mac. Allow more with `options.AddAdditionalAppiumOption("wdaLaunchTimeout", 600_000)`, in milliseconds. The template does this.
 
 ## Find elements on both platforms
 
@@ -299,7 +299,6 @@ jobs:
     timeout-minutes: 60
     env:
       MOBILE_PLATFORM: ios
-      MOBILE_DEVICE: iPhone 17
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-dotnet@v6
@@ -310,7 +309,11 @@ jobs:
           node-version: 24
       - run: dotnet build Shop.Tests
       - run: npm install -g appium@4 && appium driver install xcuitest
-      - run: xcrun simctl boot "$MOBILE_DEVICE" && xcrun simctl bootstatus "$MOBILE_DEVICE"
+      - name: Start a simulator
+        run: |
+          device=$(xcrun simctl create test-phone "iPhone 17")
+          xcrun simctl bootstatus "$device" -b
+          echo "MOBILE_DEVICE=$device" >> "$GITHUB_ENV"
       - run: appium > appium.log 2>&1 &
       - run: curl --silent --show-error --fail --output /dev/null --retry 30 --retry-delay 1 --retry-all-errors http://127.0.0.1:4723/status
       - run: dotnet test Shop.Tests --no-build
