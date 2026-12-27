@@ -12,7 +12,7 @@ A QA automation testing framework for .NET, published as NuGet packages named `S
 - `src/Softly.Automation.Execution`: runs programs and test suites, checks budgets, compares what passing tests did with what should be tested, and writes reports. It has no dependencies.
 - `src/Softly.Automation.Templates`: the `dotnet new softly-tests` template. `content/` is not compiled with the solution, so check a change with `eng/template-check.sh`. Keep its package versions equal to `Directory.Packages.props`; the check compares them.
 - `src/Softly.Automation.Sample*`: programs and tests that the execution tests start. Some fail, crash, or hang on purpose. Do not fix them.
-- `website/`: the documentation site, built from `docs/` and the XML comments with `eng/build-website.sh`. The build fails on a broken link. The address comes from the GitHub Pages settings, so do not write it into the build. In `docs/`, link to files outside that folder with absolute GitHub links, and give a new page an entry in `docs/toc.yml` and a description in `website/docfx.json`.
+- `website/`: the documentation site, built from `docs/` and the XML comments with `eng/build-website.sh`. The build fails on a broken link. The address comes from the GitHub Pages settings, so do not write it into the build. `docs/BACKLOG.md` is not part of the site. In `docs/`, link to files outside that folder with absolute GitHub links, and give a new page an entry in `docs/toc.yml` and a description in `website/docfx.json`.
 - `website/tests`: smoke and regression suites for that site, outside the solution. They use the packages from `src`. A page or a control without a passing test fails the run, so add its test there. `website/template/public/main.js` gives the parts that DocFX makes their test ids.
 - `eng/package-check`: uses the packed packages as another repository would. It is outside the solution.
 
@@ -45,6 +45,14 @@ dotnet test Softly.Automation.slnx -c Release --no-build
 - `Softly.Automation.Execution` must keep at least 91% line coverage. Do not lower the threshold or exclude hand-written code.
 - Add a regression test for each fix. Test changes to `DotNetTestRunner` or `TestResultFiles` with NUnit, MSTest, and xUnit, because their result files differ.
 - After a packaging change, also run the [package and template checks](docs/development.md#using-the-packages-before-a-release).
+
+## Backlog
+
+Planned work is in [docs/BACKLOG.md](docs/BACKLOG.md), in the format of the [backlog standard](https://github.com/o0lp/o0lp-site/blob/main/docs/backlog-standard.md).
+
+- When asked what to do next, use its suggested order. A direct request from the owner comes first.
+- When asked for new work, look for it there first. If an item covers it, tell the owner which one. If not, add it with acceptance criteria before you build it.
+- Update the item in the same pull request. Tick it only when its acceptance criteria were checked, not when the code is written. Add follow-up work that you find but don't do.
 
 ## Documentation and versions
 
