@@ -1,6 +1,6 @@
 # Softly.Automation.XUnit.V3
 
-A QA automation testing framework for .NET with xUnit v3. Write API, browser, and end-to-end tests in C#. A test keeps going after a failed check and reports every failure at the end, not only the first.
+A QA automation testing framework for .NET with xUnit v3. Write API, browser, mobile, and end-to-end tests in C#. A test keeps going after a failed check and reports every failure at the end, not only the first.
 
 It brings together [Softly](https://github.com/o0lp/Softly) for soft assertions, [Fetchly](https://github.com/o0lp/fetchly) for HTTP requests, and [Waitr](https://github.com/o0lp/waitr) for waits that end as soon as a condition is met.
 
@@ -38,13 +38,14 @@ public sealed class OrderTests(ITestOutputHelper output) : SoftlyTest(output)
 
 If both checks fail, the test reports both. Replace the example URL with one of your own.
 
-To test in a browser as well, add `Softly.Automation.Playwright` or `Softly.Automation.Selenium`. For xUnit v2, use `Softly.Automation.XUnit`.
+To test in a browser as well, add `Softly.Automation.Playwright` or `Softly.Automation.Selenium`. To test Android and iOS apps, add `Softly.Automation.Appium`. For xUnit v2, use `Softly.Automation.XUnit`.
 
 ## More
 
 - [Getting started](https://automation-framework.o0lp.com/docs/getting-started.html)
 - [Shared setup for a team](https://automation-framework.o0lp.com/docs/extending.html)
 - [Browser testing with Playwright or Selenium](https://automation-framework.o0lp.com/docs/browser-testing.html)
+- [Mobile testing for Android and iOS](https://automation-framework.o0lp.com/docs/mobile-testing.html)
 - [Split, retry, and report a test suite](https://automation-framework.o0lp.com/docs/running-and-reporting.html)
 - [Documentation website](https://automation-framework.o0lp.com/)
 - [All packages and source code](https://github.com/o0lp/automation-framework)

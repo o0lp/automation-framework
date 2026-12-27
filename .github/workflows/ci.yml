@@ -17,6 +17,8 @@ permissions:
 env:
   DOTNET_NOLOGO: true
   DOTNET_CLI_TELEMETRY_OPTOUT: true
+  # Coverage is written when the test process ends. By default it is stopped after 0.1 seconds, which can lose the file.
+  VSTEST_TESTHOST_SHUTDOWN_TIMEOUT: 10000
 
 jobs:
   build-test:
@@ -80,7 +82,7 @@ jobs:
           echo "$output"
           if echo "$output" | grep -q "has the following vulnerable"; then exit 1; fi
           # Deprecation is only enforced for the packages that ship. Test-only dependencies are exempt.
-          for name in "" .Execution .MSTest .NUnit .XUnit .XUnit.V3 .Selenium .Playwright; do
+          for name in "" .Execution .MSTest .NUnit .XUnit .XUnit.V3 .Selenium .Playwright .Appium; do
             output=$(dotnet list "src/Softly.Automation$name" package --deprecated --include-transitive 2>&1) || { echo "$output"; exit 1; }
             echo "$output"
             if echo "$output" | grep -q "has the following deprecated"; then exit 1; fi

@@ -5,6 +5,7 @@ Items follow the [backlog standard](https://github.com/o0lp/o0lp-site/blob/main/
 
 ## Releases
 
+- [ ] **Publish version 0.7.0 (Release).** Built: `Softly.Automation.Appium`, `--mobile` in the template, and the mobile testing guide. Still needed: the owner's yes and the `v0.7.0` release. Acceptance criteria: all ten packages are on nuget.org as 0.7.0; `changelog.md` has the date; `PackageValidationBaselineVersion` is 0.7.0, also for the Appium package; the pull request for the o0lp.com tile is merged.
 - [x] **Publish version 0.6.0 (Release).** Done on 2026-12-27: all nine packages can be downloaded from nuget.org as 0.6.0, and new changes are compared with it.
 
 ## Website
@@ -13,4 +14,5 @@ Items follow the [backlog standard](https://github.com/o0lp/o0lp-site/blob/main/
 
 ## Suggested order
 
-1. **Firefox and WebKit.**
+1. **Version 0.7.0.**
+2. **Firefox and WebKit.**

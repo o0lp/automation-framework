@@ -10,7 +10,7 @@
   "groupIdentity": "Softly.Automation.Tests",
   "name": "QA automation tests (Softly.Automation)",
   "shortName": "softly-tests",
-  "description": "A test project for API and browser tests that report every failed check, with a sample to start from.",
+  "description": "A test project for API, browser and mobile tests that report every failed check, with a sample to start from.",
   "tags": {
     "language": "C#",
     "type": "project"
@@ -59,6 +59,12 @@
         }
       ],
       "enableQuotelessLiterals": true
+    },
+    "mobile": {
+      "type": "parameter",
+      "datatype": "bool",
+      "defaultValue": "false",
+      "description": "Add an Android and iOS app test with Appium. It needs a device or an emulator."
     },
     "framework": {
       "type": "parameter",
@@ -118,6 +124,10 @@
       "type": "computed",
       "value": "(browser != none)"
     },
+    "MOBILE": {
+      "type": "computed",
+      "value": "(mobile)"
+    },
     "skipRestore": {
       "type": "parameter",
       "datatype": "bool",
@@ -138,6 +148,14 @@
           "exclude": [
             "OrderPage.cs",
             "OrderPageTests.cs"
+          ]
+        },
+        {
+          "condition": "(!MOBILE)",
+          "exclude": [
+            "AppTests.cs",
+            "SettingsAppTests.cs",
+            "SettingsScreen.cs"
           ]
         }
       ]

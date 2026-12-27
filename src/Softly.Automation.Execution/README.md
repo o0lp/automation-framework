@@ -42,6 +42,7 @@ The [guide](https://automation-framework.o0lp.com/docs/running-and-reporting.htm
 - [Getting started](https://automation-framework.o0lp.com/docs/getting-started.html)
 - [Shared setup for a team](https://automation-framework.o0lp.com/docs/extending.html)
 - [Browser testing with Playwright or Selenium](https://automation-framework.o0lp.com/docs/browser-testing.html)
+- [Mobile testing for Android and iOS](https://automation-framework.o0lp.com/docs/mobile-testing.html)
 - [Set up a test pipeline from scratch](https://automation-framework.o0lp.com/docs/test-pipeline.html)
 - [Split, retry, and report a test suite](https://automation-framework.o0lp.com/docs/running-and-reporting.html)
 - [Documentation website](https://automation-framework.o0lp.com/)

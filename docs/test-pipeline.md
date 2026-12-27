@@ -56,7 +56,7 @@ public sealed class UnknownPageTests : SiteTests
 }
 ```
 
-Test the rules through the API where you can, because that is fast and precise. Use the browser for what only a browser shows. [Browser testing](browser-testing.md) explains waits, and how to keep a screenshot when a test fails.
+Test the rules through the API where you can, because that is fast and precise. Use the browser for what only a browser shows. [Browser testing](browser-testing.md) explains waits, and how to keep a screenshot when a test fails. [Mobile testing](mobile-testing.md) covers phones and apps, with a workflow for emulators.
 
 ## 3. Run a suite with one command
 

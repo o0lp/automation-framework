@@ -9,6 +9,7 @@ A QA automation testing framework for .NET, published as NuGet packages named `S
 - `src/Softly.Automation`: shared dependencies only, no code.
 - `src/Softly.Automation.{MSTest,NUnit,XUnit,XUnit.V3}`: `SoftlyTest`, which inherits the matching Softly adapter, and the older name `Automation*Tests`, which inherits `SoftlyTest`. Use `SoftlyTest` in docs and new code. A class cannot be named `Softly`, because that is a namespace.
 - `src/Softly.Automation.{Selenium,Playwright}`: optional browser dependencies, no code.
+- `src/Softly.Automation.Appium`: optional dependencies for Android and iOS tests, no code. The `mobile.yml` workflow runs `eng/mobile-check.sh` on an emulator and a simulator. Appium's client can break with a new Selenium version, so look at that workflow after an update of either.
 - `src/Softly.Automation.Execution`: runs programs and test suites, checks budgets, compares what passing tests did with what should be tested, and writes reports. It has no dependencies.
 - `src/Softly.Automation.Templates`: the `dotnet new softly-tests` template. `content/` is not compiled with the solution, so check a change with `eng/template-check.sh`. Keep its package versions equal to `Directory.Packages.props`; the check compares them.
 - `src/Softly.Automation.Sample*`: programs and tests that the execution tests start. Some fail, crash, or hang on purpose. Do not fix them.
@@ -27,7 +28,7 @@ A QA automation testing framework for .NET, published as NuGet packages named `S
 ## Design rules
 
 - Keep `Softly.Automation.Execution` free of package dependencies and independent of any test framework.
-- Do not wrap Softly, Fetchly, Waitr, Selenium, or Playwright. Consumers use those APIs directly, and own their browsers.
+- Do not wrap Softly, Fetchly, Waitr, Selenium, Playwright, or Appium. Consumers use those APIs directly, and own their browsers and devices.
 - A run must never look better than it was. A crash, a timeout, a missing result, or a missing measurement is a failure.
 - Fixes to Softly, Fetchly, or Waitr belong in their own repositories.
 

@@ -4,8 +4,8 @@
     <TargetFramework>netstandard2.0</TargetFramework>
     <PackageType>Template</PackageType>
     <Title>Softly.Automation.Templates: project templates for QA automation testing in .NET</Title>
-    <Description>Project template for the Softly.Automation QA automation testing framework. One command creates a .NET test project with a working API test, and optionally a Playwright or Selenium browser test, for NUnit, MSTest or xUnit. Run: dotnet new softly-tests</Description>
-    <PackageTags>dotnet-new;templates;testing;qa;automation;test-automation;playwright;selenium;nunit;mstest;xunit</PackageTags>
+    <Description>Project template for the Softly.Automation QA automation testing framework. One command creates a .NET test project with a working API test, and optionally a Playwright or Selenium browser test and an Appium mobile test, for NUnit, MSTest or xUnit. Run: dotnet new softly-tests</Description>
+    <PackageTags>dotnet-new;templates;testing;qa;automation;test-automation;playwright;selenium;appium;mobile-testing;nunit;mstest;xunit</PackageTags>
     <IncludeBuildOutput>false</IncludeBuildOutput>
     <IncludeSymbols>false</IncludeSymbols>
     <IncludeContentInPack>true</IncludeContentInPack>

@@ -1,0 +1,90 @@
+name: Mobile
+
+# Runs the mobile tests of a new project on an Android emulator and an iPhone simulator, with a real Appium server.
+on:
+  push:
+    branches: [main]
+    paths: &paths
+      - src/Softly.Automation.Appium/**
+      - src/Softly.Automation.Templates/**
+      - eng/mobile-check/**
+      - eng/mobile-check.sh
+      - Directory.Packages.props
+      - .github/workflows/mobile.yml
+  pull_request:
+    branches: [main]
+    paths: *paths
+  workflow_dispatch:
+
+concurrency:
+  group: mobile-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  DOTNET_NOLOGO: true
+  DOTNET_CLI_TELEMETRY_OPTOUT: true
+
+jobs:
+  android:
+    name: Android emulator
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: |
+            10.0.x
+            11.0.x
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - run: dotnet pack Softly.Automation.slnx -c Release -o artifacts
+      - name: Let the emulator use the processor directly
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          target: google_apis
+          arch: x86_64
+          profile: pixel_7
+          script: ./eng/mobile-check.sh artifacts "$(dotnet msbuild src/Softly.Automation/Softly.Automation.csproj -getProperty:Version -nologo)" android
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: mobile-android
+          path: TestResults
+
+  ios:
+    name: iPhone simulator
+    runs-on: macos-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: |
+            10.0.x
+            11.0.x
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - run: dotnet pack Softly.Automation.slnx -c Release -o artifacts
+      - name: Start the simulator
+        run: |
+          # The image has an iPhone 17 for several versions of iOS. A new one gets the newest version.
+          device=$(xcrun simctl create test-phone "iPhone 17")
+          xcrun simctl bootstatus "$device" -b
+          echo "MOBILE_DEVICE=$device" >> "$GITHUB_ENV"
+      - run: ./eng/mobile-check.sh artifacts "$(dotnet msbuild src/Softly.Automation/Softly.Automation.csproj -getProperty:Version -nologo)" ios
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: mobile-ios
+          path: TestResults

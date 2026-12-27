@@ -10,7 +10,7 @@ dotnet new softly-tests -n Shop.Tests --runner nunit --browser selenium
 dotnet test Shop.Tests
 ```
 
-`--runner` is `nunit`, `mstest`, or `xunit`, and `--browser` is `none`, `playwright`, or `selenium`. Playwright also needs its [browsers](https://playwright.dev/dotnet/docs/browsers) installed.
+`--runner` is `nunit`, `mstest`, or `xunit`, and `--browser` is `none`, `playwright`, or `selenium`. Playwright also needs its [browsers](https://playwright.dev/dotnet/docs/browsers) installed. Add `--mobile` for a test of an Android or iOS app. It needs [Appium and a device or emulator](mobile-testing.md), and version 0.7.0 or later of the template.
 
 The project holds a base class for shared setup, an API test, and with a browser also a page object and a browser test. They run against a small sample site on your computer. Set the `BASE_URL` environment variable to test your own site.
 
@@ -91,5 +91,6 @@ A test that forgets the base class has no place to report a failed assertion. Se
 
 - [Share setup across a team](extending.md), or keep a base class that you already have.
 - [Test in a browser](browser-testing.md) and keep a screenshot when a test fails.
+- [Test Android and iOS apps](mobile-testing.md), and websites on phones.
 - [Set up a test pipeline](test-pipeline.md) with smoke and regression suites, from scratch.
 - [Split, retry, and report a suite](running-and-reporting.md), locally or in GitHub Actions.
