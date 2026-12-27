@@ -31,6 +31,7 @@ find _site -name '*.html' ! -name 'toc.html' | while read -r file; do
       my $ads = $ENV{SITE_URL} =~ m{/api/} ? "false" : "true";
       $tags .= qq(      <script src="https://o0lp.com/shared/site.js" data-ads="$ads" defer></script>\n);
       my $links = qq(<a href="https://o0lp.com/" data-testid="all-projects-link">More from o0lp</a> )
+        . qq(<a href="https://o0lp.com/legal#packages" data-testid="legal-link">Legal and disclaimers</a> )
         . qq(<a href="https://o0lp.com/privacy" data-testid="privacy-link">Privacy policy</a> )
         . qq(<button type="button" data-privacy-choices data-testid="privacy-choices">Privacy choices</button>);
       s/(>Buy me a coffee<\/a>)/$1 $links/;
