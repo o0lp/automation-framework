@@ -192,7 +192,7 @@ public static partial class ReportWriter
 
     private static string Seconds(double value) => value.ToString("0.###", CultureInfo.InvariantCulture);
 
-    private static string Cell(string value) => MarkdownSpecial().Replace(LineBreaks().Replace(Clean(value).Trim(), " "), @"\$0");
+    internal static string Cell(string value) => MarkdownSpecial().Replace(LineBreaks().Replace(Clean(value).Trim(), " "), @"\$0");
 
     /// <summary>Removes characters that XML cannot hold, such as the escape codes in coloured console output.</summary>
     private static string Clean(string value)

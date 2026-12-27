@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../../src/Softly.Automation.Execution/Softly.Automation.Execution.csproj" />
+    <!-- Builds the suites first, without loading them into this program. -->
+    <ProjectReference Include="../Suites/WebsiteTests.Suites.csproj" ReferenceOutputAssembly="false" />
+    <!-- Both programs must agree on which pages exist. -->
+    <Compile Include="../Suites/Support/Site.cs" Link="Site.cs" />
+    <Using Include="System.Text.RegularExpressions" />
+  </ItemGroup>
+</Project>

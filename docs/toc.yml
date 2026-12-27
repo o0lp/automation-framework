@@ -6,5 +6,7 @@
   href: browser-testing.md
 - name: Running and reporting
   href: running-and-reporting.md
+- name: Test pipeline from scratch
+  href: test-pipeline.md
 - name: Development and releases
   href: development.md

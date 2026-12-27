@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <!-- The source and not the published packages, so these suites also test the framework itself. -->
+    <ProjectReference Include="../../../src/Softly.Automation.Execution/Softly.Automation.Execution.csproj" />
+    <ProjectReference Include="../../../src/Softly.Automation.NUnit/Softly.Automation.NUnit.csproj" />
+    <ProjectReference Include="../../../src/Softly.Automation.Playwright/Softly.Automation.Playwright.csproj" />
+    <PackageReference Include="Deque.AxeCore.Playwright" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="Microsoft.Playwright" />
+    <PackageReference Include="NUnit" />
+    <PackageReference Include="NUnit3TestAdapter" />
+  </ItemGroup>
+  <ItemGroup>
+    <Using Include="Microsoft.Playwright" />
+    <Using Include="Microsoft.Playwright.Assertions" Static="true" />
+    <Using Include="NUnit.Framework" />
+    <Using Include="Softly.Extensions" />
+    <Using Include="System.Net" />
+    <Using Include="System.Text.RegularExpressions" />
+    <Using Include="WebsiteTests.Suites.Support" />
+  </ItemGroup>
+</Project>
