@@ -35,6 +35,9 @@
         "files": [
           "*.md",
           "toc.yml"
+        ],
+        "exclude": [
+          "BACKLOG.md"
         ]
       },
       {
