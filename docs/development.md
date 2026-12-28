@@ -51,14 +51,15 @@ Open it with any local web server, for example `python3 -m http.server --directo
 python3 -m http.server 8080 --directory website/_site &
 cd website/tests
 dotnet build -c Release
-pwsh Suites/bin/Release/net10.0/playwright.ps1 install chromium
+pwsh Suites/bin/Release/net10.0/playwright.ps1 install chromium firefox webkit
 dotnet run --project Runner -c Release --no-build -- smoke
 dotnet run --project Runner -c Release --no-build -- regression
+dotnet run --project Runner -c Release --no-build -- regression firefox
 ```
 
-The report is in `results/<suite>/summary.md`. Set `BASE_URL` to test a published copy, and `CHROMIUM_PATH` to use a browser that you already have. The run also fails when a page or a control has no passing test.
+The last word is the browser: `chromium`, which is the default, `firefox`, or `webkit`, the engine of Safari. The report is in `results/<browser>/<suite>/summary.md`. Set `BASE_URL` to test a published copy, and `CHROMIUM_PATH` to use a Chromium that you already have. The run also fails when a page or a control has no passing test.
 
-The `website.yml` workflow builds the site for every pull request that changes it, and runs both suites on it. From `main`, it publishes the site to [automation-framework.o0lp.com](https://automation-framework.o0lp.com/) with GitHub Pages. This needs the source "GitHub Actions" in the repository settings, under Pages. After that, it runs the smoke suite on the published site. To publish without a change, run the workflow by hand.
+The `website.yml` workflow builds the site for every pull request that changes it, and runs both suites on it in all three browsers. From `main`, it publishes the site to [automation-framework.o0lp.com](https://automation-framework.o0lp.com/) with GitHub Pages. This needs the source "GitHub Actions" in the repository settings, under Pages. After that, it runs the smoke suite on the published site in Chromium. To publish without a change, run the workflow by hand.
 
 The colors and type are in `website/template/public/main.css`, the home page is `website/index.md`, and `website/social.png` (1200 × 630) is shown when somebody shares a link. `eng/build-website.sh` adds the tags for search engines, such as the name that Google shows above the address.
 

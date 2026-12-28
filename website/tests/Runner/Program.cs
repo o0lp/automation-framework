@@ -1,14 +1,15 @@
 using Softly.Automation.Execution;
 using WebsiteTests.Suites.Support;
 
-// Runs one of the two suites, and fails when a test fails or a part of the website has no test.
-if (args is not [var suite] || suite is not ("smoke" or "regression"))
+// Runs one of the two suites in one browser, and fails when a test fails or a part of the website has no test.
+var browser = args.ElementAtOrDefault(1) ?? "chromium";
+if (args is not [var suite, .. { Length: <= 1 }] || suite is not ("smoke" or "regression") || browser is not ("chromium" or "firefox" or "webkit"))
 {
-    await Console.Error.WriteLineAsync("Usage: dotnet run --project Runner -- smoke|regression");
+    await Console.Error.WriteLineAsync("Usage: dotnet run --project Runner -- smoke|regression [chromium|firefox|webkit]");
     return 2;
 }
 
-var results = Path.GetFullPath(Path.Combine("results", suite));
+var results = Path.GetFullPath(Path.Combine("results", browser, suite));
 var evidence = Path.Combine(results, "evidence");
 CoverageEvidence.Clear(evidence);
 
@@ -26,13 +27,13 @@ try
 var output = new DirectoryInfo(Path.TrimEndingDirectorySeparator(AppContext.BaseDirectory));
 var suites = Path.Combine(output.Parent!.Parent!.Parent!.Parent!.FullName, "Suites", "bin", output.Parent.Name, output.Name, "WebsiteTests.Suites.dll");
 
-Console.WriteLine($"Running {suite} against {Site.BaseUrl}");
+Console.WriteLine($"Running {suite} in {browser} against {Site.BaseUrl}");
 var cases = await DotNetTestRunner.RunAsync(new(suites, results)
 {
     Retries = 1,
     Timeout = TimeSpan.FromMinutes(15),
     Select = name => suite == "regression" || name.StartsWith("WebsiteTests.Suites.Smoke.", StringComparison.Ordinal),
-    Environment = new Dictionary<string, string?> { [CoverageEvidence.DirectoryVariable] = evidence },
+    Environment = new Dictionary<string, string?> { [CoverageEvidence.DirectoryVariable] = evidence, ["SITE_BROWSER"] = browser },
 });
 
 var covered = CoverageEvidence.ReadPassed(evidence, cases);
@@ -43,7 +44,7 @@ if (suite == "regression")
     items.AddRange(covered.Check("Controls", covered.Names("Controls on the pages")));
 }
 
-var report = new TestReport($"Website {suite}", [.. cases, .. CoverageItem.ToTestResults(items)]);
+var report = new TestReport($"Website {suite} in {browser}", [.. cases, .. CoverageItem.ToTestResults(items)]);
 ReportWriter.Write(report, results);
 var coverage = CoverageItem.ToMarkdown(items);
 await File.WriteAllTextAsync(Path.Combine(results, "coverage.md"), coverage);
