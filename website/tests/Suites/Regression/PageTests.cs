@@ -89,12 +89,20 @@ public sealed class PageTests : BrowserTest
     [Test]
     public async Task Code_can_be_copied()
     {
-        await Context.GrantPermissionsAsync(["clipboard-read", "clipboard-write"]);
+        // Chromium needs a permission for this in a test. The other browsers don't know the permission, and copy after a click.
+        if (SharedBrowser.Name == "chromium")
+        {
+            await Context.GrantPermissionsAsync(["clipboard-read", "clipboard-write"]);
+        }
+
         await OpenAsync(Guide);
         var code = Page.Locator("article pre").First;
         await code.HoverAsync();
         await code.GetByTestId("copy-code").ClickAsync();
-        (await Page.EvaluateAsync<string>("navigator.clipboard.readText()")).ContainsText("dotnet new softly-tests -n Shop.Tests");
+        // Only Chromium lets a test read the clipboard, so paste it, as a visitor would.
+        await Get("search").FocusAsync();
+        await Page.Keyboard.PressAsync("ControlOrMeta+V");
+        await Expect(Get("search")).ToHaveValueAsync(new Regex("dotnet new softly-tests -n Shop\\.Tests"));
     }
 
     [Test]

@@ -14,7 +14,7 @@ A QA automation testing framework for .NET, published as NuGet packages named `S
 - `src/Softly.Automation.Templates`: the `dotnet new softly-tests` template. `content/` is not compiled with the solution, so check a change with `eng/template-check.sh`. Keep its package versions equal to `Directory.Packages.props`; the check compares them.
 - `src/Softly.Automation.Sample*`: programs and tests that the execution tests start. Some fail, crash, or hang on purpose. Do not fix them.
 - `website/`: the documentation site, built from `docs/` and the XML comments with `eng/build-website.sh`. The build fails on a broken link. The address comes from the GitHub Pages settings, so do not write it into the build. `docs/BACKLOG.md` is not part of the site. In `docs/`, link to files outside that folder with absolute GitHub links, and give a new page an entry in `docs/toc.yml` and a description in `website/docfx.json`.
-- `website/tests`: smoke and regression suites for that site, outside the solution. They use the packages from `src`. A page or a control without a passing test fails the run, so add its test there. `website/template/public/main.js` gives the parts that DocFX makes their test ids.
+- `website/tests`: smoke and regression suites for that site, in Chromium, Firefox, and WebKit, outside the solution. They use the packages from `src`. A page or a control without a passing test fails the run, so add its test there. `website/template/public/main.js` gives the parts that DocFX makes their test ids.
 - `eng/package-check`: uses the packed packages as another repository would. It is outside the solution.
 
 ## Do not break consumers

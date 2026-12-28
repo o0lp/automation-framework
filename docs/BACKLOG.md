@@ -11,8 +11,8 @@ Items follow the [backlog standard](https://github.com/o0lp/o0lp-site/blob/main/
 ## Website
 
 - [x] **Copyright notice (Website).** Asked for by the owner on 2026-12-27. Done that day: every page shows “© 2026 o0lp” at the bottom, and the smoke suite checks it.
-- [ ] **Firefox and WebKit (Website tests).** The suites in `website/tests` only run in Chromium. Acceptance criteria: the smoke and regression suites pass in all three browsers in CI.
+- [x] **Firefox and WebKit (Website tests).** Done on 2026-12-28: the smoke and regression suites pass in Chromium, Firefox, and WebKit in the `website.yml` workflow.
 
 ## Suggested order
 
-1. **Firefox and WebKit.**
+Nothing is planned at the moment.

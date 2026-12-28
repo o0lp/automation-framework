@@ -16,7 +16,8 @@ public sealed class SmokeTests : BrowserTest
         Page.PageError += (_, error) => problems.Add(error);
         Page.Console += (_, message) =>
         {
-            if (message.Type == "error")
+            // Firefox skips the fade between two pages in a tab that is not in front, and calls that an error.
+            if (message.Type == "error" && !message.Text.Contains("Skipped ViewTransition due to document being hidden", StringComparison.Ordinal))
             {
                 problems.Add(message.Text);
             }
