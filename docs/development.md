@@ -61,7 +61,7 @@ The last word is the browser: `chromium`, which is the default, `firefox`, or `w
 
 The `website.yml` workflow builds the site for every pull request that changes it, and runs both suites on it in all three browsers. From `main`, it publishes the site to [automation-framework.o0lp.com](https://automation-framework.o0lp.com/) with GitHub Pages. This needs the source "GitHub Actions" in the repository settings, under Pages. After that, it runs the smoke suite on the published site in Chromium. To publish without a change, run the workflow by hand.
 
-The colors and type are in `website/template/public/main.css`, the home page is `website/index.md`, and `website/social.png` (1200 × 630) is shown when somebody shares a link.
+The colors and type are in `website/template/public/main.css`, the home page is `website/index.md`, and `website/social.png` (1200 × 630) is shown when somebody shares a link. `eng/build-website.sh` adds the tags for search engines, such as the name that Google shows above the address.
 
 ### The address
 
