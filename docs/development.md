@@ -71,7 +71,7 @@ The workflow reads the address from the Pages settings and uses it for the canon
 
 ## NuGet releases
 
-The `publish.yml` workflow publishes packages when a version tag such as `v0.3.0` is pushed. The tag must match the shared `<Version>` in `Directory.Build.props`. The workflow builds, tests, and packs the solution and runs the package and template checks. It then attests where the packages were built, publishes them, and creates a GitHub release with the packages and an SBOM for each package that holds code or dependencies.
+The `publish.yml` workflow publishes packages when a version tag such as `v0.3.0` is pushed. The tag must match the shared `<Version>` in `Directory.Build.props`. The workflow builds, tests, and packs the solution and runs the package and template checks. It stops when a dependency of a package is vulnerable or deprecated. It then attests where the packages were built, publishes them, and creates a GitHub release with the packages and an SBOM for each package that holds code or dependencies.
 
 The `v0.1.0` and `v0.2.0` tags exist, but nothing was published for them. The first predates this workflow, and nuget.org refused the packages of the second, which were still named `QA.Automation`. The first published version is therefore 0.3.0. Version 0.4.0 has no tag: its changes were released as part of 0.5.0.
 
