@@ -42,6 +42,16 @@ jobs:
         run: dotnet test eng/package-check -p:SoftlyAutomationVersion="${GITHUB_REF_NAME#v}"
       - name: Create and test projects from the template
         run: ./eng/template-check.sh artifacts "${GITHUB_REF_NAME#v}"
+      - name: Audit shipped dependencies
+        shell: bash
+        run: |
+          for name in "" .Execution .MSTest .NUnit .XUnit .XUnit.V3 .Selenium .Playwright .Appium; do
+            for kind in vulnerable deprecated; do
+              result=$(dotnet list "src/Softly.Automation$name" package --"$kind" --include-transitive 2>&1) || { echo "$result"; exit 1; }
+              echo "$result"
+              if echo "$result" | grep -qE "has the following $kind|^error|Options '"; then exit 1; fi
+            done
+          done
       - uses: actions/upload-artifact@v7
         with:
           name: packages
