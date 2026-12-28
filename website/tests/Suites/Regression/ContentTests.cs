@@ -24,6 +24,14 @@ public sealed class ContentTests : SiteTest
     }
 
     [Test]
+    public async Task The_home_page_tells_Google_the_name_of_the_site()
+    {
+        // Without it, Google shows the address twice.
+        var data = Find((await RequestAsync("/index.html")).Body, "<script type=\"application/ld\\+json\">(.*?)</script>");
+        data.IsEqualTo($"{{\"@context\":\"https://schema.org\",\"@type\":\"WebSite\",\"name\":\"Softly.Automation\",\"url\":\"{await Site.PublicUrlAsync()}/\"}}", "structured data");
+    }
+
+    [Test]
     public async Task Every_link_and_file_on_the_website_exists()
     {
         var targets = new HashSet<Uri>();

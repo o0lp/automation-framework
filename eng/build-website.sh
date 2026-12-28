@@ -15,7 +15,7 @@ dotnet docfx docfx.json --warningsAsErrors
 # DocFX does not write these tags. Search engines use the first two, and chat apps and social sites use the others.
 find _site -name '*.html' ! -name 'toc.html' | while read -r file; do
   path=${file#_site/}
-  SITE_URL="$site/${path/#index.html/}" SITE_IMAGE="$site/social.png" perl -0pi -e '
+  SITE_URL="$site/${path/#index.html/}" SITE_ROOT="$site" SITE_IMAGE="$site/social.png" perl -0pi -e '
     my ($title) = /<title>\s*(.*?)\s*<\/title>/s;
     my ($description) = /<meta name="description" content="(.*?)">/s;
     my $tags = qq(<link rel="canonical" href="$ENV{SITE_URL}">\n)
@@ -26,6 +26,11 @@ find _site -name '*.html' ! -name 'toc.html' | while read -r file; do
       . (defined $description ? qq(      <meta property="og:description" content="$description">\n) : "")
       . qq(      <meta property="og:image" content="$ENV{SITE_IMAGE}">\n)
       . qq(      <meta name="twitter:card" content="summary_large_image">\n);
+    $tags .= qq(      <meta property="og:site_name" content="Softly.Automation">\n);
+    # Google shows this name above the address of a result. It reads it from the home page only.
+    if ($ENV{SITE_URL} eq "$ENV{SITE_ROOT}/") {
+      $tags .= qq(      <script type="application/ld+json">{"\@context":"https://schema.org","\@type":"WebSite","name":"Softly.Automation","url":"$ENV{SITE_ROOT}/"}</script>\n);
+    }
     # On a subdomain of o0lp.com, the page shares the analytics, ads and privacy choices of the other o0lp sites.
     if ($ENV{SITE_URL} =~ m{^https://[\w-]+\.o0lp\.com/}) {
       my $ads = $ENV{SITE_URL} =~ m{/api/} ? "false" : "true";
