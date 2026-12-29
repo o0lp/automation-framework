@@ -19,6 +19,8 @@ body { font-family: var(--bs-font-sans-serif); }
 h1, h2, h3, h4 { font-weight: 600; letter-spacing: -.02em; }
 
 #logo { width: 2rem; height: 2rem; margin-right: .5rem; }
+/* The picture comes from docfx.json. On the dark theme, its light version takes its place: the padding leaves no room for the first. */
+[data-bs-theme="dark"] #logo { box-sizing: border-box; padding-left: 2rem; background: url(logo-dark.svg) center / 2rem no-repeat; }
 body > header { background: var(--metal) !important; }
 .navbar-brand { font-weight: 600; }
 

@@ -54,6 +54,7 @@ public sealed class PageTests : BrowserTest
         {
             await ChooseAsync(theme);
             await Expect(Page.Locator("html")).ToHaveAttributeAsync("data-bs-theme", theme);
+            await Expect(Page.Locator("#logo")).ToHaveCSSAsync("background-image", new Regex(theme == "dark" ? "/logo-dark\\.svg" : "^none$"));
             await Page.ReloadAsync();
             await ReadyAsync();
             await Expect(Page.Locator("html")).ToHaveAttributeAsync("data-bs-theme", theme);
