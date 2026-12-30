@@ -14,6 +14,7 @@ on:
       - Directory.Build.props
       - Directory.Packages.props
       - eng/build-website.sh
+      - eng/sitemap*.mjs
       - .github/workflows/website.yml
   pull_request:
     branches: [main]
@@ -48,9 +49,12 @@ jobs:
           dotnet-version: |
             10.0.x
             11.0.x
+      - run: node --test eng/sitemap.test.mjs
       - run: ./eng/build-website.sh
         env:
           SITE_URL: ${{ steps.pages.outputs.base_url }}
+          # Only a build that is published compares its pages with the ones online, to date them in the sitemap.
+          SITEMAP_DATES: ${{ github.ref == 'refs/heads/main' && 'true' || '' }}
       - run: dotnet build website/tests -c Release
       - run: pwsh website/tests/Suites/bin/Release/net10.0/playwright.ps1 install --with-deps chromium firefox webkit
       - name: Start the site
