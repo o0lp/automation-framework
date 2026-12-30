@@ -14,7 +14,8 @@ Items follow the [backlog standard](https://github.com/o0lp/o0lp-site/blob/main/
 - [ ] **Read other result files in Python (Languages).** Add the results of .NET, Unity and JUnit files to a report, as `TestResultFiles` does. Acceptance criteria: shared cases in `spec/` that both languages pass.
 - [ ] **Softly.Automation for TypeScript (Languages).** On npm as `@o0lp/softly-automation`. Built on 2026-12-30 in `typescript/`, for Vitest, Jest, Playwright and `node:test`. Acceptance criteria: the checks pass on Windows and Linux; Softly, Fetchly and Waitr are on npm and `typescript/unreleased.sh` is gone; `npm install @o0lp/softly-automation` works; the website has TypeScript in its guides.
 - [ ] **Phones, a template and other result files for TypeScript (Languages).** As the two items for Python above. Browsers need nothing, because Playwright is one of the test runners. Acceptance criteria: the same.
-- [ ] **Softly.Automation for Java (Languages).** Asked for by the owner on 2026-12-30. Acceptance criteria: it passes all of `spec/`, has its column in the table and its own workflow.
+- [ ] **Softly.Automation for Java (Languages).** On Maven Central as `com.o0lp:softly-automation`. Built on 2026-12-30 in `java/`, for JUnit and TestNG. Acceptance criteria: the checks pass on Java 17, 21 and 25 and on Windows; Softly, Fetchly and Waitr are on Maven Central and `java/unreleased.sh` is gone; a project gets it from there; the website has Java in its guides.
+- [ ] **Browsers, phones, a template and other result files for Java (Languages).** As the two items for Python above. Acceptance criteria: the same.
 
 ## Releases
 
@@ -33,4 +34,4 @@ Items follow the [backlog standard](https://github.com/o0lp/o0lp-site/blob/main/
 
 1. **Failures that are finished bug reports.** Publish Softly, Fetchly, and Waitr 1.2.0 first, because this version needs them.
 2. **Softly.Automation for Python,** after Softly, Fetchly and Waitr are on PyPI. Then its browsers, phones and template.
-3. **Softly.Automation for TypeScript,** after the other three are on npm. Then Java.
+3. **Softly.Automation for TypeScript,** after the other three are on npm. Then Java, after they are on Maven Central.

@@ -30,3 +30,6 @@ python/dist/
 node_modules/
 typescript/dist/
 test-results/
+
+# Java
+java/target/
