@@ -54,7 +54,7 @@ if [ "$MOBILE_PLATFORM" = ios ]; then
   ./server/node_modules/.bin/appium driver run xcuitest build-wda --sdk "$ios" > "$results/build-wda.log" 2>&1 \
     || { tail -n 100 "$results/build-wda.log"; exit 1; }
   # The first start of Safari on a new simulator is slow too.
-  xcrun simctl openurl "${MOBILE_DEVICE:-booted}" https://practice-automation.o0lp.com/
+  xcrun simctl openurl "${MOBILE_DEVICE:-booted}" https://testersplayground.com/
 fi
 
 # The option lets Appium download the ChromeDriver that fits the Chrome on the device.

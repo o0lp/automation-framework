@@ -139,7 +139,7 @@ In Visual Studio or Rider, search for the same package name in the NuGet window.
 
 ### Write a test
 
-Inherit `SoftlyTest`. This example calls the free API of [Practice Automation](https://practice-automation.o0lp.com/), so you can run it as it is:
+Inherit `SoftlyTest`. This example calls the free API of [Testers Playground](https://testersplayground.com/), so you can run it as it is:
 
 ```csharp
 using Fetchly;
@@ -152,7 +152,7 @@ public sealed class ProductTests : SoftlyTest
     [Test]
     public async Task ReadsAProduct()
     {
-        var request = new ServiceRequest { Route = "https://practice-automation.o0lp.com/api/products/1" };
+        var request = new ServiceRequest { Route = "https://testersplayground.com/api/products/1" };
         request.Headers["X-Sandbox-Id"] = "my-first-test"; // Your own copy of the shop's data
         using var response = await request.ExecuteAsync();
 
@@ -183,6 +183,14 @@ Run it with `dotnet test`. Each check is recorded and the test continues. At the
 - **No fixed delays.** [Waitr](https://github.com/o0lp/waitr) waits until a condition is met.
 - **Faster suites and honest reports.** [Split a suite](../docs/running-and-reporting.md) into parallel processes, retry failures, and see flaky tests by name. A crash or a missing result always counts as a failure.
 - **Room for your team.** [Put shared setup in your own base class](../docs/extending.md), or keep the one you have.
+
+## Practice on a site that is made for tests
+
+You need no app of your own to start. [Testers Playground](https://testersplayground.com/) is our free site for trying out tests, and the examples here use it. It needs no account and has:
+
+- [pages to test in a browser](https://testersplayground.com/), such as forms, tables, pop-ups, and things that show up late,
+- [an API](https://testersplayground.com/api-docs) with sign-in, files, slow answers, and errors on demand,
+- [a course](https://testersplayground.com/learn) that goes from the first test to a full suite.
 
 ## Common questions
 
