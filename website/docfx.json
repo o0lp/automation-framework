@@ -6,6 +6,7 @@
         {
           "src": "../src",
           "files": [
+            "Softly.Automation/*.csproj",
             "Softly.Automation.Execution/*.csproj",
             "Softly.Automation.MSTest/*.csproj",
             "Softly.Automation.NUnit/*.csproj",
@@ -87,6 +88,7 @@
     "fileMetadata": {
       "_description": {
         "../docs/getting-started.md": "Create a .NET QA automation test project with one command, or add Softly.Automation to NUnit, MSTest or xUnit. With C# examples.",
+        "../docs/bug-reports.md": "Failed .NET tests that are finished bug reports: steps, expected and actual results, requests, a curl command and the build. Paste them into Jira or GitHub.",
         "../docs/api-testing.md": "Build an API test project in C# from start to finish: a base class with fresh data for each test, a normal case, an error, and a clear report.",
         "../docs/parallel-tests.md": "Run .NET tests in parallel with NUnit, MSTest or xUnit, keep their data apart, and find the tests that fail at random because they share something.",
         "../docs/failed-tests.md": "Find out why an automated test failed: read the report, look at what the program showed, run one test, and compare with the build server.",

@@ -9,7 +9,7 @@ public sealed class DotNetTestRunnerTests
     [Test]
     public async Task RunsEveryTestOnceAcrossProcesses()
     {
-        var results = await RunAsync(name => !Named(name, "Crashes", "Hangs", "Fails", "FailsOnce"), processes: 3);
+        var results = await RunAsync(name => name.StartsWith(Suite, StringComparison.Ordinal) && !Named(name, "Crashes", "Hangs", "Fails", "FailsOnce"), processes: 3);
 
         Assert.Multiple(() =>
         {
@@ -43,6 +43,29 @@ public sealed class DotNetTestRunnerTests
             Assert.That((byName["Fails"].Outcome, byName["Fails"].Attempts), Is.EqualTo((TestOutcome.Failed, 3)));
             Assert.That((byName["FailsOnce"].Outcome, byName["FailsOnce"].Attempts), Is.EqualTo((TestOutcome.Flaky, 2)));
             Assert.That(byName["FailsOnce"].Message, Does.Contain("failed the first time"));
+        });
+    }
+
+    [Test]
+    public async Task TheReportShowsTheBugReportOfEachFailure()
+    {
+        var results = await RunAsync(name => Named(name, "Fails") || name.EndsWith("WithABugReport", StringComparison.Ordinal));
+
+        var markdown = ReportWriter.ToMarkdown(new("R", results));
+        var byName = results.ToDictionary(result => result.Name);
+        var failed = byName["FailsWithABugReport"].BugReport;
+        Assert.Multiple(() =>
+        {
+            Assert.That(failed, Does.StartWith("# SoftlySampleTests.FailsWithABugReport: the order is accepted (expected "));
+            Assert.That(failed, Does.Contain("2. Wait for order 42 to ship. This times out.\n"));
+            Assert.That(failed, Does.Contain("Last value: {\"status\":\"Packed\"}"));
+            Assert.That(failed, Does.Contain("curl 'https://shop.test/orders'"));
+            Assert.That(failed, Does.Contain("{\"error\":\"no stock\"}"));
+            Assert.That(failed, Does.Not.Contain("hidden-"));
+            Assert.That(byName["ThrowsWithABugReport"].BugReport, Does.Contain("InvalidOperationException : the cart is empty"));
+            Assert.That(byName["Fails"].BugReport, Is.Null);
+            Assert.That(markdown, Does.Contain("```markdown\n" + failed + "\n````"));
+            Assert.That(markdown, Does.Contain("# SampleTests: Fails: always fails\n"));
         });
     }
 

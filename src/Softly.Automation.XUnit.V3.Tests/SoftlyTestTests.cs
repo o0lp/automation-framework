@@ -1,5 +1,6 @@
 using Softly.Automation.XUnit.V3;
 using Softly.Exceptions;
+using Softly.Automation.TestCases;
 using Softly.Extensions;
 using Softly.Logging;
 using Xunit;
@@ -28,6 +29,13 @@ public sealed class SoftlyTestTests : TeamTests
         inner.RecordFailure();
 
         Assertions.Throws<SoftlyException>(inner.Dispose, outer, "disposal reports failures");
+    }
+
+    [Fact]
+    public async Task RequestsAndWaitsBecomeSteps()
+    {
+        await FailingScenario.SendAsync();
+        string.Join("\n", Logging.GetSteps()).IsEqualTo(string.Join("\n", FailingScenario.Steps));
     }
 
     [Fact]

@@ -4,22 +4,23 @@ Start at the top. Most failures are clear after the first two steps.
 
 ## 1. Read the report
 
-Softly reports every check that failed, not only the first one. Each has:
+The failure message is a [bug report](bug-reports.md) that you can also paste into a work item. It has every check that failed, not only the first one:
 
-- the number of the check. A gap means that the checks between them passed
-- what was expected, and what came instead
-- the `Location`, which is the line in your test
-- the message, or the code that was checked
+- the title: the test and its first failure
+- the steps: each request, each wait, and what you wrote with `Logging.Step`
+- for each failure, what was expected, what came instead, and the line in your test
+- the waits that failed, and the last requests with their answers
+- the build, commit, and system
 
 Several failures often have one cause. If the status of a response is wrong, look at that first.
 
-The stack trace ends in the cleanup of the base class, because the test fails once, at its end. Use the `Location` instead.
+The stack trace ends in the cleanup of the base class, because the test fails once, at its end. Use the line after "Checked at" instead.
 
 ## 2. Look at what the program showed
 
-- **An API test:** print the exchange, as in [the base class for API tests](api-testing.md#2-put-what-all-tests-need-in-one-base-class).
+- **An API test:** look at the last requests in the report. Repeat the last one with its `curl` command, after you put your own token back in.
 - **A browser test:** save [a screenshot of each failed test](browser-testing.md#screenshots-of-failed-tests).
-- **A wait that timed out:** [give it a description](https://waitr.o0lp.com/docs/clear-message), and show the last value.
+- **A wait that timed out:** [give it a description](https://waitr.o0lp.com/docs/clear-message), and wait for a value with `UntilValueAsync`, so that the report shows the last one.
 
 ## 3. Run only that test
 

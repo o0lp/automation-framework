@@ -6,7 +6,7 @@ For any coding agent that works in this repository. `CLAUDE.md` and `.github/cop
 
 A QA automation testing framework for .NET, published as NuGet packages named `Softly.Automation*`. It is built on Softly (soft assertions), Fetchly (HTTP), and Waitr (waits):
 
-- `src/Softly.Automation`: shared dependencies only, no code.
+- `src/Softly.Automation`: shared dependencies, and `TestRecorder`, which puts requests and waits into the log and the bug report of a test. `SoftlyTest` starts it.
 - `src/Softly.Automation.{MSTest,NUnit,XUnit,XUnit.V3}`: `SoftlyTest`, which inherits the matching Softly adapter, and the older name `Automation*Tests`, which inherits `SoftlyTest`. Use `SoftlyTest` in docs and new code. A class cannot be named `Softly`, because that is a namespace.
 - `src/Softly.Automation.{Selenium,Playwright}`: optional browser dependencies, no code.
 - `src/Softly.Automation.Appium`: optional dependencies for Android and iOS tests, no code. The `mobile.yml` workflow runs `eng/mobile-check.sh` on an emulator and a simulator. Appium's client can break with a new Selenium version, so look at that workflow after an update of either.
@@ -29,6 +29,7 @@ A QA automation testing framework for .NET, published as NuGet packages named `S
 ## Design rules
 
 - Keep `Softly.Automation.Execution` free of package dependencies and independent of any test framework.
+- A failure is a bug report that people paste without editing, so test what it says. `BugReports` in Execution repeats the marker lines of Softly, because it has no dependencies: keep them equal. See [docs/bug-reports.md](docs/bug-reports.md).
 - Do not wrap Softly, Fetchly, Waitr, Selenium, Playwright, or Appium. Consumers use those APIs directly, and own their browsers and devices.
 - A run must never look better than it was. A crash, a timeout, a missing result, or a missing measurement is a failure.
 - Fixes to Softly, Fetchly, or Waitr belong in their own repositories.

@@ -34,6 +34,12 @@ public sealed record TestCaseResult(string Suite, string Name, TestOutcome Outco
     /// <summary>More about the failure, such as a stack trace.</summary>
     public string? Details { get; init; }
 
+    /// <summary>
+    /// The bug report that the test wrote about its failure, in Markdown, or <see langword="null"/> when there is none.
+    /// Softly 1.2 writes one. For any other failure, <see cref="ReportWriter"/> makes a report from what is known.
+    /// </summary>
+    public string? BugReport { get; init; }
+
     /// <summary>Full paths of files that belong to the result, such as screenshots and logs.</summary>
     public IReadOnlyList<string> Attachments { get; init; } = [];
 

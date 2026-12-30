@@ -11,9 +11,61 @@ Softly.Automation is a QA automation testing framework for .NET. Use it to write
 **[Documentation](https://automation-framework.o0lp.com/)** · [Getting started](https://automation-framework.o0lp.com/docs/getting-started.html) · [API reference](https://automation-framework.o0lp.com/api/Softly.Automation.Execution.html) · [Changelog](https://automation-framework.o0lp.com/changelog.html)
 
 - **One base class.** Inherit `SoftlyTest` and every Softly assertion in the test is recorded, so a test reports all of its failures and not only the first.
+- **A failed test is a finished bug report.** Copy it from the pipeline into Jira, Azure Boards, or GitHub. It has the steps, the expected and actual results, the last requests with a `curl` command, and the build, with secrets masked. [See one](#a-failed-test-is-a-finished-bug-report).
 - **API, browser, and mobile checks together.** Fetchly and Waitr are ready to use, with optional Selenium, Playwright, and Appium packages.
 - **Reports you can trust.** `Softly.Automation.Execution` splits and retries a suite, lists flaky tests instead of hiding them, and treats a crash, a timeout, or a missing result as a failure.
 - **Your runner, your browser, your device.** Works with MSTest, NUnit, xUnit v2, and xUnit v3, and does not wrap the libraries that you already know.
+
+## A failed test is a finished bug report
+
+This is the output of a failed test. Copy it from the log and paste it into a work item. There is nothing to edit:
+
+````markdown
+# OrderTests.AcceptsAnOrder: the order is accepted (expected Created, but was InternalServerError)
+
+- **Test:** `Shop.Tests.OrderTests.AcceptsAnOrder`
+- **Failed:** 2026-12-30 14:03:11 UTC
+
+## Steps to reproduce
+
+1. Wait for the shop to start. This succeeds.
+2. Send `POST https://shop.test/orders`. The answer is 500 Internal Server Error.
+3. To do all of this automatically, run the test: `dotnet test --filter "FullyQualifiedName=Shop.Tests.OrderTests.AcceptsAnOrder"`
+
+## Expected result
+
+the order is accepted: `Created`
+
+## Actual result
+
+the order is accepted: `InternalServerError`
+
+Checked at [`tests/OrderTests.cs:21`](https://github.com/acme/shop/blob/0123456/tests/OrderTests.cs#L21).
+
+## Last request and its response
+
+```text
+> POST https://shop.test/orders
+> Authorization: [REDACTED]
+> Content-Type: application/json; charset=utf-8
+
+{"item":"chair","password":"***"}
+
+< 500 Internal Server Error, after 84 ms
+< Content-Type: application/json; charset=utf-8
+
+{"error":"no stock"}
+```
+
+## Environment
+
+- **Build:** https://github.com/acme/shop/actions/runs/42 (GitHub Actions)
+- **Commit:** 0123456
+- **System:** Ubuntu 24.04.5 LTS, X64
+- **Runtime:** .NET 10.0.16
+````
+
+You get this by inheriting `SoftlyTest`, without any code. [How it works](https://automation-framework.o0lp.com/docs/bug-reports.html)
 
 > **Support Softly.Automation.** Softly.Automation is free and MIT licensed. If it helps your team, please consider [sponsoring on GitHub](https://github.com/sponsors/o0lp) or [buying me a coffee](https://buymeacoffee.com/greggismonb). Your support helps fund maintenance and improvements.
 
@@ -21,7 +73,7 @@ Softly.Automation is a QA automation testing framework for .NET. Use it to write
 
 | Package | Purpose |
 |---|---|
-| `Softly.Automation` | Shared, framework-independent dependencies. |
+| `Softly.Automation` | Shared dependencies, and the recorder that puts requests and waits into a bug report. |
 | `Softly.Automation.Execution` | Runs desktop programs and test suites, checks measured budgets, finds what has no test, and writes merged reports. |
 | `Softly.Automation.MSTest` | MSTest base class `SoftlyTest`. |
 | `Softly.Automation.NUnit` | NUnit base class `SoftlyTest`. |

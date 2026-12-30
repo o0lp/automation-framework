@@ -62,6 +62,7 @@ public static partial class TestResultFiles
             var suite = Text(method, "className");
             var error = element.Element(ns + "Output")?.Element(ns + "ErrorInfo");
             var folder = Path.Combine(attachmentRoot, Text(element, "relativeResultsDirectory"));
+            var message = error?.Element(ns + "Message")?.Value;
             return new(suite, WithoutPrefix(name, suite), Text(element, "outcome") switch
             {
                 "Passed" => TestOutcome.Passed,
@@ -71,8 +72,9 @@ public static partial class TestResultFiles
             {
                 Id = method is null ? null : $"{suite}.{Text(method, "name")}",
                 Duration = TimeSpan.TryParse(Text(element, "duration"), CultureInfo.InvariantCulture, out var time) ? time : default,
-                Message = error?.Element(ns + "Message")?.Value,
+                Message = message,
                 Details = error?.Element(ns + "StackTrace")?.Value,
+                BugReport = Text(element, "outcome") == "Passed" ? null : BugReports.Find(message) ?? BugReports.Find(element.Element(ns + "Output")?.Value),
                 Attachments = [.. element.Descendants(ns + "ResultFile").Select(file => Path.GetFullPath(Path.Combine(folder, Text(file, "path"))))],
             };
         }
@@ -104,6 +106,7 @@ public static partial class TestResultFiles
                     : default,
                 Message = problem?.Element("message")?.Value.Trim(),
                 Details = problem?.Element("stack-trace")?.Value.Trim(),
+                BugReport = Text(element, "result") == "Passed" ? null : BugReports.Find(problem?.Element("message")?.Value) ?? BugReports.Find(element.Element("output")?.Value),
                 Attachments = [.. element.Descendants("filePath").Select(file => Path.GetFullPath(file.Value.Trim(), folder))],
             };
         }).ToList();

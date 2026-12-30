@@ -5,7 +5,7 @@ title: QA automation testing framework
 
 <section class="hero" data-testid="hero">
 <h1>A QA automation testing framework for .NET</h1>
-<p>Write API, browser, mobile, and end-to-end tests in C#. When a test finds three problems, it reports all three, not only the first.</p>
+<p>Write API, browser, mobile, and end-to-end tests in C#. When a test fails, it writes the bug report for you, with every problem it found.</p>
 <p class="actions"><a class="go" href="#install" data-testid="get-started-link">Install and use</a> <a href="../docs/getting-started.md" data-testid="guide-link">Read the guide</a> <a href="https://github.com/o0lp/automation-framework" data-testid="github-link">See it on GitHub</a></p>
 <svg viewBox="0 0 900 400" role="img" aria-label="Eighteen example tests run in three processes and end in one report: sixteen passed, one failed, and one was flaky">
 <path d="M590 96h26q24 0 24 24v176q0 24-24 24h-26M590 208h60" class="pipe"/><path d="M640 208h40" class="pipe"/>
@@ -52,6 +52,61 @@ title: QA automation testing framework
 </div>
 <!-- demo:end -->
 </section>
+
+## A failed test is a finished bug report
+
+Copy the output of your pipeline and paste it into Jira, Azure Boards, or a GitHub issue. There is nothing to edit:
+
+````markdown
+# OrderTests.AcceptsAnOrder: the order is accepted (expected Created, but was InternalServerError)
+
+- **Test:** `Shop.Tests.OrderTests.AcceptsAnOrder`
+- **Failed:** 2026-12-30 14:03:11 UTC
+
+## Steps to reproduce
+
+1. Wait for the shop to start. This succeeds.
+2. Send `POST https://shop.test/orders`. The answer is 500 Internal Server Error.
+3. To do all of this automatically, run the test: `dotnet test --filter "FullyQualifiedName=Shop.Tests.OrderTests.AcceptsAnOrder"`
+
+## Expected result
+
+the order is accepted: `Created`
+
+## Actual result
+
+the order is accepted: `InternalServerError`
+
+Checked at [`tests/OrderTests.cs:21`](https://github.com/acme/shop/blob/0123456/tests/OrderTests.cs#L21).
+
+## Last request and its response
+
+```text
+> POST https://shop.test/orders
+> Authorization: [REDACTED]
+> Content-Type: application/json; charset=utf-8
+
+{"item":"chair","password":"***"}
+
+< 500 Internal Server Error, after 84 ms
+< Content-Type: application/json; charset=utf-8
+
+{"error":"no stock"}
+```
+
+## Environment
+
+- **Build:** https://github.com/acme/shop/actions/runs/42 (GitHub Actions)
+- **Commit:** 0123456
+- **System:** Ubuntu 24.04.5 LTS, X64
+- **Runtime:** .NET 10.0.16
+````
+
+- **Somebody else can repeat it.** The steps, the request that failed, and the command that runs the test are in it.
+- **It says where and when.** The build, branch, commit, and system come from your pipeline.
+- **Secrets stay out.** Tokens, passwords, and cookies are masked.
+
+You get this by inheriting `SoftlyTest`, without any code. [How bug reports work](../docs/bug-reports.md)
 
 <h2 id="install">Install and use Softly.Automation</h2>
 
@@ -121,6 +176,7 @@ Run it with `dotnet test`. Each check is recorded and the test continues. At the
 
 ## What you get
 
+- **Bug reports you can paste.** [A failed test](../docs/bug-reports.md) has the steps, the requests, and the environment in its message.
 - **Every failure from one run.** Soft assertions come from [Softly](https://github.com/o0lp/Softly). Inherit `SoftlyTest` and use your usual test attributes.
 - **API and browser checks in one test.** Send requests with [Fetchly](https://github.com/o0lp/fetchly), and use [Playwright or Selenium](../docs/browser-testing.md) directly, without a wrapper.
 - **Phones too.** [Test Android and iOS apps](../docs/mobile-testing.md) with Appium, and websites on phone screens.

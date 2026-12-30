@@ -6,6 +6,7 @@ Test runner and reporting tools for QA automation in .NET. Use it from a small c
 - **Retry failures and list flaky tests**, instead of hiding them.
 - **Run desktop programs** with a time limit, and check their measurements against performance budgets.
 - **Find what has no test.** Tests note the pages, controls, or addresses that they used, and a gap fails the run.
+- **Paste failures into your bug tracker.** Each failure in the report is a finished bug report in a block of its own, with a copy button on GitHub.
 - **Write one report** in Markdown and JUnit XML from TRX files, NUnit XML files, and your own results.
 
 A crash, a timeout, or a missing result always counts as a failure. It works with NUnit, MSTest, and xUnit test projects that run on VSTest, needs .NET 8 or later, and has no dependencies.
@@ -40,6 +41,7 @@ The [guide](https://automation-framework.o0lp.com/docs/running-and-reporting.htm
 ## More
 
 - [Getting started](https://automation-framework.o0lp.com/docs/getting-started.html)
+- [Bug reports from failed tests](https://automation-framework.o0lp.com/docs/bug-reports.html)
 - [Shared setup for a team](https://automation-framework.o0lp.com/docs/extending.html)
 - [Browser testing with Playwright or Selenium](https://automation-framework.o0lp.com/docs/browser-testing.html)
 - [Mobile testing for Android and iOS](https://automation-framework.o0lp.com/docs/mobile-testing.html)
