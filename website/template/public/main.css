@@ -39,6 +39,7 @@ body[data-layout="landing"] article > ul > li { border-top: 3px solid var(--bs-b
 body[data-layout="landing"] article > ul > li > strong { display: block; font-size: 1.2rem; font-weight: 600; margin-bottom: .2rem; }
 .hero { background: var(--metal); box-shadow: 0 0 0 100vmax var(--metal); clip-path: inset(0 -100vmax); padding: 1rem 0 3rem; margin-bottom: 1rem; }
 .hero h1 { font-size: clamp(2.3rem, 5.6vw, 4rem); line-height: 1.04; max-width: 15ch; margin: 0 0 1.2rem; }
+.word { white-space: nowrap; }
 .hero p { font-size: 1.2rem; max-width: 40rem; }
 .hero .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.8rem; margin: 1.6rem 0 2.4rem; }
 .hero .actions a { color: inherit; font-weight: 500; }

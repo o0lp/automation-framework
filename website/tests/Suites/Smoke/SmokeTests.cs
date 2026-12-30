@@ -50,7 +50,7 @@ public sealed class SmokeTests : BrowserTest
         await OpenAsync("/index.html");
         await Get("guide-link").ClickAsync();
         await ReadyAsync();
-        await Expect(Get("page-title")).ToHaveTextAsync("Getting started with .NET test automation");
+        await Expect(Get("page-title")).ToHaveTextAsync("Getting started with test automation in C#, Python and TypeScript");
         await Expect(Page.Locator("article pre").First).ToContainTextAsync("dotnet new install Softly.Automation.Templates");
     }
 }

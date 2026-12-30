@@ -1,8 +1,10 @@
 # How to test an API from start to finish
 
-This guide builds a small API test project: a base class with the address and the data of each test, a test of the normal case, and a test of an error. The examples use the free API of [Testers Playground](https://testersplayground.com/api-docs), so you can run them as they are.
+This guide builds a small API test project: one place for the address and the data of each test, a test of the normal case, and a test of an error. The examples use the free API of [Testers Playground](https://testersplayground.com/api-docs), so you can run them as they are.
 
 ## 1. Make the project
+
+<!-- only:csharp -->
 
 ```shell
 dotnet new install Softly.Automation.Templates
@@ -11,9 +13,29 @@ dotnet new softly-tests -n Shop.Tests --runner nunit --browser none
 
 If you have a test project already, [add the package to it](getting-started.md#an-existing-test-project).
 
-## 2. Put what all tests need in one base class
+<!-- end -->
 
-- The address comes from the environment variable `BASE_URL`, so that the same tests can check your test server and the live site.
+<!-- only:python -->
+
+```shell
+pip install softly-automation
+```
+
+<!-- end -->
+
+<!-- only:typescript -->
+
+```shell
+npm install --save-dev @o0lp/softly-automation vitest typescript @types/node
+```
+
+Add the package to `vitest.config.ts`, as in [Getting started](getting-started.md).
+
+<!-- end -->
+
+## 2. Put what all tests need in one place
+
+- The address comes from the environment variable `BASE_URL`, so that the same tests can check your test server and the live site. In TypeScript it is `API_URL`, because Vitest uses `BASE_URL` for something else.
 - Each test gets its own data. The practice API keeps the data of each `X-Sandbox-Id` apart. With your own API, make a new user or a new order in each test.
 - When a check fails, the [bug report](bug-reports.md) has the last requests and their answers, and a `curl` command. Tokens in it are hidden. No code is needed for that.
 
@@ -49,9 +71,41 @@ public abstract class ShopApiTests : SoftlyTest
 }
 ```
 
+```python
+# tests/conftest.py
+import os
+import uuid
+
+import fetchly
+import pytest
+
+
+@pytest.fixture
+def shop():
+    return fetchly.Client(
+        os.environ.get("BASE_URL", "https://testersplayground.com/api/"),
+        headers={"X-Sandbox-Id": f"test-{uuid.uuid4().hex}"},
+        timeout=20,
+    )
+```
+
+```typescript
+// tests/shop.ts
+import { randomUUID } from "node:crypto";
+import { Client } from "@o0lp/fetchly";
+
+/** Call it once in each test, so that each has its own data. */
+export function openShop(): Client {
+    return new Client(process.env.API_URL ?? "https://testersplayground.com/api/", {
+        headers: { "X-Sandbox-Id": `test-${randomUUID()}` },
+        timeout: 20_000,
+    });
+}
+```
+
 ## 3. Test the normal case
 
-`EnsureSuccess` is for a step that only prepares the test: without it, the rest makes no sense. Everything that the test is about is a check, and one failed check doesn't hide the next.
+`EnsureSuccess` (`ensure_success` in Python, `ensureSuccess` in TypeScript) is for a step that only prepares the test: without it, the rest makes no sense. Everything that the test is about is a check, and one failed check doesn't hide the next.
 
 ```csharp
 using Fetchly.Extensions;
@@ -79,6 +133,45 @@ public sealed class CartTests : ShopApiTests
 }
 ```
 
+```python
+# tests/test_cart.py
+from softly import verify
+
+
+def test_keeps_what_was_added(shop):
+    shop.post("cart/items", json={"productId": 1, "quantity": 2}).ensure_success()
+
+    response = shop.get("cart")
+
+    verify(response).is_ok()
+    items = response.json()["items"]
+    verify(items, "items in the cart").has_count(1)
+    verify(items, "two of each").all_satisfy(lambda item: item["quantity"] == 2)
+```
+
+```typescript
+// tests/cart.test.ts
+import { verify } from "@o0lp/softly";
+import { test } from "vitest";
+import { openShop } from "./shop.js";
+
+interface Cart {
+    items: { productId: number; quantity: number }[];
+}
+
+test("keeps what was added", async () => {
+    const shop = openShop();
+    (await shop.post("cart/items", { json: { productId: 1, quantity: 2 } })).ensureSuccess();
+
+    const response = await shop.get("cart");
+
+    verify(response).isOk();
+    const { items } = response.json<Cart>();
+    verify(items, "items in the cart").hasCount(1);
+    verify(items, "two of each").allSatisfy((item) => item.quantity === 2);
+});
+```
+
 ## 4. Test an error
 
 An error is an answer like any other. Check its status, and that nothing changed.
@@ -101,12 +194,63 @@ public sealed class CartErrorTests : ShopApiTests
 }
 ```
 
+```python
+# tests/test_cart_errors.py
+from softly import verify
+
+
+def test_refuses_a_product_that_does_not_exist(shop):
+    refused = shop.post("cart/items", json={"productId": 999999})
+    verify(refused).is_not_found()
+
+    cart = shop.get("cart")
+    verify(cart.text, "cart after the error").does_not_contain_text("999999")
+```
+
+```typescript
+// tests/cart-errors.test.ts
+import { verify } from "@o0lp/softly";
+import { test } from "vitest";
+import { openShop } from "./shop.js";
+
+test("refuses a product that does not exist", async () => {
+    const shop = openShop();
+    const refused = await shop.post("cart/items", { json: { productId: 999999 } });
+    verify(refused).isNotFound();
+
+    const cart = await shop.get("cart");
+    verify(cart.text, "cart after the error").doesNotContainText("999999");
+});
+```
+
 ## 5. Run it
+
+<!-- only:csharp -->
 
 ```shell
 dotnet test
 BASE_URL=https://test.example.com/api/ dotnet test
 ```
+
+<!-- end -->
+
+<!-- only:python -->
+
+```shell
+pytest
+BASE_URL=https://test.example.com/api/ pytest
+```
+
+<!-- end -->
+
+<!-- only:typescript -->
+
+```shell
+npx vitest run
+API_URL=https://test.example.com/api/ npx vitest run
+```
+
+<!-- end -->
 
 ## Next steps
 

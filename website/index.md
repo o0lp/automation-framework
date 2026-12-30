@@ -4,8 +4,8 @@ title: QA automation testing framework
 ---
 
 <section class="hero" data-testid="hero">
-<h1>A QA automation testing framework for .NET</h1>
-<p>Write API, browser, mobile, and end-to-end tests in C#. When a test fails, it writes the bug report for you, with every problem it found.</p>
+<h1>A QA automation testing framework for C#, Python and <span class="word">TypeScript</span></h1>
+<p>Write API, browser, mobile, and end-to-end tests in the test framework that you have. When a test fails, it writes the bug report for you, with every problem it found.</p>
 <p class="actions"><a class="go" href="#install" data-testid="get-started-link">Install and use</a> <a href="../docs/getting-started.md" data-testid="guide-link">Read the guide</a> <a href="https://github.com/o0lp/automation-framework" data-testid="github-link">See it on GitHub</a> <button type="button" data-tour data-testid="tour-start">Take the tour</button></p>
 <svg viewBox="0 0 900 400" role="img" aria-label="Eighteen example tests run in three processes and end in one report: sixteen passed, one failed, and one was flaky">
 <path d="M590 96h26q24 0 24 24v176q0 24-24 24h-26M590 208h60" class="pipe"/><path d="M640 208h40" class="pipe"/>
@@ -106,9 +106,13 @@ Checked at [`tests/OrderTests.cs:21`](https://github.com/acme/shop/blob/0123456/
 - **It says where and when.** The build, branch, commit, and system come from your pipeline.
 - **Secrets stay out.** Tokens, passwords, and cookies are masked.
 
-You get this by inheriting `SoftlyTest`, without any code. [How bug reports work](../docs/bug-reports.md)
+You get this without a line of code, in every language. [How bug reports work](../docs/bug-reports.md)
 
 <h2 id="install">Install and use Softly.Automation</h2>
+
+<div data-languages></div>
+
+<!-- only:csharp -->
 
 You need the [.NET SDK](https://dotnet.microsoft.com/download), version 8 or later.
 
@@ -137,9 +141,35 @@ With MSTest, run `dotnet add package MSTest` first. An older MSTest finds no tes
 
 In Visual Studio or Rider, search for the same package name in the NuGet window.
 
+<!-- end -->
+
+<!-- only:python -->
+
+You need [Python](https://www.python.org/downloads/), version 3.11 or later:
+
+```shell
+pip install softly-automation
+```
+
+pytest finds the package by itself, so there is nothing to set up.
+
+<!-- end -->
+
+<!-- only:typescript -->
+
+You need [Node.js](https://nodejs.org), version 22.21, 24.5 or later. For example, with Vitest:
+
+```shell
+npm install --save-dev @o0lp/softly-automation vitest typescript @types/node
+```
+
+Then add `setupFiles: ["@o0lp/softly-automation/vitest"]` to `test` in `vitest.config.ts`. [Getting started](../docs/getting-started.md) has the line for Jest, Playwright and `node:test`.
+
+<!-- end -->
+
 ### Write a test
 
-Inherit `SoftlyTest`. This example calls the free API of [Testers Playground](https://testersplayground.com/), so you can run it as it is:
+This example calls the free API of [Testers Playground](https://testersplayground.com/), so you can run it as it is:
 
 ```csharp
 using Fetchly;
@@ -163,7 +193,46 @@ public sealed class ProductTests : SoftlyTest
 }
 ```
 
-Run it with `dotnet test`. Each check is recorded and the test continues. At the end, the test fails with every check that failed.
+```python
+# tests/test_products.py
+import fetchly
+from softly import verify
+
+# The header gives you your own copy of the shop's data.
+shop = fetchly.Client("https://testersplayground.com/api/", headers={"X-Sandbox-Id": "my-first-test"})
+
+
+def test_reads_a_product():
+    response = shop.get("products/1")
+
+    verify(response).is_ok()
+    verify(response.text).contains_text("price")
+    verify(response.text).contains_text("stock")
+```
+
+```typescript
+// tests/products.test.ts
+import { Client } from "@o0lp/fetchly";
+import { verify } from "@o0lp/softly";
+import { test } from "vitest";
+
+// The header gives you your own copy of the shop's data.
+const shop = new Client("https://testersplayground.com/api/", {
+    headers: { "X-Sandbox-Id": "my-first-test" },
+});
+
+test("reads a product", async () => {
+    const response = await shop.get("products/1");
+
+    verify(response).isOk();
+    verify(response.text).containsText("price");
+    verify(response.text).containsText("stock");
+});
+```
+
+Run it with `dotnet test`, `pytest` or `npx vitest run`. Each check is recorded and the test continues. At the end, the test fails with every check that failed.
+
+<!-- only:csharp -->
 
 ### Add more when you need it
 
@@ -174,15 +243,17 @@ Run it with `dotnet test`. Each check is recorded and the test continues. At the
 | `Softly.Automation.Appium` | [Tests of Android and iOS apps](../docs/mobile-testing.md), and waits for them |
 | `Softly.Automation.Execution` | [Parallel runs, retries, and one report](../docs/running-and-reporting.md), from a small console project |
 
+<!-- end -->
+
 ## What you get
 
 - **Bug reports you can paste.** [A failed test](../docs/bug-reports.md) has the steps, the requests, and the environment in its message.
-- **Every failure from one run.** Soft assertions come from [Softly](https://github.com/o0lp/Softly). Inherit `SoftlyTest` and use your usual test attributes.
+- **Every failure from one run.** Soft assertions come from [Softly](https://github.com/o0lp/Softly). Your tests keep the form that your test framework gives them.
 - **API and browser checks in one test.** Send requests with [Fetchly](https://github.com/o0lp/fetchly), and use [Playwright or Selenium](../docs/browser-testing.md) directly, without a wrapper.
 - **Phones too.** [Test Android and iOS apps](../docs/mobile-testing.md) with Appium, and websites on phone screens.
 - **No fixed delays.** [Waitr](https://github.com/o0lp/waitr) waits until a condition is met.
-- **Faster suites and honest reports.** [Split a suite](../docs/running-and-reporting.md) into parallel processes, retry failures, and see flaky tests by name. A crash or a missing result always counts as a failure.
-- **Room for your team.** [Put shared setup in your own base class](../docs/extending.md), or keep the one you have.
+- **Honest reports.** [Run your suites with one command](../docs/running-and-reporting.md), retry failures, and see flaky tests by name. A crash or a missing result always counts as a failure.
+- **The same in every language.** C#, Python and TypeScript have the same rules and the same report, so a team can mix them.
 
 ## Practice on a site that is made for tests
 
@@ -196,19 +267,19 @@ You need no app of your own to start. [Testers Playground](https://testersplaygr
 
 ### Which test frameworks does it work with?
 
-NUnit, MSTest, xUnit v2, and xUnit v3. The base class has the same name in all of them.
+In C#: NUnit, MSTest, xUnit v2, and xUnit v3. In Python: pytest. In TypeScript and JavaScript: Vitest, Jest, Playwright, and `node:test`.
 
 ### Can I add it to tests that I already have?
 
-Yes. Add the package for your test framework and change the base class of one test class at a time. Your other tests keep working as before.
+Yes. In C#, add the package for your test framework and change the base class of one test class at a time. In Python and TypeScript, install the package and use `verify` where you want it. Your other tests keep working as before.
 
 ### Can it test mobile apps?
 
-Yes, Android and iOS apps, and websites in the browser of a phone. This uses Appium, so you need its free server and a device, an emulator, or a simulator. iOS also needs a Mac. [Mobile testing](../docs/mobile-testing.md) shows how to set it up.
+Yes, Android and iOS apps, and websites in the browser of a phone. This uses Appium, so you need its free server and a device, an emulator, or a simulator. iOS also needs a Mac. [Mobile testing](../docs/mobile-testing.md) shows how to set it up in C#. Python and TypeScript have no example for phones yet.
 
-### Which versions of .NET are supported?
+### Which versions are supported?
 
-The packages target .NET 8, 9, 10, and 11, and .NET Standard 2.0 and 2.1. `Softly.Automation.Execution` needs .NET 8 or later.
+Python 3.11 or later, and Node.js 22.21, 24.5 or later. The C# packages target .NET 8, 9, 10, and 11, and .NET Standard 2.0 and 2.1. `Softly.Automation.Execution` needs .NET 8 or later.
 
 ### What does it cost?
 

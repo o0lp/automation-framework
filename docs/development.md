@@ -45,6 +45,12 @@ eng/build-website.sh
 
 Open it with any local web server, for example `python3 -m http.server --directory website/_site`. The build fails on a broken link.
 
+The Python and TypeScript examples of the guides that start with the name of their file are run with the released packages, on Linux or a Mac:
+
+```shell
+node eng/guide-examples.mjs
+```
+
 `website/tests` holds smoke and regression suites for the site, built with the packages in `src`. They open every page, use every control, and check accessibility, small screens, links, and what search engines read. With the site from the command above on port 8080:
 
 ```shell
