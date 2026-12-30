@@ -96,6 +96,8 @@ var report = new TestReport("Shop checks", [.. results, .. CoverageItem.ToTestRe
 
 `ReportWriter.Write` creates `summary.md`, `junit.xml`, and an `attachments` folder. `TestReport.ExitCode` is 1 when something failed and also when no test ran at all.
 
+Each failed or flaky result in `summary.md` is a bug report in a block of its own, which GitHub shows with a copy button. If the test wrote a [bug report](bug-reports.md), it is that one. Otherwise the report has the message, the stack trace, the pipeline, and the names of the attachments. Only a report from Softly has its secrets masked. `TestCaseResult.BugReport` holds the report of the test, and you can set your own for a result that you make yourself. This needs version 0.8.0 or later.
+
 `TestResultFiles` reads TRX files and NUnit 3 XML files, including the Unity Test Framework's `-testResults` output. A run that failed outside a test, such as in a one-time teardown or an xUnit fixture cleanup, adds a failure of its own.
 
 [Set up a test pipeline from scratch](test-pipeline.md) goes through a complete pipeline step by step. In short: on GitHub Actions, run the console project from [One command for everything](#one-command-for-everything), show the summary on the job page, and keep the report and its attachments. This example assumes that the project is in `tests/Checks`:

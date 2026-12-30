@@ -9,7 +9,7 @@ CI checks formatting, builds and tests on Linux, Windows, and macOS, packs the p
 Pack them into a folder, with a version that does not exist yet and is higher than the published one:
 
 ```shell
-dotnet pack Softly.Automation.slnx -c Release -p:Version=0.7.0-local.1 -o artifacts
+dotnet pack Softly.Automation.slnx -c Release -p:Version=0.8.0-local.1 -o artifacts
 ```
 
 In the other repository, add that folder as a package source next to nuget.org and reference the version. A `nuget.config` like the one in [`eng/package-check`](https://github.com/o0lp/automation-framework/blob/main/eng/package-check/nuget.config) does this and makes sure that `Softly.Automation*` packages only come from the folder. Raise the number each time you pack: NuGet caches packages by version and does not notice that a file changed.
@@ -17,20 +17,20 @@ In the other repository, add that folder as a package source next to nuget.org a
 To check the packages themselves:
 
 ```shell
-dotnet test eng/package-check -p:SoftlyAutomationVersion=0.7.0-local.1
+dotnet test eng/package-check -p:SoftlyAutomationVersion=0.8.0-local.1
 ```
 
 To check the template, which needs Chrome and PowerShell:
 
 ```shell
-eng/template-check.sh artifacts 0.7.0-local.1
+eng/template-check.sh artifacts 0.8.0-local.1
 ```
 
 To run the mobile tests, start an Android emulator or an iOS simulator. The script installs Appium in a temporary folder:
 
 ```shell
-eng/mobile-check.sh artifacts 0.7.0-local.1 android
-MOBILE_DEVICE=<ID of the simulator> eng/mobile-check.sh artifacts 0.7.0-local.1 ios
+eng/mobile-check.sh artifacts 0.8.0-local.1 android
+MOBILE_DEVICE=<ID of the simulator> eng/mobile-check.sh artifacts 0.8.0-local.1 ios
 ```
 
 CI also attaches the packed files to each run as the `packages` artifact, with the version from `Directory.Build.props`.

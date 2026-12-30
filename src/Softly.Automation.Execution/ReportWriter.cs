@@ -148,13 +148,10 @@ public static partial class ReportWriter
                 text.Append(CultureInfo.InvariantCulture, $"Ran {result.Attempts} times.\n\n");
             }
 
-            var body = string.Join("\n\n", new[] { result.Message, result.Details }.Where(part => !string.IsNullOrWhiteSpace(part)));
-            if (body.Length > 0)
-            {
-                // The fence must be longer than any run of backticks in the text.
-                var fence = new string('`', Math.Max(3, Backticks().Matches(body).Select(match => match.Length + 1).DefaultIfEmpty().Max()));
-                text.Append(fence).Append("text\n").Append(Clean(body).TrimEnd()).Append('\n').Append(fence).Append('\n');
-            }
+            // A page that shows Markdown, such as the job summary of GitHub, puts a copy button on this block.
+            var body = Clean(BugReports.For(result));
+            var fence = Fence(body);
+            text.Append(fence).Append("markdown\n").Append(body).Append('\n').Append(fence).Append('\n');
 
             AppendLinks(text, result, "\n");
             text.Append(result.Attachments.Count > 0 ? "\n" : "");
@@ -190,12 +187,15 @@ public static partial class ReportWriter
         }
     }
 
+    /// <summary>A fence must be longer than any run of backticks in the text.</summary>
+    internal static string Fence(string text) => new('`', Math.Max(3, Backticks().Matches(text).Select(match => match.Length + 1).DefaultIfEmpty().Max()));
+
     private static string Seconds(double value) => value.ToString("0.###", CultureInfo.InvariantCulture);
 
     internal static string Cell(string value) => MarkdownSpecial().Replace(LineBreaks().Replace(Clean(value).Trim(), " "), @"\$0");
 
     /// <summary>Removes characters that XML cannot hold, such as the escape codes in coloured console output.</summary>
-    private static string Clean(string value)
+    internal static string Clean(string value)
     {
         value = AnsiCodes().Replace(value, "");
         var text = new StringBuilder(value.Length);

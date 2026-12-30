@@ -39,11 +39,16 @@ public sealed class OrderTests : SoftlyTest
 
 If both checks fail, the test reports both. Replace the example URL with one of your own.
 
+## Paste the failure into a bug report
+
+The message of a failed test is a finished bug report: a title, the steps, the expected and actual results, the last requests with a `curl` command, and the build. Copy it from the output of your pipeline into Jira, Azure Boards, or a GitHub issue. There is nothing to edit, and tokens and passwords are masked. [See an example](https://automation-framework.o0lp.com/docs/bug-reports.html).
+
 To test in a browser as well, add `Softly.Automation.Playwright` or `Softly.Automation.Selenium`. To test Android and iOS apps, add `Softly.Automation.Appium`.
 
 ## More
 
 - [Getting started](https://automation-framework.o0lp.com/docs/getting-started.html)
+- [Bug reports from failed tests](https://automation-framework.o0lp.com/docs/bug-reports.html)
 - [Shared setup for a team](https://automation-framework.o0lp.com/docs/extending.html)
 - [Browser testing with Playwright or Selenium](https://automation-framework.o0lp.com/docs/browser-testing.html)
 - [Mobile testing for Android and iOS](https://automation-framework.o0lp.com/docs/mobile-testing.html)

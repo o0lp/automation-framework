@@ -85,6 +85,22 @@ public sealed class RefundTests : ExistingTests
 }
 ```
 
+To have requests and waits in the [bug report](bug-reports.md) of a failed test too, start the recorder of `Softly.Automation` and stop it before the cleanup:
+
+```csharp
+private IDisposable? _recording;
+
+[SetUp]
+public void StartSoftly() => _recording = TestRecorder.Start(SoftlyNUnitLifecycle.Initialize());
+
+[TearDown]
+public void FinishSoftly()
+{
+    _recording?.Dispose();
+    SoftlyNUnitLifecycle.Cleanup();
+}
+```
+
 With MSTest, call `SoftlyMSTestLifecycle.Initialize(TestContext)` and `SoftlyMSTestLifecycle.Cleanup(TestContext)` in the same way. With xUnit, start a scope yourself, as in [Softly's adapter guide](https://github.com/o0lp/Softly/blob/main/docs/framework-adapters.md#other-frameworks).
 
 Without the cleanup call, a failed assertion does not fail the test. Set the environment variable `SOFTLY_REQUIRE_SCOPE=true` in your test run to catch a test class that has no setup at all.

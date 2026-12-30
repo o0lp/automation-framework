@@ -2,6 +2,8 @@
   href: getting-started.md
 - name: Extending the base class
   href: extending.md
+- name: Bug reports
+  href: bug-reports.md
 - name: Browser testing
   href: browser-testing.md
 - name: Mobile testing

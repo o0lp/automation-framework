@@ -73,6 +73,89 @@ public sealed class ReportTests
     }
 
     [Test]
+    public void AFailureWithoutABugReportGetsOne()
+    {
+        var report = BugReports.For(new("Shop.CartTests", "Adds(1)", TestOutcome.Flaky)
+        {
+            Id = "Shop.CartTests.Adds",
+            Message = "Expected 2\r\nbut was 3",
+            Details = "at Adds",
+            Duration = TimeSpan.FromSeconds(1.25),
+            Attachments = ["/tmp/a b.png"],
+        });
+        var empty = BugReports.For(new("Speed", new string('x', 200), TestOutcome.Failed));
+
+        Assert.Multiple(() =>
+        {
+            Assert.That(report, Does.StartWith("# CartTests: Adds(1): Expected 2\n\n- **Test:** `Shop.CartTests.Adds`\n- **Reported:** "));
+            Assert.That(report, Does.Contain("- **Flaky:** "));
+            Assert.That(report, Does.Contain("1. Run `Shop.CartTests.Adds`. It took 1."));
+            Assert.That(report, Does.Contain("## Actual result\n\n```text\nExpected 2\nbut was 3\n\nat Adds\n```\n"));
+            Assert.That(report, Does.Contain("- **Runtime:** .NET "));
+            Assert.That(report, Does.EndWith("- `a b.png`"));
+            Assert.That(empty.Split('\n')[0], Has.Length.LessThan(160).And.EndsWith("..."));
+            Assert.That(empty, Does.Contain("It failed without a message."));
+        });
+    }
+
+    [Test]
+    public void PathsInAStackTraceStartInTheRepository()
+    {
+        var inside = Path.Combine(_folder, "src", "Shop");
+        Directory.CreateDirectory(inside);
+        File.WriteAllText(Path.Combine(_folder, ".git"), "gitdir: elsewhere");
+
+        var root = BugReports.FindRoot(inside);
+
+        Assert.Multiple(() =>
+        {
+            Assert.That(root, Is.EqualTo(_folder + Path.DirectorySeparatorChar));
+            Assert.That(BugReports.ShortenPaths($"at A() in {Path.Combine(_folder, "src", "A.cs")}:line 3", root), Is.EqualTo($"at A() in {Path.Combine("src", "A.cs")}:line 3"));
+            Assert.That(BugReports.ShortenPaths("at A()", null), Is.EqualTo("at A()"));
+            Assert.That(BugReports.FindRoot(Path.GetPathRoot(_folder)!), Is.Null);
+        });
+    }
+
+    [Test]
+    public void ReadsABugReportFromAMessageAndFromTheOutput()
+    {
+        var results = Read($"""
+            <test-run result="Failed(Child)"><test-suite type="TestFixture">
+              <test-case name="A" classname="S" result="Failed"><failure><message>1 failed.
+            {BugReports.StartMarker}
+
+            # A is broken
+
+            {BugReports.EndMarker}</message></failure></test-case>
+              <test-case name="B" classname="S" result="Failed"><output>log {BugReports.StartMarker} # B {BugReports.EndMarker} more</output></test-case>
+              <test-case name="Cut" classname="S" result="Failed"><output>{BugReports.StartMarker} # half</output></test-case>
+              <test-case name="Passed" classname="S" result="Passed"><output>{BugReports.StartMarker} # C {BugReports.EndMarker}</output></test-case>
+            </test-suite></test-run>
+            """);
+
+        Assert.That(results.Select(result => result.BugReport), Is.EqualTo(new[] { "# A is broken", "# B", null, null }));
+    }
+
+    [Test]
+    public void TheEnvironmentComesFromEachPipeline()
+    {
+        static string Lines(params (string Name, string Value)[] variables) => string.Join('\n', BugReports
+            .Environments(name => variables.FirstOrDefault(variable => variable.Name == name).Value)
+            .SkipLast(2).Select(line => $"{line.Name}={line.Value}"));
+
+        Assert.Multiple(() =>
+        {
+            Assert.That(Lines(), Is.Empty);
+            Assert.That(Lines(("GITHUB_REPOSITORY", "acme/shop"), ("GITHUB_REF_NAME", "main"), ("GITHUB_SHA", "0123"), ("GITHUB_SERVER_URL", "https://github.com"), ("GITHUB_RUN_ID", "42"), ("GITHUB_HEAD_REF", "")),
+                Is.EqualTo("Repository=acme/shop\nBranch=main\nCommit=0123\nBuild=https://github.com/acme/shop/actions/runs/42"));
+            Assert.That(Lines(("SYSTEM_COLLECTIONURI", "https://dev.azure.com/acme/"), ("SYSTEM_TEAMPROJECT", "My Shop"), ("BUILD_BUILDID", "7")),
+                Is.EqualTo("Build=https://dev.azure.com/acme/My%20Shop/_build/results?buildId=7"));
+            Assert.That(Lines(("CI_PROJECT_PATH", "acme/shop"), ("CI_JOB_URL", "https://gitlab.com/acme/shop/-/jobs/1")), Is.EqualTo("Repository=acme/shop\nBuild=https://gitlab.com/acme/shop/-/jobs/1"));
+            Assert.That(Lines(("BRANCH_NAME", "main"), ("BUILD_URL", "https://jenkins.test/job/1/")), Is.EqualTo("Branch=main\nBuild=https://jenkins.test/job/1/"));
+        });
+    }
+
+    [Test]
     public void ReadsUnityTestResults()
     {
         var results = Read("""

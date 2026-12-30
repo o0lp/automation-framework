@@ -2,8 +2,10 @@
   <PropertyGroup>
     <TargetFrameworks>netstandard2.0;netstandard2.1;net8.0;net9.0;net10.0;net11.0</TargetFrameworks>
     <Title>Softly.Automation: QA automation testing framework for .NET</Title>
-    <Description>QA automation testing framework for .NET. Write API, browser and end-to-end tests in C# with soft assertions that report every failure (Softly), HTTP requests (Fetchly) and smart waits (Waitr). This is the shared core: for a test project, install the package for MSTest, NUnit or xUnit.</Description>
+    <Description>QA automation testing framework for .NET. Write API, browser and end-to-end tests in C# whose failures are bug reports you can paste as they are, with soft assertions (Softly), HTTP requests (Fetchly) and smart waits (Waitr). This is the shared core: for a test project, install the package for MSTest, NUnit or xUnit.</Description>
     <PackageTags>testing;qa;automation;test-automation;assertions;soft-assertions;http;api-testing;waiting</PackageTags>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <WarningsAsErrors>$(WarningsAsErrors);1591</WarningsAsErrors>
   </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="Softly" />

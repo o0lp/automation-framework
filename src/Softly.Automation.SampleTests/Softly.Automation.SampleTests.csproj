@@ -8,6 +8,8 @@
     <IsTestProject>false</IsTestProject>
   </PropertyGroup>
   <ItemGroup>
+    <ProjectReference Include="../Softly.Automation.NUnit/Softly.Automation.NUnit.csproj" />
+    <Compile Include="../Softly.Automation.TestCases/FailingScenario.cs" Link="FailingScenario.cs" />
     <PackageReference Include="Microsoft.NET.Test.Sdk" />
     <PackageReference Include="NUnit" />
     <PackageReference Include="NUnit3TestAdapter" />

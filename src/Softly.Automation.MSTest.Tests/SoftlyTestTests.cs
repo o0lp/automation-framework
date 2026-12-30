@@ -1,5 +1,6 @@
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Softly.Automation.MSTest;
+using Softly.Automation.TestCases;
 using Softly.Extensions;
 
 namespace Softly.Automation.MSTest.Tests;
@@ -22,6 +23,13 @@ public sealed class SoftlyTestTests : TeamTests
 {
     [TestMethod]
     public void TheLogIsReadyInTheSetupOfATeamBaseClass() => PassesInSetup.IsEqualTo(1);
+
+    [TestMethod]
+    public async Task RequestsAndWaitsBecomeSteps()
+    {
+        await FailingScenario.SendAsync();
+        string.Join("\n", Logging.GetSteps()).IsEqualTo(string.Join("\n", FailingScenario.Steps));
+    }
 
     [TestMethod]
     public void TheOlderNameIsStillASoftlyTest() => typeof(SoftlyTest).IsAssignableFrom(typeof(AutomationMSTests)).IsTrue();

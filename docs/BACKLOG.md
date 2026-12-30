@@ -3,6 +3,10 @@
 Work on Softly.Automation that is planned or unfinished. Being on the list is no promise: the owner picks what is built.
 Items follow the [backlog standard](https://github.com/o0lp/o0lp-site/blob/main/docs/backlog-standard.md).
 
+## Reports
+
+- [ ] **Failures that are finished bug reports (Reports).** Built on 2026-12-30 for 0.8.0, the owner's request: copy the output of a failed test into a work item without editing. Acceptance criteria: a failed test in each of the four frameworks has the steps, the results, the last request, the build, and no secret in its message; the summary has a report for every failure; the copy button was tried in a real job summary on GitHub; Softly, Fetchly, and Waitr 1.2.0 and this version are on nuget.org.
+
 ## Releases
 
 - [ ] **Audit dependencies in a release (Release).** Built on 2026-12-28: the release stops when a dependency of a package is vulnerable or deprecated. Before, only the checks of a pull request did that. Acceptance criteria: the step passed in the next release.
@@ -17,4 +21,4 @@ Items follow the [backlog standard](https://github.com/o0lp/o0lp-site/blob/main/
 
 ## Suggested order
 
-Nothing is planned at the moment.
+1. **Failures that are finished bug reports.** Publish Softly, Fetchly, and Waitr 1.2.0 first, because this version needs them.
