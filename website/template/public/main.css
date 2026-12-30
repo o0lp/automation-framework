@@ -3,13 +3,13 @@
 @font-face { font-family: "Geist Mono"; font-weight: 100 900; src: url(fonts/geist-mono.woff2) format("woff2"); font-display: swap; }
 
 :root, [data-bs-theme="light"] {
-  --metal: #e3e5e7; --metal-light: #f3f4f5; --metal-dark: #c3c7ca; --panel: #1b1d1f; --panel-ink: #fff; --hot: #ff4f00; --hot-text: #b83800; --paper: #fff;
+  --tour-edge: #6b7176; --metal: #e3e5e7; --metal-light: #f3f4f5; --metal-dark: #c3c7ca; --panel: #1b1d1f; --panel-ink: #fff; --hot: #ff4f00; --hot-text: #b83800; --paper: #fff;
   --bs-body-bg: #f3f4f5; --bs-body-color: #1b1d1f; --bs-body-color-rgb: 27, 29, 31; --bs-body-bg-rgb: 243, 244, 245;
   --bs-link-color: #b83800; --bs-link-color-rgb: 184, 56, 0; --bs-link-hover-color: #7d2600; --bs-link-hover-color-rgb: 125, 38, 0;
   --bs-border-color: #c3c7ca; --bs-code-color: #1b1d1f; --bs-tertiary-bg: #e3e5e7;
 }
 [data-bs-theme="dark"] {
-  --metal: #25282b; --metal-light: #1b1d1f; --metal-dark: #43484d; --panel: #0c0d0e; --hot-text: #ff8a52; --paper: #34383c;
+  --tour-edge: #8d949a; --metal: #25282b; --metal-light: #1b1d1f; --metal-dark: #43484d; --panel: #0c0d0e; --hot-text: #ff8a52; --paper: #34383c;
   --bs-body-bg: #17191b; --bs-body-color: #eceeef; --bs-body-color-rgb: 236, 238, 239; --bs-body-bg-rgb: 23, 25, 27;
   --bs-link-color: #ff8a52; --bs-link-color-rgb: 255, 138, 82; --bs-link-hover-color: #ffb08a; --bs-link-hover-color-rgb: 255, 176, 138;
   --bs-border-color: #43484d; --bs-code-color: #eceeef; --bs-tertiary-bg: #25282b;
@@ -44,6 +44,7 @@ body[data-layout="landing"] article > ul > li > strong { display: block; font-si
 .hero .actions a { color: inherit; font-weight: 500; }
 .hero .go { background: var(--hot); color: #000 !important; padding: .8rem 1.6rem; border-radius: .3rem; text-decoration: none; }
 .hero .go:hover { text-decoration: underline; }
+.hero .actions button { padding: 0; border: 0; background: none; color: inherit; font: inherit; font-weight: 500; text-decoration: underline; text-underline-offset: .18em; }
 .hero svg { display: block; width: 100%; height: auto; }
 .rail { fill: var(--metal-light); stroke: var(--metal-dark); stroke-width: 2; }
 .slot { fill: var(--metal-dark); }

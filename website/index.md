@@ -6,7 +6,7 @@ title: QA automation testing framework
 <section class="hero" data-testid="hero">
 <h1>A QA automation testing framework for .NET</h1>
 <p>Write API, browser, mobile, and end-to-end tests in C#. When a test fails, it writes the bug report for you, with every problem it found.</p>
-<p class="actions"><a class="go" href="#install" data-testid="get-started-link">Install and use</a> <a href="../docs/getting-started.md" data-testid="guide-link">Read the guide</a> <a href="https://github.com/o0lp/automation-framework" data-testid="github-link">See it on GitHub</a></p>
+<p class="actions"><a class="go" href="#install" data-testid="get-started-link">Install and use</a> <a href="../docs/getting-started.md" data-testid="guide-link">Read the guide</a> <a href="https://github.com/o0lp/automation-framework" data-testid="github-link">See it on GitHub</a> <button type="button" data-tour data-testid="tour-start">Take the tour</button></p>
 <svg viewBox="0 0 900 400" role="img" aria-label="Eighteen example tests run in three processes and end in one report: sixteen passed, one failed, and one was flaky">
 <path d="M590 96h26q24 0 24 24v176q0 24-24 24h-26M590 208h60" class="pipe"/><path d="M640 208h40" class="pipe"/>
 <text x="34" y="56" class="lbl">Process 1</text><rect x="30" y="70" width="560" height="52" rx="26" class="rail"/><rect x="42" y="104" width="536" height="8" rx="4" class="slot"/>
