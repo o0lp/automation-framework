@@ -120,7 +120,6 @@ results += coverage_to_results(done.check("Pages", ["/", "/cart", "/checkout"]))
 
 ```shell
 cd python
-pip install -r unreleased.txt
 pip install -e . --group dev
 ruff format --check && ruff check && mypy && pytest
 ```
