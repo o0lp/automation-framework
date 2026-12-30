@@ -12,7 +12,7 @@ public sealed class ContentTests : SiteTest
         {
             var (html, type) = await RequestAsync(path);
             type.IsEqualTo("text/html", $"type of {path}");
-            var url = address + (path == "/index.html" ? "/" : path);
+            var url = address + path;
             Find(html, "<link rel=\"canonical\" href=\"([^\"]+)\"").IsEqualTo(url, $"canonical address of {path}");
             Find(html, "<meta property=\"og:url\" content=\"([^\"]+)\"").IsEqualTo(url, $"shared address of {path}");
             Find(html, "<title>([^<]+)</title>").Trim().IsNotEmpty($"title of {path}");
@@ -20,6 +20,21 @@ public sealed class ContentTests : SiteTest
             {
                 Find(html, "<meta name=\"description\" content=\"([^\"]+)\"").IsNotEmpty($"description of {path}");
             }
+        }
+    }
+
+    [Test]
+    public async Task The_sitemap_has_no_made_up_dates()
+    {
+        var sitemap = (await RequestAsync("/sitemap.xml")).Body;
+        (await Site.PagesAsync()).ContainsValue("/", "pages in the sitemap");
+        sitemap.DoesNotContainText("changefreq", "sitemap");
+        // The next build compares its pages with these, and dates only those that changed.
+        var known = System.Text.Json.Nodes.JsonNode.Parse((await RequestAsync("/pages.json")).Body)?.AsObject();
+        foreach (var (path, date) in Regex.Matches(sitemap, "<loc>([^<]+)</loc>(?:<lastmod>([^<]+)</lastmod>)?").Select(page => (page.Groups[1].Value, page.Groups[2].Value)))
+        {
+            var page = known?[path[(await Site.PublicUrlAsync()).Length..]];
+            date.IsEqualTo((string?)page?["changed"] ?? "", $"date of {path}");
         }
     }
 

@@ -46,5 +46,6 @@ done
 
 sed -i.bak "s|https://automation-framework.o0lp.com|$site|g" _site/sitemap.xml
 rm _site/sitemap.xml.bak
+node ../eng/sitemap.mjs _site "$site"
 printf 'User-agent: *\nAllow: /\n\nSitemap: %s/sitemap.xml\n' "$site" > _site/robots.txt
 echo "Built website/_site for $site"
