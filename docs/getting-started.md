@@ -1,4 +1,8 @@
-# Getting started with .NET test automation
+# Getting started with test automation in C#, Python and TypeScript
+
+Softly.Automation works in the test framework that you have: NUnit, MSTest and xUnit for C#, pytest for Python, and Vitest, Jest, Playwright and `node:test` for TypeScript and JavaScript.
+
+<!-- only:csharp -->
 
 ## A new test project
 
@@ -35,9 +39,63 @@ Then inherit `SoftlyTest`. The name is the same for every framework; only the na
 
 Use the framework's usual test attributes. For xUnit, accept the framework's `ITestOutputHelper` in your test class constructor and pass it to the base constructor. The v2 helper lives in `Xunit.Abstractions`, while the v3 helper lives in `Xunit`.
 
+<!-- end -->
+
+<!-- only:python -->
+
+## Install it for Python
+
+You need Python 3.11 or later:
+
+```shell
+pip install softly-automation
+```
+
+It installs pytest, Softly, Fetchly and Waitr with it. There is no base class and no setup, because pytest finds the package by itself. A file such as `tests/test_orders.py` holds your tests.
+
+<!-- end -->
+
+<!-- only:typescript -->
+
+## Install it for TypeScript
+
+You need Node.js 22.21, 24.5 or later. For example, with Vitest:
+
+```shell
+npm install --save-dev @o0lp/softly-automation vitest typescript @types/node
+```
+
+Then add one line for the test runner that you have:
+
+| Test runner | Setup |
+|---|---|
+| Vitest | `setupFiles: ["@o0lp/softly-automation/vitest"]` in `test` of `vitest.config.ts` |
+| Jest | `setupFilesAfterEnv: ["@o0lp/softly-automation/jest"]` in `jest.config.js` |
+| Playwright | `import { test, expect, verify } from "@o0lp/softly-automation/playwright"` in each test file |
+| `node:test` | `node --import @o0lp/softly-automation/node --test` |
+
+With Vitest, this is the whole `vitest.config.ts`:
+
+```typescript
+// vitest.config.ts
+import { defineConfig } from "vitest/config";
+
+export default defineConfig({
+    test: { setupFiles: ["@o0lp/softly-automation/vitest"] },
+});
+```
+
+It works from JavaScript in the same way.
+
+<!-- end -->
+
 ## Examples
 
+<!-- only:csharp -->
+
 With NUnit:
+
+<!-- end -->
 
 ```csharp
 using NUnit.Framework;
@@ -56,6 +114,33 @@ public sealed class OrderTests : SoftlyTest
     }
 }
 ```
+
+```python
+# tests/test_orders.py
+from softly import verify
+
+
+def test_reports_every_failure():
+    order = {"status": "Open", "lines": 2}
+
+    verify(order["status"]).is_equal_to("Open")
+    verify(order["lines"]).is_equal_to(2)
+```
+
+```typescript
+// tests/orders.test.ts
+import { verify } from "@o0lp/softly";
+import { test } from "vitest";
+
+test("reports every failure", () => {
+    const order = { status: "Open", lines: 2 };
+
+    verify(order.status).isEqualTo("Open");
+    verify(order.lines).isEqualTo(2);
+});
+```
+
+<!-- only:csharp -->
 
 With xUnit v3. For xUnit v2, use `Softly.Automation.XUnit` and `Xunit.Abstractions`:
 
@@ -77,7 +162,13 @@ public sealed class OrderTests(ITestOutputHelper output) : SoftlyTest(output)
 }
 ```
 
-The [README](https://github.com/o0lp/automation-framework/blob/main/README.md#quick-start) has an MSTest example. A failed assertion is recorded and the test continues. The test fails at the end with every recorded failure.
+The [README](https://github.com/o0lp/automation-framework/blob/main/README.md#quick-start) has an MSTest example.
+
+<!-- end -->
+
+A failed check is recorded and the test continues. The test fails at the end with every recorded failure, as a [bug report](bug-reports.md) that you can paste. Change a value to see one.
+
+<!-- only:csharp -->
 
 ## How the base classes work
 
@@ -87,7 +178,10 @@ The base classes inherit the corresponding Softly adapter, which owns assertion 
 
 A test that forgets the base class has no place to report a failed assertion. Set the environment variable `SOFTLY_REQUIRE_SCOPE=true` in your test run to make Softly throw in such a test, so that it cannot pass by mistake.
 
+<!-- end -->
+
 ## Next steps
+
 
 - [Test an API from start to finish](api-testing.md), with examples that you can run as they are.
 - [Share setup across a team](extending.md), or keep a base class that you already have.
@@ -95,3 +189,5 @@ A test that forgets the base class has no place to report a failed assertion. Se
 - [Test Android and iOS apps](mobile-testing.md), and websites on phones.
 - [Set up a test pipeline](test-pipeline.md) with smoke and regression suites, from scratch.
 - [Split, retry, and report a suite](running-and-reporting.md), locally or in GitHub Actions.
+
+The guides for browsers, phones, parallel tests, shared base classes and the test pipeline have their examples in C# so far.

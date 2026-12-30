@@ -107,42 +107,48 @@ public sealed class PageTests : BrowserTest
     }
 
     [Test]
-    public async Task The_dropdown_switches_the_programming_language()
+    public async Task The_dropdown_switches_the_programming_language([Values(Guide, "/index.html")] string path)
     {
-        // The packages are for C# only so far, so give the page a second language, as docs/ will have it.
-        await Page.RouteAsync($"**{Guide}*", async route =>
+        await OpenAsync(path);
+        var csharp = Page.Locator("article pre", new() { HasText = "NUnit.Framework" }).First;
+        var others = new Dictionary<string, ILocator>
         {
-            var response = await route.FetchAsync();
-            const string more = """
-                <pre><code class="lang-python">verify(order)</code></pre>
-                <!-- only:csharp --><p>Only for C#.</p><!-- end -->
-                <!-- only:python --><p>Only for Python.</p><!-- end -->
-                """;
-            var html = new Regex("(<pre><code class=\"lang-csharp\">.*?</pre>)", RegexOptions.Singleline).Replace(await response.TextAsync(), $"$1{more}", 1);
-            await route.FulfillAsync(new() { Response = response, Body = html });
-        });
-        await OpenAsync(Guide);
-        var csharp = Page.Locator("article pre", new() { HasText = "NUnit.Framework" });
-        var python = Page.Locator("article pre", new() { HasText = "verify(order)" });
+            ["python"] = Page.Locator("article pre", new() { HasText = "from softly import verify" }),
+            ["typescript"] = Page.Locator("article pre", new() { HasText = "from \"@o0lp/softly\"" }),
+        };
+        await Expect(Get("language-select").Locator("option")).ToHaveTextAsync(["C#", "Python", "TypeScript"]);
         await Expect(csharp).ToBeVisibleAsync();
-        await Expect(python).ToBeHiddenAsync();
-        await Expect(Page.GetByText("Only for Python.")).ToBeHiddenAsync();
+        foreach (var (language, code) in others)
+        {
+            await Expect(code).ToBeHiddenAsync();
+            await Get("language-select").SelectOptionAsync(language);
+            await Expect(code).ToBeVisibleAsync();
+            await Expect(csharp).ToBeHiddenAsync();
+
+            await Page.ReloadAsync();
+            await ReadyAsync();
+            await Expect(code).ToBeVisibleAsync();
+        }
+    }
+
+    [Test]
+    public async Task The_list_of_headings_has_those_of_the_chosen_language()
+    {
+        await Page.SetViewportSizeAsync(1440, 900);
+        await OpenAsync(Guide);
+        await Expect(Get("on-this-page-an-existing-test-project")).ToBeVisibleAsync();
+        await Expect(Get("on-this-page-install-it-for-python")).ToBeHiddenAsync();
 
         await Get("language-select").SelectOptionAsync("python");
-        await Expect(python).ToBeVisibleAsync();
-        await Expect(csharp).ToBeHiddenAsync();
-        await Expect(Page.GetByText("Only for Python.")).ToBeVisibleAsync();
-        await Expect(Page.GetByText("Only for C#.")).ToBeHiddenAsync();
-
-        await Page.ReloadAsync();
-        await ReadyAsync();
-        await Expect(python).ToBeVisibleAsync();
+        await Expect(Get("on-this-page-install-it-for-python")).ToBeVisibleAsync();
+        await Expect(Get("on-this-page-an-existing-test-project")).ToBeHiddenAsync();
+        await Expect(Get("on-this-page-next-steps")).ToBeVisibleAsync();
     }
 
     [Test]
     public async Task There_is_no_dropdown_with_one_language()
     {
-        await OpenAsync(Guide);
+        await OpenAsync("/docs/browser-testing.html");
         await Expect(Get("language-select")).ToHaveCountAsync(0);
     }
 

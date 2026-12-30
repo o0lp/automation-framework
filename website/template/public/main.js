@@ -24,6 +24,16 @@ const REPAIRS = [
 // all of it. Here, the reader sees one of them. "<!-- only:python -->" to "<!-- end -->" holds text for one language.
 const LANGUAGES = { csharp: 'C#', python: 'Python', typescript: 'TypeScript', java: 'Java' };
 
+// The list of headings beside the page, which DocFX draws later, must not have those of another language.
+function hideLinksToHidden() {
+  for (const link of document.querySelectorAll('#affix a[href*="#"]')) {
+    const heading = document.getElementById(decodeURIComponent(link.hash.slice(1)));
+    const hidden = heading?.hidden === true;
+    const line = link.closest('li') ?? link;
+    if (line.hidden !== hidden) line.hidden = hidden;
+  }
+}
+
 function chooseLanguage() {
   const article = document.querySelector('article');
   if (!article) return;
@@ -54,13 +64,18 @@ function chooseLanguage() {
   select.dataset.testid = 'language-select';
   select.append(...offered.map((id) => new Option(LANGUAGES[id], id)));
   select.value = offered.includes(saved) ? saved : offered[0];
-  const show = () => { for (const [language, element] of parts) element.hidden = language !== select.value; };
+  const show = () => {
+    for (const [language, element] of parts) element.hidden = language !== select.value;
+    hideLinksToHidden();
+  };
   select.addEventListener('change', () => {
     show();
     try { localStorage.setItem('code-language', select.value); } catch { /* Then it holds for this page only. */ }
   });
   label.append('Code in', select);
-  article.querySelector('h1')?.after(label);
+  // The home page has a place for it. Every other page has it below its title.
+  const place = article.querySelector('[data-languages]');
+  if (place) place.append(label); else article.querySelector('h1')?.after(label);
   show();
 }
 chooseLanguage();
@@ -81,6 +96,7 @@ function complete() {
       if (element.dataset.testid !== value) element.dataset.testid = value;
     }
   }
+  hideLinksToHidden();
   // A page without a table of contents has no #toc.
   const drawn = has('header .nav-link') && has('.icons') && has('#search-query:not([disabled])') && (!has('#toc') || has('#toc li > a'));
   if (drawn && document.documentElement.dataset.ready !== 'true') {
