@@ -66,3 +66,4 @@ body[data-layout="landing"] .hero { padding-top: clamp(2rem, 5vw, 4rem); }
 /* DocFX's own greys and syntax colors are too pale on this background. */
 footer.text-secondary, .link-secondary { color: var(--bs-body-color) !important; }
 [data-bs-theme="light"] .hljs-meta, [data-bs-theme="light"] .hljs-attr { color: #7d2600; }
+[data-bs-theme="light"] .hljs-bullet, [data-bs-theme="light"] .hljs-link { color: #0b5cad; }
