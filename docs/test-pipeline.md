@@ -260,5 +260,5 @@ Most unreliable tests come from the site, not from the test. Ask for these in th
 
 ## Working examples
 
-- [Practice Automation](https://github.com/o0lp/practice-automation/tree/main/automation) tests a site and its API, with coverage of every page, control, and API answer. Its [lessons](https://practice-automation.o0lp.com/learn) teach each step in more languages and build systems.
+- [Testers Playground](https://github.com/o0lp/practice-automation/tree/main/automation) tests a site and its API, with coverage of every page, control, and API answer. Its [lessons](https://testersplayground.com/learn) teach each step in more languages and build systems.
 - [This website](https://github.com/o0lp/automation-framework/tree/main/website/tests) is tested this way too, before and after it is published.
