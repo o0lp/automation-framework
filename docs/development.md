@@ -96,3 +96,7 @@ Packing compares the public API of each package with the version in `PackageVali
 ## The Python package
 
 `softly-automation` is in [`python/`](https://github.com/o0lp/automation-framework/tree/main/python), with its own version in `python/pyproject.toml`. The `python-publish.yml` workflow runs on a `python-vX.Y.Z` tag that matches it, tests the built package, and publishes it to PyPI with Trusted Publishing, from the `pypi` environment. Softly, Fetchly and Waitr have to be on PyPI first.
+
+## The TypeScript package
+
+`@o0lp/softly-automation` is in [`typescript/`](https://github.com/o0lp/automation-framework/tree/main/typescript), with its own version in `typescript/package.json`. The `typescript-publish.yml` workflow runs on a `typescript-vX.Y.Z` tag that matches it, tests the packed package, and publishes it to npm with a trusted publisher, from the `npm` environment. Softly, Fetchly and Waitr have to be on npm first.

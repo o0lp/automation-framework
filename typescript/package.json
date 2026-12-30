@@ -1,0 +1,73 @@
+{
+  "name": "@o0lp/softly-automation",
+  "version": "0.1.0",
+  "description": "Test automation for Vitest, Jest, Playwright and node:test: soft assertions, API requests, waits, and one report that you can trust.",
+  "keywords": [
+    "test automation",
+    "testing",
+    "qa",
+    "soft assertions",
+    "bug report",
+    "vitest",
+    "jest",
+    "playwright",
+    "junit"
+  ],
+  "homepage": "https://automation-framework.o0lp.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/o0lp/automation-framework.git",
+    "directory": "typescript"
+  },
+  "license": "MIT",
+  "author": "o0lp",
+  "type": "module",
+  "exports": {
+    ".": "./dist/index.js",
+    "./current-test": "./dist/current-test.js",
+    "./jest": "./dist/jest.js",
+    "./node": "./dist/node.js",
+    "./playwright": "./dist/playwright.js",
+    "./vitest": "./dist/esm/vitest.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": "^22.21 || >=24.5"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "check": "prettier --check . && npm run build && tsc",
+    "test": "npm run build && node --test \"test/*.test.ts\"",
+    "prepack": "npm run build"
+  },
+  "dependencies": {
+    "@o0lp/fetchly": "^0.1.0",
+    "@o0lp/softly": "^0.1.0",
+    "@o0lp/waitr": "^0.1.0"
+  },
+  "peerDependencies": {
+    "@playwright/test": ">=1.50",
+    "vitest": ">=3"
+  },
+  "peerDependenciesMeta": {
+    "@playwright/test": {
+      "optional": true
+    },
+    "vitest": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^26.6.12",
+    "jest": "^30.5.2",
+    "prettier": "^3.6.0",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

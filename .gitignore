@@ -25,3 +25,8 @@ __pycache__/
 .*_cache/
 .coverage
 python/dist/
+
+# TypeScript
+node_modules/
+typescript/dist/
+test-results/

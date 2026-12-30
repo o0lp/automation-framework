@@ -12,7 +12,9 @@ Items follow the [backlog standard](https://github.com/o0lp/o0lp-site/blob/main/
 - [ ] **Softly.Automation for Python (Languages).** Asked for by the owner on 2026-12-30: support the top testing languages. Built that day in `python/`, with `spec/` for the rules that C# shares. Acceptance criteria: the checks pass on Windows and Linux; Softly, Fetchly and Waitr are on PyPI and `python/unreleased.txt` is gone; `pip install softly-automation` works; the website has Python in its guides.
 - [ ] **Browsers, phones and a template for Python (Languages).** Selenium, Playwright and Appium next to the Python package, and a command that makes a new test project, as in .NET. Acceptance criteria: a test for each in CI, and the table in `spec/README.md` is updated.
 - [ ] **Read other result files in Python (Languages).** Add the results of .NET, Unity and JUnit files to a report, as `TestResultFiles` does. Acceptance criteria: shared cases in `spec/` that both languages pass.
-- [ ] **TypeScript, then Java (Languages).** Asked for by the owner on 2026-12-30. Acceptance criteria: each passes all of `spec/`, has its column in the table and its own workflow.
+- [ ] **Softly.Automation for TypeScript (Languages).** On npm as `@o0lp/softly-automation`. Built on 2026-12-30 in `typescript/`, for Vitest, Jest, Playwright and `node:test`. Acceptance criteria: the checks pass on Windows and Linux; Softly, Fetchly and Waitr are on npm and `typescript/unreleased.sh` is gone; `npm install @o0lp/softly-automation` works; the website has TypeScript in its guides.
+- [ ] **Phones, a template and other result files for TypeScript (Languages).** As the two items for Python above. Browsers need nothing, because Playwright is one of the test runners. Acceptance criteria: the same.
+- [ ] **Softly.Automation for Java (Languages).** Asked for by the owner on 2026-12-30. Acceptance criteria: it passes all of `spec/`, has its column in the table and its own workflow.
 
 ## Releases
 
@@ -31,4 +33,4 @@ Items follow the [backlog standard](https://github.com/o0lp/o0lp-site/blob/main/
 
 1. **Failures that are finished bug reports.** Publish Softly, Fetchly, and Waitr 1.2.0 first, because this version needs them.
 2. **Softly.Automation for Python,** after Softly, Fetchly and Waitr are on PyPI. Then its browsers, phones and template.
-3. **TypeScript, then Java.**
+3. **Softly.Automation for TypeScript,** after the other three are on npm. Then Java.
