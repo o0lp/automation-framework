@@ -94,4 +94,27 @@ complete();
 // The home page has a demo video.
 if (has('[data-demo]')) import('./demo.js');
 
+// A short tour, offered once to people on their first visit to the home page. An automated browser is never asked.
+// tour.js and tour.css are the same files on all o0lp sites: https://github.com/o0lp/o0lp-site/blob/main/docs/tour.md
+if (has('[data-tour]')) {
+  const at = (id) => `[data-testid="${id}"]`;
+  import('./tour.js').then(async ({ siteTour }) => {
+    // The shared script of the o0lp sites may ask something about privacy first. It is there once the page has loaded, or not at all.
+    const answered = new Promise((done) => {
+      const ask = () => done(window.o0lpAnswered);
+      if (document.readyState === 'complete') ask(); else addEventListener('load', ask, { once: true });
+    });
+    await siteTour({
+      title: 'New to Softly.Automation?', line: 'See what is on this page in {steps} short steps.', again: 'You can start this tour again with “Take the tour” at the top.', answered,
+      look: { paper: 'var(--bs-body-bg)', ink: 'var(--bs-body-color)', line: 'var(--tour-edge)', accent: 'var(--hot)', on: '#000', font: 'var(--bs-font-sans-serif)', radius: '5px' },
+      steps: [
+        { at: at('demo-section'), title: 'Watch a failed test', text: 'One browser test finds four bugs and writes the report, in 43 seconds.' },
+        { at: '#install', title: 'Install it', text: 'Copy the commands for a new project, or add it to the one you have.' },
+        { at: at('guide-link'), title: 'Read the guide', text: 'It goes from the first test to a pipeline, one step at a time.' },
+        { at: '#search-query', title: 'Look something up', text: 'Type a word to search all guides.' },
+      ],
+    });
+  }).catch((error) => console.error('The tour didn’t load:', error));
+}
+
 export default {};

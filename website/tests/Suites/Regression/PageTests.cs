@@ -147,6 +147,55 @@ public sealed class PageTests : BrowserTest
     }
 
     [Test]
+    public async Task A_first_visit_offers_a_tour_once()
+    {
+        // The site never asks an automated browser, so say that this is none.
+        await Page.AddInitScriptAsync("Object.defineProperty(Navigator.prototype, 'webdriver', { get: () => false })");
+        await OpenAsync("/");
+        await Expect(Get("tour-question")).ToBeVisibleAsync();
+        await Get("tour-no").ClickAsync();
+        await Expect(Get("tour-question")).ToHaveCountAsync(0);
+        await Page.EvaluateAsync("localStorage.clear()");
+        await Page.ReloadAsync();
+        await Get("tour-yes").ClickAsync();
+        await Page.SetViewportSizeAsync(390, 700);
+        string[] titles = ["Watch a failed test", "Install it", "Read the guide"];
+        for (var step = 0; step < titles.Length; step++)
+        {
+            await Expect(Get("tour-title")).ToHaveTextAsync(titles[step]);
+            await Expect(Get("tour-count")).ToBeInViewportAsync();
+            if (step == 1)
+            {
+                await Get("tour-back").ClickAsync();
+                await Get("tour-next").ClickAsync();
+            }
+
+            await Get(step == titles.Length - 1 ? "tour-close" : "tour-next").ClickAsync();
+        }
+
+        await Expect(Get("tour")).ToHaveCountAsync(0);
+        await Page.ReloadAsync();
+        await ReadyAsync();
+        await Page.WaitForTimeoutAsync(1500);
+        await Expect(Get("tour-question")).ToHaveCountAsync(0);
+    }
+
+    [Test]
+    public async Task The_tour_starts_when_somebody_asks_for_it()
+    {
+        await OpenAsync("/");
+        await Expect(Get("tour-question")).ToHaveCountAsync(0);
+        await Get("tour-start").ClickAsync();
+        while (await Get("tour-next").CountAsync() > 0)
+        {
+            await Get("tour-next").ClickAsync();
+        }
+
+        await Get("tour-done").ClickAsync();
+        await Expect(Get("tour")).ToHaveCountAsync(0);
+    }
+
+    [Test]
     public async Task On_a_phone_both_menus_open()
     {
         await Page.SetViewportSizeAsync(390, 800);

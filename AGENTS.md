@@ -16,6 +16,7 @@ A QA automation testing framework for .NET, published as NuGet packages named `S
 - `website/`: the documentation site, built from `docs/` and the XML comments with `eng/build-website.sh`. `eng/sitemap.mjs` dates the pages in the sitemap by what changed on them, never by the time of the build. The build fails on a broken link. The address comes from the GitHub Pages settings, so do not write it into the build. `docs/BACKLOG.md` is not part of the site. In `docs/`, link to files outside that folder with absolute GitHub links, and give a new page an entry in `docs/toc.yml` and a description in `website/docfx.json`.
 - `website/tests`: smoke and regression suites for that site, in Chromium, Firefox, and WebKit, outside the solution. They use the packages from `src`. A page or a control without a passing test fails the run, so add its test there. `website/template/public/main.js` gives the parts that DocFX makes their test ids.
 - `website/video`: the demo on the home page. Film it again after a release that changes what a failed test prints, as [the development guide](docs/development.md#documentation-website) says. Do not edit the part of `website/index.md` between the `demo` comments.
+- The tour of the home page has its steps in `website/template/public/main.js`. Check them when you change that page. `tour.js` and `tour.css` there are copies: change them in o0lp/o0lp-site first.
 - `eng/package-check`: uses the packed packages as another repository would. It is outside the solution.
 
 ## Do not break consumers
