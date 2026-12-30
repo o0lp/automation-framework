@@ -39,8 +39,6 @@ jobs:
           distribution: temurin
           java-version: ${{ matrix.java }}
           cache: maven
-      - run: ./unreleased.sh
-        shell: bash
       - run: mvn -B -ntp test
   package:
     name: Java package
@@ -52,8 +50,6 @@ jobs:
           distribution: temurin
           java-version: '21'
           cache: maven
-      - run: ./unreleased.sh
-        shell: bash
       - run: mvn -B -ntp spotless:check package
       - name: Use the finished package as another project would
         run: ./consumer.sh target/softly-automation-*[0-9].jar

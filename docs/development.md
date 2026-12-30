@@ -113,4 +113,4 @@ Packing compares the public API of each package with the version in `PackageVali
 
 ## The Java package
 
-`com.o0lp:softly-automation` is in [`java/`](https://github.com/o0lp/automation-framework/tree/main/java), with its own version in `java/pom.xml`. The `java-publish.yml` workflow runs on a `java-vX.Y.Z` tag that matches it, tests the finished package, signs it, and sends it to Maven Central from the `maven-central` environment. Somebody then publishes it at [central.sonatype.com](https://central.sonatype.com/publishing/deployments). Softly, Fetchly and Waitr have to be on Maven Central first.
+`com.o0lp:softly-automation` is in [`java/`](https://github.com/o0lp/automation-framework/tree/main/java), with its own version in `java/pom.xml`. The `java-publish.yml` workflow runs on a `java-vX.Y.Z` tag that matches it, tests the finished package, signs it, and sends it to Maven Central from the `maven-central` environment. Somebody then publishes it at [central.sonatype.com](https://central.sonatype.com/publishing/deployments).
