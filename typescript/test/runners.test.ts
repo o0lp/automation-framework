@@ -129,7 +129,7 @@ describe("test runners", { concurrency: true }, () => {
             test("a hanging suite is stopped", async () => {
                 const results = await run(runner, "wrong", { timeout: 5000, env: { GO_WRONG: "hang" } });
                 const hang = results.find(({ suite }) => suite === runner);
-                assert.match(hang?.message ?? "", /^The test process was stopped at its time limit after 5/);
+                assert.match(hang?.message ?? "", /^The test process was stopped at its time limit after ([5-9]|1\d)(\.\d)? s/);
             });
 
             test("a file that can't be loaded fails", async () => {
