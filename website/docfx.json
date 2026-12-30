@@ -57,7 +57,8 @@
       },
       {
         "files": [
-          "social.png"
+          "social.png",
+          "video/*"
         ]
       }
     ],

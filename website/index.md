@@ -39,6 +39,20 @@ title: QA automation testing framework
 </svg>
 </section>
 
+<section class="film" data-testid="demo-section">
+<h2 id="demo">One browser test finds four bugs</h2>
+<p>A real test of the <a href="https://testersplayground.com/practice/bug-hunt" data-testid="demo-page-link">bug hunt page</a> of Testers Playground, with its real output, shortened to fit.</p>
+<!-- demo:start -->
+<div class="demo" data-demo="tour" data-autoplay data-testid="demo-tour">
+<div class="demo-screen">
+<video controls muted playsinline preload="none" width="1600" height="1000" poster="/video/tour.webp" aria-label="One browser test checks four rules of a ticket shop that has bugs on purpose. The browser fills in the form for each rule. All four checks fail, and one report lists each with its line, the expected price and the price on the page. Then the test runs against the fixed shop and passes." data-testid="demo-tour-video"><source src="/video/tour-phone.webm" type="video/webm; codecs=av01.0.08M.08" media="(max-width: 620px)"><source src="/video/tour-phone.mp4" type="video/mp4" media="(max-width: 620px)"><source src="/video/tour.webm" type="video/webm; codecs=av01.0.08M.08"><source src="/video/tour.mp4" type="video/mp4"></video>
+<button type="button" class="demo-play" data-play hidden data-testid="demo-tour-play"><span>Watch the demo</span> <small>0:35</small></button>
+</div>
+<ol class="demo-chapters"><li><button type="button" data-at="0" data-testid="demo-tour-chapter-1">Write a browser test</button></li><li><button type="button" data-at="5.9" data-testid="demo-tour-chapter-2">Watch it run</button></li><li><button type="button" data-at="15.9" data-testid="demo-tour-chapter-3">Four bugs in one report</button></li><li><button type="button" data-at="23.3" data-testid="demo-tour-chapter-4">Test the fixed version</button></li></ol>
+</div>
+<!-- demo:end -->
+</section>
+
 ## A failed test is a finished bug report
 
 Copy the output of your pipeline and paste it into Jira, Azure Boards, or a GitHub issue. There is nothing to edit:
