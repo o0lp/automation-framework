@@ -92,9 +92,13 @@ class ProgramTest {
     }
 
     /** A container can keep the entry of a process that has ended. */
-    private static boolean isRunning(long process) throws IOException {
-        var state = Path.of("/proc", String.valueOf(process), "stat");
-        if (Files.exists(state) && Files.readString(state).contains(") Z ")) return false;
+    private static boolean isRunning(long process) {
+        try {
+            if (Files.readString(Path.of("/proc", String.valueOf(process), "stat"))
+                    .contains(") Z ")) return false;
+        } catch (IOException e) {
+            // There is no entry on Windows and Mac, and on Linux it can go away while it is read.
+        }
         return ProcessHandle.of(process).filter(ProcessHandle::isAlive).isPresent();
     }
 
