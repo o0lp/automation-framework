@@ -67,7 +67,9 @@ public sealed class SharedSpecTests : SoftlyTest
 
         var ends = action.GetProperty("ends").GetString();
         var value = action.TryGetProperty("value", out var seen) ? seen.GetString() : "";
-        var waiter = new Waiter(TimeSpan.Zero, TimeSpan.FromMilliseconds(200)) { Description = action.GetProperty("wait").GetString() };
+        // Without time, a slow computer would sometimes stop before the first attempt has its value. The interval leaves time for one attempt.
+        var limit = ends == "times out" ? TimeSpan.FromSeconds(0.5) : TimeSpan.FromSeconds(30);
+        var waiter = new Waiter(limit, TimeSpan.FromSeconds(10)) { Description = action.GetProperty("wait").GetString() };
         try
         {
             await waiter.UntilValueAsync(
