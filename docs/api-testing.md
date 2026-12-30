@@ -15,7 +15,7 @@ If you have a test project already, [add the package to it](getting-started.md#a
 
 - The address comes from the environment variable `BASE_URL`, so that the same tests can check your test server and the live site.
 - Each test gets its own data. The practice API keeps the data of each `X-Sandbox-Id` apart. With your own API, make a new user or a new order in each test.
-- When a check fails, the last exchange is printed. Tokens in it are hidden.
+- When a check fails, the [bug report](bug-reports.md) has the last requests and their answers, and a `curl` command. Tokens in it are hidden. No code is needed for that.
 
 ```csharp
 using Fetchly;
@@ -35,15 +35,7 @@ public abstract class ShopApiTests : SoftlyTest
     public void StartWithFreshData() => _sandbox = $"test-{Guid.NewGuid():N}";
 
     [TearDown]
-    public void ShowTheLastExchange()
-    {
-        if (Logging.FailCount > 0 && _last is not null)
-        {
-            TestContext.Out.WriteLine(_last.ToDiagnosticString(includeBodies: true));
-        }
-
-        _last?.Dispose();
-    }
+    public void DisposeTheLastAnswer() => _last?.Dispose();
 
     protected async Task<ServiceResponse> SendAsync(HttpMethod method, string route, object? body = null)
     {
