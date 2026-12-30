@@ -2,7 +2,6 @@ name: Publish TypeScript
 
 # Publishes the npm package when a tag such as typescript-v0.1.0 is made.
 # The tag must match the version in typescript/package.json. A .NET release uses v*.*.* and publish.yml.
-# Softly, Fetchly and Waitr have to be on npm first. Then remove unreleased.sh and commit a package-lock.json.
 on:
   push:
     tags: ['typescript-v*.*.*']

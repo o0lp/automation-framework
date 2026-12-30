@@ -58,7 +58,7 @@ Softly.Automation exists for .NET and, in `python/`, `typescript/` and `java/`, 
 After a change in `python/` or `spec/`, run in the `python` folder:
 `pip install -e . --group dev`, then `ruff format --check && ruff check && mypy && pytest`.
 After a change in `typescript/` or `spec/`, run in the `typescript` folder: `npm ci`, then `npm run check && npm test`.
-After a change in `java/` or `spec/`, run in the `java` folder: `./unreleased.sh` once, then `mvn spotless:check verify`. `mvn spotless:apply` formats the code.
+After a change in `java/` or `spec/`, run in the `java` folder: `mvn spotless:check verify`. `mvn spotless:apply` formats the code.
 
 ## Before finishing a change
 

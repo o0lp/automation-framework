@@ -2,7 +2,6 @@ name: Publish Java
 
 # Sends the Java package to Maven Central when a tag such as java-v0.1.0 is made. A person then publishes it there.
 # The tag must match the version in java/pom.xml. A .NET release uses v*.*.* and publish.yml.
-# Softly, Fetchly and Waitr have to be on Maven Central first. Then remove unreleased.sh.
 on:
   push:
     tags: ['java-v*.*.*']

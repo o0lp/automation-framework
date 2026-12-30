@@ -2,8 +2,6 @@
 
 QA automation for JUnit and TestNG: [Softly](https://softly.o0lp.com) for soft assertions, [Fetchly](https://fetchly.o0lp.com) for API requests and [Waitr](https://waitr.o0lp.com) for waits, installed as one package. A failed test is a finished bug report, and a run of many suites is one report that you can trust.
 
-> **Not released yet.** The package will be `com.o0lp:softly-automation` on Maven Central. Until then, build it from a copy of this repository: run `./unreleased.sh && mvn install -DskipTests` in `java`, and add version `0.1.0` to your project.
-
 ## Set it up
 
 It needs Java 17 or later:
@@ -164,7 +162,6 @@ results.addAll(CoverageItem.toResults(done.check("Pages", List.of("/", "/cart", 
 
 ```shell
 cd java
-./unreleased.sh
 mvn spotless:apply verify
 ```
 

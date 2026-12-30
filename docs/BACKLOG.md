@@ -14,7 +14,7 @@ Items follow the [backlog standard](https://github.com/o0lp/o0lp-site/blob/main/
 - [ ] **Read other result files in Python (Languages).** Add the results of .NET, Unity and JUnit files to a report, as `TestResultFiles` does. Acceptance criteria: shared cases in `spec/` that both languages pass.
 - [ ] **Softly.Automation for TypeScript (Languages).** On npm as `@o0lp/softly-automation`. Built on 2026-12-30 in `typescript/`, for Vitest, Jest, Playwright and `node:test`. Acceptance criteria: the checks pass on Windows and Linux; `npm install @o0lp/softly-automation` works, checked with version 0.1.0 on 2026-12-30; the website has TypeScript in its guides, built on 2026-12-30 and open until it is live.
 - [ ] **Phones, a template and other result files for TypeScript (Languages).** As the two items for Python above. Browsers need nothing, because Playwright is one of the test runners. Acceptance criteria: the same.
-- [ ] **Softly.Automation for Java (Languages).** On Maven Central as `com.o0lp:softly-automation`. Built on 2026-12-30 in `java/`, for JUnit and TestNG. Acceptance criteria: the checks pass on Java 17, 21 and 25 and on Windows; Softly, Fetchly and Waitr are on Maven Central and `java/unreleased.sh` is gone; a project gets it from there; the website has Java in its guides.
+- [ ] **Softly.Automation for Java (Languages).** On Maven Central as `com.o0lp:softly-automation`. Built on 2026-12-30 in `java/`, for JUnit and TestNG. Acceptance criteria: the checks pass on Java 17, 21 and 25 and on Windows; Softly, Fetchly and Waitr come from Maven Central, checked on 2026-12-30; a project gets it from there; the website has Java in its guides.
 - [ ] **Browsers, phones, a template and other result files for Java (Languages).** As the two items for Python above. Acceptance criteria: the same.
 
 ## Releases
@@ -42,4 +42,4 @@ Items follow the [backlog standard](https://github.com/o0lp/o0lp-site/blob/main/
 
 1. **Failures that are finished bug reports.** Version 0.8.0 is published. Try the copy button in a real job summary on GitHub.
 2. **Python and TypeScript in the other guides of the website.** Then their browsers, phones and templates.
-3. **Softly.Automation for Java,** after Softly, Fetchly and Waitr are on Maven Central.
+3. **Softly.Automation for Java.** Its release, and then Java in the guides.
