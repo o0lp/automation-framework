@@ -65,6 +65,8 @@ The colors and type are in `website/template/public/main.css`, the home page is 
 
 The home page has a demo video. It is filmed in [o0lp/o0lp-site](https://github.com/o0lp/o0lp-site/blob/main/docs/demo-videos.md#film-the-packages), from a real test with the published packages. That writes the files in `website/video` and the part of `website/index.md` between the two `demo` comments, so do not edit that part by hand. Film it again after a release that changes what a failed test prints. `website/template/public/demo.js` is a copy of `shared/demo.js` there.
 
+The home page offers people a short tour on their first visit, and "Take the tour" starts it again. Its steps are in `website/template/public/main.js`, so check them when you change the home page. An automated browser is never asked. `tour.js` and `tour.css` beside it are copies from [o0lp/o0lp-site](https://github.com/o0lp/o0lp-site/blob/main/docs/tour.md): change them there first.
+
 ### The address
 
 The site moved from `o0lp.github.io/automation-framework` to `automation-framework.o0lp.com` in December 2026. GitHub redirects the old address, which is in packages up to 0.5.1. Keep the custom domain in [Settings > Pages](https://github.com/o0lp/automation-framework/settings/pages), and the CNAME record `automation-framework` to `o0lp.github.io` with the proxy status "DNS only" in Cloudflare, or those links stop working.
