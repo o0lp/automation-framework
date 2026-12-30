@@ -150,6 +150,34 @@ public sealed class PageTests : BrowserTest
         await Expect(Get("privacy-message")).ToBeHiddenAsync();
     }
 
+    [Test]
+    public async Task The_demo_plays_and_each_chapter_jumps_to_its_moment()
+    {
+        // Otherwise it starts by itself.
+        await Page.EmulateMediaAsync(new() { ReducedMotion = ReducedMotion.Reduce });
+        await OpenAsync("/index.html");
+        await Get("demo-tour-play").ClickAsync();
+        // Playwright's WebKit for Linux doesn't play these files. Safari on a Mac and an iPhone does.
+        var plays = SharedBrowser.Name != "webkit" || !OperatingSystem.IsLinux();
+        if (plays)
+        {
+            await Expect(Get("demo-tour")).ToHaveAttributeAsync("data-state", "playing");
+            await Expect(Get("demo-tour-play")).ToBeHiddenAsync();
+        }
+
+        var count = await Get("demo-tour").Locator("[data-at]").CountAsync();
+        (count >= 2).IsTrue("a demo has chapters");
+        for (var number = count; number > 0; number--)
+        {
+            var chapter = Get($"demo-tour-chapter-{number}");
+            await chapter.ClickAsync();
+            if (plays)
+            {
+                await Expect(chapter).ToHaveAttributeAsync("aria-current", "");
+            }
+        }
+    }
+
     private async Task ChooseAsync(string theme)
     {
         await Get("theme-toggle").ClickAsync();

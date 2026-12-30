@@ -13,6 +13,7 @@ Items follow the [backlog standard](https://github.com/o0lp/o0lp-site/blob/main/
 
 - [x] **Copyright notice (Website).** Asked for by the owner on 2026-12-27. Done that day: every page shows “© 2026 o0lp” at the bottom, and the smoke suite checks it.
 - [x] **Firefox and WebKit (Website tests).** Done on 2026-12-28: the smoke and regression suites pass in Chromium, Firefox, and WebKit in the `website.yml` workflow.
+- [ ] **A video demo on the home page (Website).** Asked for by the owner on 2026-12-30. Built: a real browser test that finds four bugs, with its real output, and a test that plays it. Acceptance criteria: the owner approved it; it plays on the live site, on a computer and an iPhone; it is filmed again with the new failure output once that is released.
 - [ ] **An icon and a readable name in Google's results (Website).** Asked for by the owner on 2026-12-28, after Google showed a blank globe and the address twice. Built: the name in the data for search engines on the home page. The icon was a PNG already. Google takes days to weeks to show a change. Acceptance criteria: the suites pass on the live site, and Google's results show the icon and the name.
 
 ## Suggested order
