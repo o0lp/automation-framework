@@ -30,11 +30,18 @@ let count = 0;
 
 function run(runner: TestRunner, suite: string, { args = [], env, ...options }: RunOptions = {}) {
     const { extension, args: config = [] } = suites[runner];
-    return runTests(runner, join(folder, `run-${++count}`), {
+    const report = join(folder, `run-${++count}`);
+    return runTests(runner, report, {
         files: [`test/suites/${suite}.${extension}`],
         timeout: 60_000,
         args: [...config, ...args],
-        env: { GITHUB_ACTIONS: undefined, FORCE_COLOR: undefined, NO_COLOR: "1", ...env },
+        env: {
+            GITHUB_ACTIONS: undefined,
+            FORCE_COLOR: undefined,
+            NO_COLOR: "1",
+            OUTPUT: `${report}-output`,
+            ...env,
+        },
         ...options,
     });
 }
