@@ -149,7 +149,7 @@ results.push(...coverageToResults(done.check("Pages", ["/", "/cart", "/checkout"
 
 ```shell
 cd typescript
-./unreleased.sh
+npm ci
 npm run check && npm test
 ```
 

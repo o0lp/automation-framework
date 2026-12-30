@@ -37,8 +37,7 @@ jobs:
       - uses: actions/setup-node@v6
         with:
           node-version: ${{ matrix.node }}
-      - run: ./unreleased.sh
-        shell: bash
+      - run: npm ci
       - run: npm run check
         if: runner.os != 'Windows'  # Git writes other line ends there.
       - run: npm test
@@ -50,8 +49,7 @@ jobs:
       - uses: actions/setup-node@v6
         with:
           node-version: '24'
-      - run: ./unreleased.sh
-        shell: bash
+      - run: npm ci
       - run: npm pack --pack-destination "$RUNNER_TEMP"
       - name: Use the finished package as another project would
-        run: ./consumer.sh "$RUNNER_TEMP"/*.tgz "$(cat node_modules/.unreleased)"/*.tgz
+        run: ./consumer.sh "$RUNNER_TEMP"/*.tgz

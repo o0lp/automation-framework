@@ -8,6 +8,8 @@
 
 Softly.Automation is a QA automation testing framework for .NET. Use it to write API, browser, mobile, and end-to-end tests in C#, with [Softly](https://github.com/o0lp/Softly) for soft assertions, [Fetchly](https://github.com/o0lp/fetchly) for HTTP requests, and [Waitr](https://github.com/o0lp/waitr) for condition-based waits.
 
+Also for [Python](https://github.com/o0lp/automation-framework/tree/main/python) (`pip install softly-automation`) and [TypeScript](https://github.com/o0lp/automation-framework/tree/main/typescript) (`npm install --save-dev @o0lp/softly-automation`), with the same rules and the same reports. This page is about .NET.
+
 **[Documentation](https://automation-framework.o0lp.com/)** · [Getting started](https://automation-framework.o0lp.com/docs/getting-started.html) · [API reference](https://automation-framework.o0lp.com/api/Softly.Automation.Execution.html) · [Changelog](https://automation-framework.o0lp.com/changelog.html)
 
 - **One base class.** Inherit `SoftlyTest` and every Softly assertion in the test is recorded, so a test reports all of its failures and not only the first.
