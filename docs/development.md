@@ -99,4 +99,4 @@ Packing compares the public API of each package with the version in `PackageVali
 
 ## The TypeScript package
 
-`@o0lp/softly-automation` is in [`typescript/`](https://github.com/o0lp/automation-framework/tree/main/typescript), with its own version in `typescript/package.json`. The `typescript-publish.yml` workflow runs on a `typescript-vX.Y.Z` tag that matches it, tests the packed package, and publishes it to npm with a trusted publisher, from the `npm` environment. Softly, Fetchly and Waitr have to be on npm first.
+`@o0lp/softly-automation` is in [`typescript/`](https://github.com/o0lp/automation-framework/tree/main/typescript), with its own version in `typescript/package.json`. The `typescript-publish.yml` workflow runs on a `typescript-vX.Y.Z` tag that matches it, tests the packed package, and publishes it to npm with a trusted publisher, from the `npm` environment. npm trusts a workflow only for a package that exists, so the first version is published from a computer. Softly, Fetchly and Waitr have to be on npm first.
