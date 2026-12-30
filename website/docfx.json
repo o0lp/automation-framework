@@ -87,20 +87,20 @@
     },
     "fileMetadata": {
       "_description": {
-        "../docs/getting-started.md": "Set up Softly.Automation and write a first test in C#, Python or TypeScript, with NUnit, MSTest, xUnit, pytest, Vitest, Jest or Playwright.",
-        "../docs/bug-reports.md": "Failed tests in C#, Python and TypeScript that are finished bug reports: steps, expected and actual results, requests, a curl command and the build. Paste them into Jira or GitHub.",
-        "../docs/api-testing.md": "Build an API test project in C#, Python or TypeScript from start to finish: fresh data for each test, a normal case, an error, and a clear report.",
+        "../docs/getting-started.md": "Set up Softly.Automation and write a first test in C#, Python, TypeScript or Java, with NUnit, MSTest, xUnit, pytest, Vitest, Jest, Playwright, JUnit or TestNG.",
+        "../docs/bug-reports.md": "Failed tests in C#, Python, TypeScript and Java that are finished bug reports: steps, expected and actual results, requests, a curl command and the build. Paste them into Jira or GitHub.",
+        "../docs/api-testing.md": "Build an API test project in C#, Python, TypeScript or Java from start to finish: fresh data for each test, a normal case, an error, and a clear report.",
         "../docs/parallel-tests.md": "Run .NET tests in parallel with NUnit, MSTest or xUnit, keep their data apart, and find the tests that fail at random because they share something.",
         "../docs/failed-tests.md": "Find out why an automated test failed: read the report, look at what the program showed, run one test, and compare with the build server.",
         "../docs/extending.md": "Share setup across a test team in C#: inherit SoftlyTest, change the soft assertion options, or keep the base class you already have.",
         "../docs/browser-testing.md": "Browser testing in C# with Playwright or Selenium: waits for page conditions, API and UI checks in one test, and screenshots of failed tests.",
         "../docs/mobile-testing.md": "Mobile testing in C# with Appium: Android and iOS apps, websites on phones, waits, screenshots, and emulators in GitHub Actions. With examples.",
-        "../docs/running-and-reporting.md": "Run test suites in C#, Python and TypeScript with one command: retry failures, list flaky tests, and write one report in GitHub Actions.",
+        "../docs/running-and-reporting.md": "Run test suites in C#, Python, TypeScript and Java with one command: retry failures, list flaky tests, and write one report in GitHub Actions.",
         "../docs/test-pipeline.md": "Build a test automation pipeline in C# from scratch: smoke and regression suites, GitHub Actions, one report, and a check of the live site.",
         "../docs/development.md": "How to build, test, and release the Softly.Automation packages.",
-        "../docs/index.md": "Guides for Softly.Automation, a QA automation testing framework for C#, Python and TypeScript.",
+        "../docs/index.md": "Guides for Softly.Automation, a QA automation testing framework for C#, Python, TypeScript and Java.",
         "../changelog.md": "What changed in each version of Softly.Automation.",
-        "index.md": "A free QA automation testing framework for C#, Python and TypeScript. Write API, browser and end-to-end tests, and see every failed check from one run."
+        "index.md": "A free QA automation testing framework for C#, Python, TypeScript and Java. Write API, browser and end-to-end tests, and see every failed check from one run."
       }
     },
     "sitemap": {

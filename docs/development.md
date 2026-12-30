@@ -45,7 +45,7 @@ eng/build-website.sh
 
 Open it with any local web server, for example `python3 -m http.server --directory website/_site`. The build fails on a broken link.
 
-The Python and TypeScript examples of the guides that start with the name of their file are run with the released packages, on Linux or a Mac:
+The Python, TypeScript and Java examples of the guides that start with the name of their file are run with the released packages, on Linux or a Mac:
 
 ```shell
 node eng/guide-examples.mjs

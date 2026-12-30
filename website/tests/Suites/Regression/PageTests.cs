@@ -115,8 +115,9 @@ public sealed class PageTests : BrowserTest
         {
             ["python"] = Page.Locator("article pre", new() { HasText = "from softly import verify" }),
             ["typescript"] = Page.Locator("article pre", new() { HasText = "from \"@o0lp/softly\"" }),
+            ["java"] = Page.Locator("article pre", new() { HasText = "import static com.o0lp.softly" }),
         };
-        await Expect(Get("language-select").Locator("option")).ToHaveTextAsync(["C#", "Python", "TypeScript"]);
+        await Expect(Get("language-select").Locator("option")).ToHaveTextAsync(["C#", "Python", "TypeScript", "Java"]);
         await Expect(csharp).ToBeVisibleAsync();
         foreach (var (language, code) in others)
         {

@@ -4,7 +4,7 @@ title: QA automation testing framework
 ---
 
 <section class="hero" data-testid="hero">
-<h1>A QA automation testing framework for C#, Python and <span class="word">TypeScript</span></h1>
+<h1>A QA automation testing framework for C#, Python, <span class="word">TypeScript</span> and Java</h1>
 <p>Write API, browser, mobile, and end-to-end tests in the test framework that you have. When a test fails, it writes the bug report for you, with every problem it found.</p>
 <p class="actions"><a class="go" href="#install" data-testid="get-started-link">Install and use</a> <a href="../docs/getting-started.md" data-testid="guide-link">Read the guide</a> <a href="https://github.com/o0lp/automation-framework" data-testid="github-link">See it on GitHub</a> <button type="button" data-tour data-testid="tour-start">Take the tour</button></p>
 <svg viewBox="0 0 900 400" role="img" aria-label="Eighteen example tests run in three processes and end in one report: sixteen passed, one failed, and one was flaky">
@@ -167,6 +167,23 @@ Then add `setupFiles: ["@o0lp/softly-automation/vitest"]` to `test` in `vitest.c
 
 <!-- end -->
 
+<!-- only:java -->
+
+You need [Java](https://adoptium.net), version 17 or later, and JUnit or TestNG. Add this to the dependencies in your `pom.xml`:
+
+```xml
+<dependency>
+  <groupId>com.o0lp</groupId>
+  <artifactId>softly-automation</artifactId>
+  <version>0.1.0</version>
+  <scope>test</scope>
+</dependency>
+```
+
+With JUnit, also add the line `junit.jupiter.extensions.autodetection.enabled=true` to `src/test/resources/junit-platform.properties`. [Getting started](../docs/getting-started.md) has Gradle and TestNG too.
+
+<!-- end -->
+
 ### Write a test
 
 This example calls the free API of [Testers Playground](https://testersplayground.com/), so you can run it as it is:
@@ -230,7 +247,32 @@ test("reads a product", async () => {
 });
 ```
 
-Run it with `dotnet test`, `pytest` or `npx vitest run`. Each check is recorded and the test continues. At the end, the test fails with every check that failed.
+```java
+// src/test/java/shop/ProductTest.java
+package shop;
+
+import static com.o0lp.softly.Softly.verify;
+
+import com.o0lp.fetchly.Client;
+import org.junit.jupiter.api.Test;
+
+class ProductTest {
+    // The header gives you your own copy of the shop's data.
+    final Client shop = new Client(
+            "https://testersplayground.com/api/", it -> it.header("X-Sandbox-Id", "my-first-test"));
+
+    @Test
+    void readsAProduct() {
+        var response = shop.get("products/1");
+
+        verify(response).isOk();
+        verify(response.text()).containsText("price");
+        verify(response.text()).containsText("stock");
+    }
+}
+```
+
+Run it with `dotnet test`, `pytest`, `npx vitest run` or `mvn test`. Each check is recorded and the test continues. At the end, the test fails with every check that failed.
 
 <!-- only:csharp -->
 
@@ -253,7 +295,7 @@ Run it with `dotnet test`, `pytest` or `npx vitest run`. Each check is recorded 
 - **Phones too.** [Test Android and iOS apps](../docs/mobile-testing.md) with Appium, and websites on phone screens.
 - **No fixed delays.** [Waitr](https://github.com/o0lp/waitr) waits until a condition is met.
 - **Honest reports.** [Run your suites with one command](../docs/running-and-reporting.md), retry failures, and see flaky tests by name. A crash or a missing result always counts as a failure.
-- **The same in every language.** C#, Python and TypeScript have the same rules and the same report, so a team can mix them.
+- **The same in every language.** C#, Python, TypeScript and Java have the same rules and the same report, so a team can mix them.
 
 ## Practice on a site that is made for tests
 
@@ -267,19 +309,19 @@ You need no app of your own to start. [Testers Playground](https://testersplaygr
 
 ### Which test frameworks does it work with?
 
-In C#: NUnit, MSTest, xUnit v2, and xUnit v3. In Python: pytest. In TypeScript and JavaScript: Vitest, Jest, Playwright, and `node:test`.
+In C#: NUnit, MSTest, xUnit v2, and xUnit v3. In Python: pytest. In TypeScript and JavaScript: Vitest, Jest, Playwright, and `node:test`. In Java: JUnit 5 and 6, and TestNG.
 
 ### Can I add it to tests that I already have?
 
-Yes. In C#, add the package for your test framework and change the base class of one test class at a time. In Python and TypeScript, install the package and use `verify` where you want it. Your other tests keep working as before.
+Yes. In C#, add the package for your test framework and change the base class of one test class at a time. In Python, TypeScript and Java, install the package and use `verify` where you want it. Your other tests keep working as before.
 
 ### Can it test mobile apps?
 
-Yes, Android and iOS apps, and websites in the browser of a phone. This uses Appium, so you need its free server and a device, an emulator, or a simulator. iOS also needs a Mac. [Mobile testing](../docs/mobile-testing.md) shows how to set it up in C#. Python and TypeScript have no example for phones yet.
+Yes, Android and iOS apps, and websites in the browser of a phone. This uses Appium, so you need its free server and a device, an emulator, or a simulator. iOS also needs a Mac. [Mobile testing](../docs/mobile-testing.md) shows how to set it up in C#. The other languages have no example for phones yet.
 
 ### Which versions are supported?
 
-Python 3.11 or later, and Node.js 22.21, 24.5 or later. The C# packages target .NET 8, 9, 10, and 11, and .NET Standard 2.0 and 2.1. `Softly.Automation.Execution` needs .NET 8 or later.
+Python 3.11 or later, Node.js 22.21, 24.5 or later, and Java 17 or later. The C# packages target .NET 8, 9, 10, and 11, and .NET Standard 2.0 and 2.1. `Softly.Automation.Execution` needs .NET 8 or later.
 
 ### What does it cost?
 
