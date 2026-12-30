@@ -36,7 +36,7 @@ import java.util.Map;
 import org.junit.jupiter.api.Test;
 
 class TodoTest {
-    final Client practice = new Client("https://practice-automation.o0lp.com/api");
+    final Client practice = new Client("https://testersplayground.com/api");
 
     @Test
     void addsATask() {
@@ -52,16 +52,16 @@ class TodoTest {
 }
 ```
 
-It runs as it is, against our [practice site](https://practice-automation.o0lp.com), which is made for trying out tests. Send an empty title, and every failed check is reported, not only the first. The report also has what the test did, without a line of code for it. This one is shortened:
+It runs as it is, against our [practice site](https://testersplayground.com), which is made for trying out tests. Send an empty title, and every failed check is reported, not only the first. The report also has what the test did, without a line of code for it. This one is shortened:
 
 ```markdown
 # TodoTest.addsATask: the task is added (expected 201, but was 422) and 1 more
 
 ## Steps to reproduce
 
-1. Send `GET https://practice-automation.o0lp.com/api/todos`. The answer is 200 OK.
+1. Send `GET https://testersplayground.com/api/todos`. The answer is 200 OK.
 2. Wait for the practice site to answer. This succeeds.
-3. Send `POST https://practice-automation.o0lp.com/api/todos`. The answer is 422 Unprocessable Entity.
+3. Send `POST https://testersplayground.com/api/todos`. The answer is 422 Unprocessable Entity.
 4. To do all of this automatically, run the test: `mvn test -Dtest=shop.TodoTest#addsATask`
 
 ## Last request and its response

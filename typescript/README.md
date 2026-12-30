@@ -29,7 +29,7 @@ import { verify } from "@o0lp/softly";
 import { waitUntil } from "@o0lp/waitr";
 import { test } from "vitest";
 
-const practice = new Client("https://practice-automation.o0lp.com/api");
+const practice = new Client("https://testersplayground.com/api");
 const isUp = async () => (await practice.get("todos")).status === 200;
 
 test("adds a task", async () => {
@@ -42,16 +42,16 @@ test("adds a task", async () => {
 });
 ```
 
-It runs as it is, against our [practice site](https://practice-automation.o0lp.com), which is made for trying out tests. Send an empty title, and every failed check is reported, not only the first. The report also has what the test did, without a line of code for it. This one is shortened:
+It runs as it is, against our [practice site](https://testersplayground.com), which is made for trying out tests. Send an empty title, and every failed check is reported, not only the first. The report also has what the test did, without a line of code for it. This one is shortened:
 
 ```markdown
 # todos > adds a task: the task is added (expected 201, but was 422) and 1 more
 
 ## Steps to reproduce
 
-1. Send `GET https://practice-automation.o0lp.com/api/todos`. The answer is 200 OK.
+1. Send `GET https://testersplayground.com/api/todos`. The answer is 200 OK.
 2. Wait for the practice site to answer. This succeeds.
-3. Send `POST https://practice-automation.o0lp.com/api/todos`. The answer is 422 Unprocessable Entity.
+3. Send `POST https://testersplayground.com/api/todos`. The answer is 422 Unprocessable Entity.
 4. To do all of this automatically, run the test: `npx vitest run tests/todos.test.ts -t "adds a task"`
 
 ## Last request and its response
