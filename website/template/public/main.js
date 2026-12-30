@@ -91,4 +91,7 @@ function complete() {
 new MutationObserver(complete).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['disabled'] });
 complete();
 
+// The home page has a demo video.
+if (has('[data-demo]')) import('./demo.js');
+
 export default {};

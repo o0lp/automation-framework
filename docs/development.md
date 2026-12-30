@@ -63,6 +63,8 @@ The `website.yml` workflow builds the site for every pull request that changes i
 
 The colors and type are in `website/template/public/main.css`, the home page is `website/index.md`, and `website/social.png` (1200 × 630) is shown when somebody shares a link. `eng/build-website.sh` adds the tags for search engines, such as the name that Google shows above the address.
 
+The home page has a demo video. It is filmed in [o0lp/o0lp-site](https://github.com/o0lp/o0lp-site/blob/main/docs/demo-videos.md#film-the-packages), from a real test with the published packages. That writes the files in `website/video` and the part of `website/index.md` between the two `demo` comments, so do not edit that part by hand. Film it again after a release that changes what a failed test prints. `website/template/public/demo.js` is a copy of `shared/demo.js` there.
+
 ### The address
 
 The site moved from `o0lp.github.io/automation-framework` to `automation-framework.o0lp.com` in December 2026. GitHub redirects the old address, which is in packages up to 0.5.1. Keep the custom domain in [Settings > Pages](https://github.com/o0lp/automation-framework/settings/pages), and the CNAME record `automation-framework` to `o0lp.github.io` with the proxy status "DNS only" in Cloudflare, or those links stop working.
