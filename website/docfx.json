@@ -86,6 +86,9 @@
     "fileMetadata": {
       "_description": {
         "../docs/getting-started.md": "Create a .NET QA automation test project with one command, or add Softly.Automation to NUnit, MSTest or xUnit. With C# examples.",
+        "../docs/api-testing.md": "Build an API test project in C# from start to finish: a base class with fresh data for each test, a normal case, an error, and a clear report.",
+        "../docs/parallel-tests.md": "Run .NET tests in parallel with NUnit, MSTest or xUnit, keep their data apart, and find the tests that fail at random because they share something.",
+        "../docs/failed-tests.md": "Find out why an automated test failed: read the report, look at what the program showed, run one test, and compare with the build server.",
         "../docs/extending.md": "Share setup across a test team in C#: inherit SoftlyTest, change the soft assertion options, or keep the base class you already have.",
         "../docs/browser-testing.md": "Browser testing in C# with Playwright or Selenium: waits for page conditions, API and UI checks in one test, and screenshots of failed tests.",
         "../docs/mobile-testing.md": "Mobile testing in C# with Appium: Android and iOS apps, websites on phones, waits, screenshots, and emulators in GitHub Actions. With examples.",

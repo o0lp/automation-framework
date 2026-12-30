@@ -107,6 +107,46 @@ public sealed class PageTests : BrowserTest
     }
 
     [Test]
+    public async Task The_dropdown_switches_the_programming_language()
+    {
+        // The packages are for C# only so far, so give the page a second language, as docs/ will have it.
+        await Page.RouteAsync($"**{Guide}*", async route =>
+        {
+            var response = await route.FetchAsync();
+            const string more = """
+                <pre><code class="lang-python">verify(order)</code></pre>
+                <!-- only:csharp --><p>Only for C#.</p><!-- end -->
+                <!-- only:python --><p>Only for Python.</p><!-- end -->
+                """;
+            var html = new Regex("(<pre><code class=\"lang-csharp\">.*?</pre>)", RegexOptions.Singleline).Replace(await response.TextAsync(), $"$1{more}", 1);
+            await route.FulfillAsync(new() { Response = response, Body = html });
+        });
+        await OpenAsync(Guide);
+        var csharp = Page.Locator("article pre", new() { HasText = "NUnit.Framework" });
+        var python = Page.Locator("article pre", new() { HasText = "verify(order)" });
+        await Expect(csharp).ToBeVisibleAsync();
+        await Expect(python).ToBeHiddenAsync();
+        await Expect(Page.GetByText("Only for Python.")).ToBeHiddenAsync();
+
+        await Get("language-select").SelectOptionAsync("python");
+        await Expect(python).ToBeVisibleAsync();
+        await Expect(csharp).ToBeHiddenAsync();
+        await Expect(Page.GetByText("Only for Python.")).ToBeVisibleAsync();
+        await Expect(Page.GetByText("Only for C#.")).ToBeHiddenAsync();
+
+        await Page.ReloadAsync();
+        await ReadyAsync();
+        await Expect(python).ToBeVisibleAsync();
+    }
+
+    [Test]
+    public async Task There_is_no_dropdown_with_one_language()
+    {
+        await OpenAsync(Guide);
+        await Expect(Get("language-select")).ToHaveCountAsync(0);
+    }
+
+    [Test]
     public async Task On_a_phone_both_menus_open()
     {
         await Page.SetViewportSizeAsync(390, 800);

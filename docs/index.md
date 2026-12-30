@@ -3,7 +3,10 @@
 Softly.Automation is a QA automation testing framework for .NET, for API, browser, mobile, and end-to-end tests.
 
 - [Getting started](getting-started.md): test-framework base classes, with an example for each runner.
+- [Test an API](api-testing.md): a small project from start to finish, with a base class, a normal case, and an error.
 - [Extending the base class](extending.md): shared setup for a team, assertion options, and existing base classes.
+- [Run tests in parallel](parallel-tests.md): what each test may not share, and how to find tests that depend on each other.
+- [Find out why a test failed](failed-tests.md): from the report to a test that fails only on the build server.
 - [Running programs and reporting](running-and-reporting.md): desktop programs, budgets, split and retried suites, and merged reports.
 - [Test pipeline from scratch](test-pipeline.md): smoke and regression suites in GitHub Actions, from an empty folder to a check of the live site.
 - [Browser testing](browser-testing.md): optional Selenium and Playwright packages, waits, and screenshots of failed tests.
