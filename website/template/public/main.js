@@ -20,6 +20,51 @@ const REPAIRS = [
   ['.icons .dropdown-toggle', { role: 'button', href: '#' }], ['pre code', { tabindex: '0' }],
 ];
 
+// The dropdown for the programming language. Code in several languages stands directly below each other in docs/, so that GitHub shows
+// all of it. Here, the reader sees one of them. "<!-- only:python -->" to "<!-- end -->" holds text for one language.
+const LANGUAGES = { csharp: 'C#', python: 'Python', typescript: 'TypeScript', java: 'Java' };
+
+function chooseLanguage() {
+  const article = document.querySelector('article');
+  if (!article) return;
+  const languageOf = (element) => element?.matches('pre')
+    ? Object.keys(LANGUAGES).find((id) => element.querySelector('code')?.classList.contains(`lang-${id}`)) : undefined;
+  const parts = [];
+  for (const pre of article.querySelectorAll('pre')) {
+    const own = languageOf(pre);
+    const others = [languageOf(pre.previousElementSibling), languageOf(pre.nextElementSibling)];
+    if (own && others.some((other) => other && other !== own)) parts.push([own, pre]);
+  }
+  const comments = document.createTreeWalker(article, NodeFilter.SHOW_COMMENT);
+  while (comments.nextNode()) {
+    const only = comments.currentNode.data.match(/^ only:(\w+) $/)?.[1];
+    for (let node = comments.currentNode.nextSibling; only && node && node.data !== ' end '; node = node.nextSibling) {
+      if (node.nodeType === Node.ELEMENT_NODE) parts.push([only, node]);
+    }
+  }
+  const offered = Object.keys(LANGUAGES).filter((id) => parts.some(([language]) => language === id));
+  if (offered.length < 2) return;
+
+  let saved = new URLSearchParams(location.search).get('lang');
+  try { saved ??= localStorage.getItem('code-language'); } catch { /* Then the first language shows. */ }
+  const label = document.createElement('label');
+  label.className = 'code-language';
+  const select = document.createElement('select');
+  select.className = 'form-select';
+  select.dataset.testid = 'language-select';
+  select.append(...offered.map((id) => new Option(LANGUAGES[id], id)));
+  select.value = offered.includes(saved) ? saved : offered[0];
+  const show = () => { for (const [language, element] of parts) element.hidden = language !== select.value; };
+  select.addEventListener('change', () => {
+    show();
+    try { localStorage.setItem('code-language', select.value); } catch { /* Then it holds for this page only. */ }
+  });
+  label.append('Code in', select);
+  article.querySelector('h1')?.after(label);
+  show();
+}
+chooseLanguage();
+
 const has = (selector) => document.querySelector(selector) !== null;
 
 function complete() {
