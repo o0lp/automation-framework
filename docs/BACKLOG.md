@@ -5,7 +5,7 @@ Items follow the [backlog standard](https://github.com/o0lp/o0lp-site/blob/main/
 
 ## Reports
 
-- [ ] **Failures that are finished bug reports (Reports).** Built on 2026-12-30 for 0.8.0, the owner's request: copy the output of a failed test into a work item without editing. Acceptance criteria: a failed test in each of the four frameworks has the steps, the results, the last request, the build, and no secret in its message; the summary has a report for every failure; the copy button was tried in a real job summary on GitHub; Softly, Fetchly, and Waitr 1.2.0 and this version are on nuget.org.
+- [ ] **Failures that are finished bug reports (Reports).** Built on 2026-12-30 for 0.8.0, the owner's request: copy the output of a failed test into a work item without editing. Acceptance criteria: a failed test in each of the four frameworks has the steps, the results, the last request, the build, and no secret in its message; the summary has a report for every failure; the copy button was tried in a real job summary on GitHub; Softly, Fetchly, and Waitr 1.2.0 and this version are on nuget.org. Checked on 2026-12-30: 0.8.0 and the versions of Softly, Fetchly, and Waitr that it needs are on nuget.org, and a failed NUnit test with the packages from there has the right report. Still open: the copy button in a real job summary.
 
 ## Languages
 
@@ -37,6 +37,6 @@ Items follow the [backlog standard](https://github.com/o0lp/o0lp-site/blob/main/
 
 ## Suggested order
 
-1. **Failures that are finished bug reports.** Publish 0.8.0. The versions of Softly, Fetchly, and Waitr that it needs are on nuget.org.
+1. **Failures that are finished bug reports.** Version 0.8.0 is published. Try the copy button in a real job summary on GitHub.
 2. **Softly.Automation for Python,** after Softly, Fetchly and Waitr are on PyPI. Then its browsers, phones and template.
 3. **Softly.Automation for TypeScript,** after the other three are on npm. Then Java, after they are on Maven Central.
