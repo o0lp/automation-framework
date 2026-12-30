@@ -20,7 +20,7 @@ The test fails once, at its end, so a stack trace doesn't show which check faile
 
 - **An API test:** look at the last requests in the report. Repeat the last one with its `curl` command, after you put your own token back in.
 - **A browser test:** save [a screenshot of each failed test](browser-testing.md#screenshots-of-failed-tests).
-- **A wait that timed out:** [give it a description](https://waitr.o0lp.com/docs/clear-message), and wait for a value with `UntilValueAsync` (`until` of `wait_until` in Python and `waitUntil` in TypeScript), so that the report shows the last one.
+- **A wait that timed out:** [give it a description](https://waitr.o0lp.com/docs/clear-message), and wait for a value with `UntilValueAsync` (`until` of `wait_until` in Python and `waitUntil` in TypeScript, and the second argument of `until` in Java), so that the report shows the last one.
 
 ## 3. Run only that test
 
@@ -46,6 +46,14 @@ pytest "tests/test_cart.py::test_keeps_what_was_added"
 
 ```shell
 npx vitest run tests/cart.test.ts -t "keeps what was added"
+```
+
+<!-- end -->
+
+<!-- only:java -->
+
+```shell
+mvn test -Dtest=shop.CartTest#keepsWhatWasAdded
 ```
 
 <!-- end -->
@@ -100,6 +108,16 @@ SOFTLY_BUG_REPORT_FILE=failures.md npx vitest run --reporter=default --reporter=
 
 <!-- end -->
 
+<!-- only:java -->
+
+Keep the reports of all failures in a file. Maven saves the results of every test for your build server in `target/surefire-reports` by itself:
+
+```shell
+SOFTLY_BUG_REPORT_FILE=failures.md mvn test
+```
+
+<!-- end -->
+
 ## When a test passes but should not
 
 <!-- only:csharp -->
@@ -120,6 +138,13 @@ SOFTLY_BUG_REPORT_FILE=failures.md npx vitest run --reporter=default --reporter=
 
 - Does `verify(...)` have a check behind it? `verify(order)` alone checks nothing.
 - Is every request and wait awaited?
+
+<!-- end -->
+
+<!-- only:java -->
+
+- Does `verify(...)` have a check behind it? `verify(order)` alone checks nothing.
+- Does Maven run the class? By itself it only takes names that start or end with `Test`, or end with `Tests` or `TestCase`.
 
 <!-- end -->
 

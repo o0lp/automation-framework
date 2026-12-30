@@ -22,9 +22,15 @@ They are in `@o0lp/softly-automation`, for Vitest, Jest, Playwright and `node:te
 
 <!-- end -->
 
+<!-- only:java -->
+
+They are in the package `com.o0lp.automation`, which comes with [the dependency](getting-started.md). `TestRunner` also needs `org.junit.platform:junit-platform-launcher` in your tests, in the version of your JUnit, and for TestNG `org.junit.support:testng-engine`.
+
+<!-- end -->
+
 ## One command for everything
 
-This runs a test suite and a program with a self-test, checks its numbers, and then exits with 0 or 1. In C#, it is the whole of a console project, which also reads a Unity result file. In Python it is a file `checks.py`, and in TypeScript `checks.mjs`:
+This runs a test suite and a program with a self-test, checks its numbers, and then exits with 0 or 1. In C#, it is the whole of a console project, which also reads a Unity result file. In Python it is a file `checks.py`, in TypeScript `checks.mjs`, and in Java a class next to your tests, which [starts with Maven](#reports):
 
 ```csharp
 using Softly.Automation.Execution;
@@ -101,6 +107,41 @@ writeReport(report, "test-results/report");
 process.exitCode = report.exitCode;
 ```
 
+```java
+// src/test/java/shop/Checks.java
+package shop;
+
+import com.o0lp.automation.Budget;
+import com.o0lp.automation.Program;
+import com.o0lp.automation.TestReport;
+import com.o0lp.automation.TestRunner;
+import java.nio.file.Path;
+import java.time.Duration;
+import java.util.ArrayList;
+import java.util.List;
+
+public class Checks {
+    public static void main(String[] args) throws Exception {
+        var results = new ArrayList<>(TestRunner.run(
+                Path.of("target/results"), it -> it.retries(1).timeout(Duration.ofMinutes(20))));
+
+        var game = Program.run(
+                List.of("builds/game", "--self-test", "numbers.json"),
+                it -> it.timeout(Duration.ofMinutes(10)).resultFile(Path.of("numbers.json")));
+        results.add(game.toTestResult("Game", "Self-test"));
+        if (game.succeeded()) {
+            var budgets = List.of(
+                    Budget.atMost("Frame time", 16.6, "ms"), Budget.atLeast("Frames per second", 60, ""));
+            results.addAll(Budget.check("Speed", budgets, game.readResultFile()));
+        }
+
+        var report = new TestReport("Game checks", results);
+        report.write(Path.of("target/report"));
+        System.exit(report.exitCode());
+    }
+}
+```
+
 ## Programs
 
 <!-- only:csharp -->
@@ -138,9 +179,20 @@ process.exitCode = report.exitCode;
 
 <!-- end -->
 
+<!-- only:java -->
+
+`Program.run` returns the exit code, the output, and the duration. A failing exit code or a timeout is a result, not an exception. A program that cannot be started is an exception.
+
+- At the time limit, only the process that was started and the processes it started are stopped.
+- Standard input is closed, so a program that waits for input does not hang.
+- `resultFile` is deleted before the program starts. A file left by an earlier run is never read as the result of this one. A relative path is resolved against `directory`.
+- Output is read as UTF-8. Set `charset` for a program that writes in another one, and `maxOutputCharacters` to keep more or less of it.
+
+<!-- end -->
+
 ## Budgets
 
-`Budget.Check` (`check_budgets` in Python, `checkBudgets` in TypeScript) returns one result per budget. A budget with no measurement fails, and so does a measurement that is not a number. Decide what to measure (a median, a 95th percentile) in the program itself.
+`Budget.Check` (`check_budgets` in Python, `checkBudgets` in TypeScript, `Budget.check` in Java) returns one result per budget. A budget with no measurement fails, and so does a measurement that is not a number. Decide what to measure (a median, a 95th percentile) in the program itself.
 
 ## Splitting and retries
 
@@ -178,6 +230,19 @@ process.exitCode = report.exitCode;
 - A test process that crashes or reaches its time limit is always a failure, and a retry cannot clear it. The tests that were found and have no result are listed as failed. Jest and `node:test` only tell which tests a file has when it ends, so with those a crash is one failure for the whole run.
 - What goes wrong outside of a test is a failure too, such as a file that can't be loaded.
 - To choose tests, use `files`, or an option of the test runner in `args`, such as `["--project=firefox"]`.
+- Each run gets its own folder in the results directory. Old folders are not deleted.
+
+<!-- end -->
+
+<!-- only:java -->
+
+`TestRunner.run` starts the tests of your project in a Java process of their own, and accounts for every test that it finds. It runs JUnit and TestNG.
+
+- To run tests at the same time, use the settings of JUnit, such as `parameter("junit.jupiter.execution.parallel.enabled", "true")`. It doesn't read the settings of Surefire or of Gradle's `test` task.
+- With `retries`, only tests that reported a failure run again. A test that then passes is flaky: it keeps its first failure message, and the report lists it. It does not fail the report unless you make it with `new TestReport(title, results, true)`.
+- A test process that crashes, reaches its time limit or is ended by `System.exit` is always a failure, and a retry cannot clear it. The tests that were found and have no result are listed as failed.
+- What goes wrong outside of a test is a failure too, such as a `@BeforeAll` that throws.
+- To choose tests, use `packages("shop.cart")`, `classes(CartTest.class)` or `tags("smoke")`.
 - Each run gets its own folder in the results directory. Old folders are not deleted.
 
 <!-- end -->
@@ -223,6 +288,18 @@ const results = await runTests("playwright", "test-results", { env });
 const done = CoverageEvidence.readPassed("test-results/evidence", results);
 results.push(...coverageToResults(done.check("Pages", ["/", "/cart", "/checkout"])));
 const report = new TestReport("Shop checks", results);
+```
+
+```java
+import com.o0lp.automation.*;
+
+var folder = Path.of("target/evidence").toAbsolutePath();
+CoverageEvidence.clear(folder);
+var results = new ArrayList<>(TestRunner.run(
+        Path.of("target/results"), it -> it.variable(CoverageEvidence.DIRECTORY, folder.toString())));
+var done = CoverageEvidence.readPassed(folder, results);
+results.addAll(CoverageItem.toResults(done.check("Pages", List.of("/", "/cart", "/checkout"))));
+var report = new TestReport("Shop checks", results);
 ```
 
 - Only a test that passed counts, also when it passed on a retry. When several cases share a name, all of them must pass.
@@ -273,9 +350,30 @@ test("the cart opens", async ({ page }) => {
 
 <!-- end -->
 
+<!-- only:java -->
+
+The test side is ready to use. `evidence` saves what a test notes, and `attach` puts a file in the report, next to the result of the test:
+
+```java
+import static com.o0lp.automation.CurrentTest.attach;
+import static com.o0lp.automation.CurrentTest.evidence;
+
+@Test
+void theCartOpens() {
+    page.navigate("/cart");
+    page.screenshot(new Page.ScreenshotOptions().setPath(Path.of("target/cart.png")));
+    attach(Path.of("target/cart.png")); // In the report, next to the result of this test.
+    evidence("Pages", "/cart");
+}
+```
+
+`CoverageItem.toMarkdown` makes a table of the coverage.
+
+<!-- end -->
+
 ## Reports
 
-`ReportWriter.Write` (`write_report` in Python, `writeReport` in TypeScript) creates `summary.md`, `junit.xml`, and an `attachments` folder. The exit code of the `TestReport` is 1 when something failed and also when no test ran at all.
+`ReportWriter.Write` (`write_report` in Python, `writeReport` in TypeScript, `report.write` in Java) creates `summary.md`, `junit.xml`, and an `attachments` folder. The exit code of the `TestReport` is 1 when something failed and also when no test ran at all.
 
 Each failed or flaky result in `summary.md` is a bug report in a block of its own, which GitHub shows with a copy button. If the test wrote a [bug report](bug-reports.md), it is that one. Otherwise the report has the message, the stack trace, the pipeline, and the names of the attachments. Only a report from Softly has its secrets masked.
 
@@ -338,6 +436,22 @@ This example runs the console project from [One command for everything](#one-com
   with:
     name: test-report
     path: test-results/report
+```
+
+<!-- end -->
+
+<!-- only:java -->
+
+```yaml
+- run: mvn -B test-compile exec:java -Dexec.mainClass=shop.Checks -Dexec.classpathScope=test
+- run: cat target/report/summary.md >> "$GITHUB_STEP_SUMMARY"
+  if: always()
+  shell: bash
+- uses: actions/upload-artifact@v7
+  if: always()
+  with:
+    name: test-report
+    path: target/report
 ```
 
 <!-- end -->

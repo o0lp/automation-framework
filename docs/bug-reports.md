@@ -66,7 +66,34 @@ test("accepts an order", async () => {
 });
 ```
 
-writes a report when it fails, between two lines that say what to copy. This is the one of C#. In Python and TypeScript it has the same parts, with their own command, runtime and values:
+```java
+import static com.o0lp.softly.Softly.verify;
+
+import com.o0lp.fetchly.Client;
+import com.o0lp.waitr.Waiter;
+import java.time.Duration;
+import java.util.Map;
+import org.junit.jupiter.api.Test;
+
+class OrderTest {
+    final Client shop = new Client("https://shop.test/");
+
+    @Test
+    void acceptsAnOrder() {
+        Waiter.upTo(Duration.ofSeconds(30))
+                .describedAs("the shop to start")
+                .until(() -> shop.get("health").isSuccess());
+
+        var response = shop.post("orders", it -> it
+                .json(Map.of("item", "chair", "password", "a secret"))
+                .header("Authorization", "Bearer " + System.getenv("SHOP_TOKEN")));
+
+        verify(response, "the order is accepted").isCreated();
+    }
+}
+```
+
+writes a report when it fails, between two lines that say what to copy. This is the one of C#. In Python, TypeScript and Java it has the same parts, with their own command, runtime and values:
 
 ````markdown
 # OrderTests.AcceptsAnOrder: the order is accepted (expected Created, but was InternalServerError)
@@ -154,6 +181,12 @@ import { setEnvironment } from "@o0lp/softly";
 setEnvironment("Shop version", "4.2.0");
 ```
 
+```java
+import static com.o0lp.softly.Softly.setEnvironment;
+
+setEnvironment("Shop version", "4.2.0");
+```
+
 In a test, describe a step of your own, and add evidence. Evidence is only read when the test fails:
 
 ```csharp
@@ -173,6 +206,14 @@ import { addReportSection, step } from "@o0lp/softly";
 
 step("Add two chairs to the cart");
 addReportSection("Text on the page", () => page.text);
+```
+
+```java
+import static com.o0lp.softly.Softly.addReportSection;
+import static com.o0lp.softly.Softly.step;
+
+step("Add two chairs to the cart");
+addReportSection("Text on the page", () -> page.innerText("body"));
 ```
 
 ## Copy it with one click
@@ -206,6 +247,15 @@ On GitHub, the summary of a run shows a copy button on each report. Set this var
 
 <!-- end -->
 
+<!-- only:java -->
+
+```yaml
+- run: SOFTLY_BUG_REPORT_FILE="$GITHUB_STEP_SUMMARY" mvn -B test
+  shell: bash
+```
+
+<!-- end -->
+
 If you run your suites [with one command](running-and-reporting.md), you don't need the variable. [Its summary](running-and-reporting.md#reports) has the report of every failure, also of tests without Softly, of programs, and of budgets.
 
 ## Keep secrets out
@@ -232,6 +282,12 @@ import { recording } from "@o0lp/softly-automation";
 recording.enabled = false;
 ```
 
+```java
+import com.o0lp.automation.Recording;
+
+Recording.setEnabled(false);
+```
+
 Set the environment variable `SOFTLY_BUG_REPORTS=false` to get the short list of failures instead of reports. This also stops the recording.
 
 ## Limits
@@ -254,6 +310,12 @@ Set the environment variable `SOFTLY_BUG_REPORTS=false` to get the short list of
 <!-- only:typescript -->
 
 - When tests of one file run at the same time, such as with `test.concurrent`, put each in `softScope` of Softly. Otherwise nobody can tell whose requests they are.
+
+<!-- end -->
+
+<!-- only:java -->
+
+- Threads that your test starts belong to it. A thread of a shared pool can't know its test, so when several tests run at the same time, a check there throws an error that says so.
 
 <!-- end -->
 

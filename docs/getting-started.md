@@ -1,6 +1,6 @@
-# Getting started with test automation in C#, Python and TypeScript
+# Getting started with test automation in C#, Python, TypeScript and Java
 
-Softly.Automation works in the test framework that you have: NUnit, MSTest and xUnit for C#, pytest for Python, and Vitest, Jest, Playwright and `node:test` for TypeScript and JavaScript.
+Softly.Automation works in the test framework that you have: NUnit, MSTest and xUnit for C#, pytest for Python, Vitest, Jest, Playwright and `node:test` for TypeScript and JavaScript, and JUnit and TestNG for Java.
 
 <!-- only:csharp -->
 
@@ -89,6 +89,32 @@ It works from JavaScript in the same way.
 
 <!-- end -->
 
+<!-- only:java -->
+
+## Install it for Java
+
+You need Java 17 or later, and JUnit 5 or 6, or TestNG 7.5 or later. Add this to the dependencies in your `pom.xml`. With Gradle, it is `testImplementation 'com.o0lp:softly-automation:0.1.0'`:
+
+```xml
+<dependency>
+  <groupId>com.o0lp</groupId>
+  <artifactId>softly-automation</artifactId>
+  <version>0.1.0</version>
+  <scope>test</scope>
+</dependency>
+```
+
+Then switch it on for your test framework:
+
+| Test framework | Setup |
+|---|---|
+| JUnit | `junit.jupiter.extensions.autodetection.enabled=true` in `src/test/resources/junit-platform.properties` |
+| TestNG | Nothing |
+
+Without the line for JUnit, a failed check stops the test at once, and there is no bug report. There is no base class. The package brings Softly, Fetchly and Waitr with it.
+
+<!-- end -->
+
 ## Examples
 
 <!-- only:csharp -->
@@ -138,6 +164,27 @@ test("reports every failure", () => {
     verify(order.status).isEqualTo("Open");
     verify(order.lines).isEqualTo(2);
 });
+```
+
+```java
+// src/test/java/shop/OrderTest.java
+package shop;
+
+import static com.o0lp.softly.Softly.verify;
+
+import org.junit.jupiter.api.Test;
+
+class OrderTest {
+    record Order(String status, int lines) {}
+
+    @Test
+    void reportsEveryFailure() {
+        var order = new Order("Open", 2);
+
+        verify(order.status()).isEqualTo("Open");
+        verify(order.lines()).isEqualTo(2);
+    }
+}
 ```
 
 <!-- only:csharp -->

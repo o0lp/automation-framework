@@ -33,6 +33,12 @@ Add the package to `vitest.config.ts`, as in [Getting started](getting-started.m
 
 <!-- end -->
 
+<!-- only:java -->
+
+Add the package to your `pom.xml`, and the line for JUnit, as in [Getting started](getting-started.md).
+
+<!-- end -->
+
 ## 2. Put what all tests need in one place
 
 - The address comes from the environment variable `BASE_URL`, so that the same tests can check your test server and the live site. In TypeScript it is `API_URL`, because Vitest uses `BASE_URL` for something else.
@@ -103,9 +109,27 @@ export function openShop(): Client {
 }
 ```
 
+```java
+// src/test/java/shop/Shop.java
+package shop;
+
+import com.o0lp.fetchly.Client;
+import java.time.Duration;
+import java.util.UUID;
+
+final class Shop {
+    /** Call it once in each test, so that each has its own data. */
+    static Client open() {
+        var address = System.getenv().getOrDefault("BASE_URL", "https://testersplayground.com/api/");
+        return new Client(address, it -> it.header("X-Sandbox-Id", "test-" + UUID.randomUUID())
+                .timeout(Duration.ofSeconds(20)));
+    }
+}
+```
+
 ## 3. Test the normal case
 
-`EnsureSuccess` (`ensure_success` in Python, `ensureSuccess` in TypeScript) is for a step that only prepares the test: without it, the rest makes no sense. Everything that the test is about is a check, and one failed check doesn't hide the next.
+`EnsureSuccess` (`ensure_success` in Python, `ensureSuccess` in TypeScript and Java) is for a step that only prepares the test: without it, the rest makes no sense. Everything that the test is about is a check, and one failed check doesn't hide the next.
 
 ```csharp
 using Fetchly.Extensions;
@@ -172,6 +196,36 @@ test("keeps what was added", async () => {
 });
 ```
 
+```java
+// src/test/java/shop/CartTest.java
+package shop;
+
+import static com.o0lp.softly.Softly.verify;
+
+import java.util.List;
+import java.util.Map;
+import org.junit.jupiter.api.Test;
+
+class CartTest {
+    record Item(int productId, int quantity) {}
+
+    record Cart(List<Item> items) {}
+
+    @Test
+    void keepsWhatWasAdded() {
+        var shop = Shop.open();
+        shop.post("cart/items", it -> it.json(Map.of("productId", 1, "quantity", 2))).ensureSuccess();
+
+        var response = shop.get("cart");
+
+        verify(response).isOk();
+        var items = response.json(Cart.class).items();
+        verify(items, "items in the cart").hasCount(1);
+        verify(items, "two of each").allSatisfy((Item item) -> item.quantity() == 2);
+    }
+}
+```
+
 ## 4. Test an error
 
 An error is an answer like any other. Check its status, and that nothing changed.
@@ -223,6 +277,28 @@ test("refuses a product that does not exist", async () => {
 });
 ```
 
+```java
+// src/test/java/shop/CartErrorTest.java
+package shop;
+
+import static com.o0lp.softly.Softly.verify;
+
+import java.util.Map;
+import org.junit.jupiter.api.Test;
+
+class CartErrorTest {
+    @Test
+    void refusesAProductThatDoesNotExist() {
+        var shop = Shop.open();
+        var refused = shop.post("cart/items", it -> it.json(Map.of("productId", 999999)));
+        verify(refused).isNotFound();
+
+        var cart = shop.get("cart");
+        verify(cart.text(), "cart after the error").doesNotContainText("999999");
+    }
+}
+```
+
 ## 5. Run it
 
 <!-- only:csharp -->
@@ -248,6 +324,15 @@ BASE_URL=https://test.example.com/api/ pytest
 ```shell
 npx vitest run
 API_URL=https://test.example.com/api/ npx vitest run
+```
+
+<!-- end -->
+
+<!-- only:java -->
+
+```shell
+mvn test
+BASE_URL=https://test.example.com/api/ mvn test
 ```
 
 <!-- end -->
