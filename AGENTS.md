@@ -58,6 +58,8 @@ Planned work is in [docs/BACKLOG.md](docs/BACKLOG.md), in the format of the [bac
 ## Documentation and versions
 
 - `README.md` in a `src/Softly.Automation.*` folder is that package's page on nuget.org. Use absolute links in it, to the website for guides, and compile its examples when you change them.
+- **Keep the languages in sync.** A guide shows each example in every programming language that can be installed, directly below each other in `docs/`, and the website makes a dropdown of them. A change to an example, a guide or a package is a change in all of them, in the same pull request. Text for one language stands between `<!-- only:python -->` and `<!-- end -->`. Say so when something exists in one language only. Never show a language before its package can be installed. The languages are `csharp`, `python`, `typescript` and `java`.
+- Run the examples of a guide that you change. Never rename or remove a guide, because people link to it. The guides of Softly, Fetchly and Waitr are in [o0lp/o0lp-site](https://github.com/o0lp/o0lp-site/blob/main/packages/README.md), and need the same change when they show the same thing.
 - For every pull request, audit `README.md`, the package READMEs, `docs/`, `changelog.md`, `CONTRIBUTING.md`, and this file against the code. Fix what is stale, and summarize the audit in the pull request.
 - A change to a shipped package needs an entry in `changelog.md`. `<Version>` in `Directory.Build.props` follows SemVer and must match the release tag.
 - Do not say that a package is published, or that a platform is supported, unless you checked.
