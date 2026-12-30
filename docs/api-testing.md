@@ -1,6 +1,6 @@
 # How to test an API from start to finish
 
-This guide builds a small API test project: a base class with the address and the data of each test, a test of the normal case, and a test of an error. The examples use the free API of [Practice Automation](https://practice-automation.o0lp.com/api-docs), so you can run them as they are.
+This guide builds a small API test project: a base class with the address and the data of each test, a test of the normal case, and a test of an error. The examples use the free API of [Testers Playground](https://testersplayground.com/api-docs), so you can run them as they are.
 
 ## 1. Make the project
 
@@ -26,7 +26,7 @@ using Softly.Automation.NUnit;
 public abstract class ShopApiTests : SoftlyTest
 {
     private static readonly string BaseUrl =
-        Environment.GetEnvironmentVariable("BASE_URL") ?? "https://practice-automation.o0lp.com/api/";
+        Environment.GetEnvironmentVariable("BASE_URL") ?? "https://testersplayground.com/api/";
 
     private string _sandbox = "";
     private ServiceResponse? _last;

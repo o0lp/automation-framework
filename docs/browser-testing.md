@@ -20,7 +20,7 @@ using Waitr.Selenium;
 [TestClass]
 public sealed class ShopTests : SoftlyTest
 {
-    private const string Site = "https://practice-automation.o0lp.com";
+    private const string Site = "https://testersplayground.com";
 
     [TestMethod]
     public async Task ShowsTheProductOfTheApi()
@@ -41,7 +41,7 @@ public sealed class ShopTests : SoftlyTest
 }
 ```
 
-This test reads a product from the API of [Practice Automation](https://practice-automation.o0lp.com/), our free site for trying out tests, and checks that the shop shows the same name. You can run it as it is. The same runner base class also works with the Playwright package; for another test runner use the `SoftlyTest` from that runner's package instead.
+This test reads a product from the API of [Testers Playground](https://testersplayground.com/), our free site for trying out tests, and checks that the shop shows the same name. You can run it as it is. The same runner base class also works with the Playwright package; for another test runner use the `SoftlyTest` from that runner's package instead.
 
 ## Selenium
 

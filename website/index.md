@@ -70,7 +70,7 @@ In Visual Studio or Rider, search for the same package name in the NuGet window.
 
 ### Write a test
 
-Inherit `SoftlyTest`. This example calls the free API of [Practice Automation](https://practice-automation.o0lp.com/), so you can run it as it is:
+Inherit `SoftlyTest`. This example calls the free API of [Testers Playground](https://testersplayground.com/), so you can run it as it is:
 
 ```csharp
 using Fetchly;
@@ -83,7 +83,7 @@ public sealed class ProductTests : SoftlyTest
     [Test]
     public async Task ReadsAProduct()
     {
-        var request = new ServiceRequest { Route = "https://practice-automation.o0lp.com/api/products/1" };
+        var request = new ServiceRequest { Route = "https://testersplayground.com/api/products/1" };
         request.Headers["X-Sandbox-Id"] = "my-first-test"; // Your own copy of the shop's data
         using var response = await request.ExecuteAsync();
 
@@ -116,11 +116,11 @@ Run it with `dotnet test`. Each check is recorded and the test continues. At the
 
 ## Practice on a site that is made for tests
 
-You need no app of your own to start. [Practice Automation](https://practice-automation.o0lp.com/) is our free site for trying out tests, and the examples here use it. It needs no account and has:
+You need no app of your own to start. [Testers Playground](https://testersplayground.com/) is our free site for trying out tests, and the examples here use it. It needs no account and has:
 
-- [pages to test in a browser](https://practice-automation.o0lp.com/), such as forms, tables, pop-ups, and things that show up late,
-- [an API](https://practice-automation.o0lp.com/api-docs) with sign-in, files, slow answers, and errors on demand,
-- [a course](https://practice-automation.o0lp.com/learn) that goes from the first test to a full suite.
+- [pages to test in a browser](https://testersplayground.com/), such as forms, tables, pop-ups, and things that show up late,
+- [an API](https://testersplayground.com/api-docs) with sign-in, files, slow answers, and errors on demand,
+- [a course](https://testersplayground.com/learn) that goes from the first test to a full suite.
 
 ## Common questions
 

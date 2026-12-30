@@ -13,7 +13,7 @@ public sealed class MobileBrowserTests : AppTests
     public void ShowsAPageInTheBrowserOfTheDevice()
     {
         using var driver = Start(new AppiumOptions { BrowserName = IsIOS ? "Safari" : "Chrome" });
-        driver.Navigate().GoToUrl("https://practice-automation.o0lp.com/");
+        driver.Navigate().GoToUrl("https://testersplayground.com/");
 
         var wait = SeleniumWait.Create(driver, TimeSpan.FromSeconds(30), TimeSpan.FromMilliseconds(250));
         wait.IgnoreExceptionTypes(typeof(NoSuchElementException));

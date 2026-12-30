@@ -209,7 +209,7 @@ var options = new AppiumOptions
     BrowserName = "Chrome",
 };
 using var driver = new AndroidDriver(new Uri("http://127.0.0.1:4723"), options, TimeSpan.FromMinutes(10));
-driver.Navigate().GoToUrl("https://practice-automation.o0lp.com/");
+driver.Navigate().GoToUrl("https://testersplayground.com/");
 ```
 
 On iOS, use `IOSDriver` with `iOS`, `XCUITest`, and `Safari`. Safari can need more than the five seconds that Appium gives it to start, so also set `webviewConnectTimeout` to `60_000`. In both browsers, find elements with `By.CssSelector`, as in Selenium.
@@ -233,7 +233,7 @@ using var playwright = await Playwright.CreateAsync();
 await using var browser = await playwright.Chromium.LaunchAsync();
 await using var phone = await browser.NewContextAsync(playwright.Devices["Pixel 7"]);
 var page = await phone.NewPageAsync();
-await page.GotoAsync("https://practice-automation.o0lp.com/");
+await page.GotoAsync("https://testersplayground.com/");
 
 (await page.EvaluateAsync<bool>("document.documentElement.scrollWidth <= window.innerWidth")).IsTrue();
 ```
@@ -321,7 +321,7 @@ jobs:
         run: |
           ios=$(xcrun simctl list devices | awk '/^-- /{version=$3} /\(Booted\)/ && !found++ {print version}')
           appium driver run xcuitest build-wda --sdk "$ios"
-          xcrun simctl openurl "$MOBILE_DEVICE" https://practice-automation.o0lp.com/
+          xcrun simctl openurl "$MOBILE_DEVICE" https://testersplayground.com/
       - run: appium > appium.log 2>&1 &
       - run: curl --silent --show-error --fail --output /dev/null --retry 30 --retry-delay 1 --retry-all-errors http://127.0.0.1:4723/status
       - run: dotnet test Shop.Tests --no-build
