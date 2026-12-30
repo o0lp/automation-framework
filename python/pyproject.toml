@@ -1,0 +1,47 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "softly-automation"
+version = "0.1.0"
+description = "QA automation for Python: soft assertions, API requests and waits in pytest, with reports you can trust."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "o0lp" }]
+keywords = ["testing", "qa", "test automation", "pytest", "api testing", "flaky tests", "test report"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Framework :: Pytest",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Topic :: Software Development :: Testing",
+    "Typing :: Typed",
+]
+dependencies = ["softly>=0.1", "o0lp-fetchly>=0.1", "waitr>=0.1", "pytest>=8"]
+
+[project.urls]
+Homepage = "https://automation-framework.o0lp.com"
+Source = "https://github.com/o0lp/automation-framework/tree/main/python"
+
+[project.entry-points.pytest11]
+softly_automation = "softly_automation.pytest_plugin"
+
+[dependency-groups]
+dev = ["pytest-xdist>=3", "mypy>=1.15", "ruff>=0.12"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-p pytester --strict-markers"
+
+[tool.mypy]
+strict = true
+files = ["src"]
+
+[tool.ruff]
+line-length = 110
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]

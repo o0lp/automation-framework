@@ -1,0 +1,112 @@
+[
+  {
+    "budget": {
+      "name": "Memory",
+      "limit": 900,
+      "unit": "MB"
+    },
+    "measured": 912.5,
+    "outcome": "failed",
+    "message": "912.5 MB. The budget is at most 900 MB."
+  },
+  {
+    "budget": {
+      "name": "Memory",
+      "limit": 900,
+      "unit": "MB"
+    },
+    "measured": 900,
+    "outcome": "passed",
+    "message": "900 MB. The budget is at most 900 MB."
+  },
+  {
+    "budget": {
+      "name": "Memory",
+      "limit": 900,
+      "unit": "MB"
+    },
+    "measured": 899.9996,
+    "outcome": "passed",
+    "message": "900 MB. The budget is at most 900 MB."
+  },
+  {
+    "budget": {
+      "name": "Memory",
+      "limit": 900,
+      "unit": "MB"
+    },
+    "measured": null,
+    "outcome": "failed",
+    "message": "Not measured. The budget is at most 900 MB."
+  },
+  {
+    "budget": {
+      "name": "Speed",
+      "limit": 60,
+      "is_minimum": true
+    },
+    "measured": 60,
+    "outcome": "passed",
+    "message": "60. The budget is at least 60."
+  },
+  {
+    "budget": {
+      "name": "Speed",
+      "limit": 60,
+      "is_minimum": true
+    },
+    "measured": 59.9995,
+    "outcome": "failed",
+    "message": "60. The budget is at least 60."
+  },
+  {
+    "budget": {
+      "name": "Speed",
+      "limit": 60,
+      "is_minimum": true
+    },
+    "measured": 59.94,
+    "outcome": "failed",
+    "message": "59.94. The budget is at least 60."
+  },
+  {
+    "budget": {
+      "name": "Load time",
+      "limit": 5,
+      "unit": "s"
+    },
+    "measured": 0.0005,
+    "outcome": "passed",
+    "message": "0.001 s. The budget is at most 5 s."
+  },
+  {
+    "budget": {
+      "name": "Load time",
+      "limit": 5,
+      "unit": "s"
+    },
+    "measured": 1.0005,
+    "outcome": "passed",
+    "message": "1.001 s. The budget is at most 5 s."
+  },
+  {
+    "budget": {
+      "name": "Load time",
+      "limit": 5,
+      "unit": "s"
+    },
+    "measured": 1234567.8915,
+    "outcome": "failed",
+    "message": "1234567.892 s. The budget is at most 5 s."
+  },
+  {
+    "budget": {
+      "name": "Load time",
+      "limit": 5,
+      "unit": "s"
+    },
+    "measured": "NaN",
+    "outcome": "failed",
+    "message": "NaN s. The budget is at most 5 s."
+  }
+]

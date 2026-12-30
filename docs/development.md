@@ -96,3 +96,15 @@ The workflow uses NuGet's OIDC login to obtain a short-lived publishing credenti
 `eng/push-packages.sh` pushes the packages. It skips a version that is already published, so a failed release can be run again, and fails with the reason when nuget.org refuses a package. Do not replace it with `--skip-duplicate`: nuget.org answers 409 for a reserved package ID as well, and that option then reports success although nothing was published. After a release, check that the packages appear on nuget.org.
 
 Packing compares the public API of each package with the version in `PackageValidationBaselineVersion`, in `Directory.Build.props`, and fails when a change would break a consumer of that version. After each release, set it to the version just published.
+
+## The Python package
+
+`softly-automation` is in [`python/`](https://github.com/o0lp/automation-framework/tree/main/python), with its own version in `python/pyproject.toml`. The `python-publish.yml` workflow runs on a `python-vX.Y.Z` tag that matches it, tests the built package, and publishes it to PyPI with Trusted Publishing, from the `pypi` environment. Softly, Fetchly and Waitr have to be on PyPI first.
+
+## The TypeScript package
+
+`@o0lp/softly-automation` is in [`typescript/`](https://github.com/o0lp/automation-framework/tree/main/typescript), with its own version in `typescript/package.json`. The `typescript-publish.yml` workflow runs on a `typescript-vX.Y.Z` tag that matches it, tests the packed package, and publishes it to npm with a trusted publisher, from the `npm` environment. npm trusts a workflow only for a package that exists, so the first version is published from a computer. Softly, Fetchly and Waitr have to be on npm first.
+
+## The Java package
+
+`com.o0lp:softly-automation` is in [`java/`](https://github.com/o0lp/automation-framework/tree/main/java), with its own version in `java/pom.xml`. The `java-publish.yml` workflow runs on a `java-vX.Y.Z` tag that matches it, tests the finished package, signs it, and sends it to Maven Central from the `maven-central` environment. Somebody then publishes it at [central.sonatype.com](https://central.sonatype.com/publishing/deployments). Softly, Fetchly and Waitr have to be on Maven Central first.

@@ -1,0 +1,647 @@
+[
+  {
+    "name": "every outcome",
+    "title": "Shop | nightly",
+    "results": [
+      {
+        "suite": "Shop.CartTests",
+        "name": "Adds(1)",
+        "outcome": "failed",
+        "id": "Shop.CartTests.Adds",
+        "duration": 1.25,
+        "message": "\u001b[31mExpected 2\u001b[0m\r\nbut was <3> \u0001😀 ```",
+        "details": "at Adds\n",
+        "attachments": [
+          "shots/hole 1.png",
+          "C:/logs/a|b.txt"
+        ]
+      },
+      {
+        "suite": "Shop.CartTests",
+        "name": "Pays",
+        "outcome": "flaky",
+        "id": "Shop.CartTests.Pays",
+        "duration": 0.35,
+        "message": "too slow",
+        "attempts": 2
+      },
+      {
+        "suite": "Shop.CartTests",
+        "name": "Later",
+        "outcome": "skipped",
+        "message": "not yet"
+      },
+      {
+        "suite": "Speed",
+        "name": "Memory",
+        "outcome": "passed",
+        "duration": 1.0005,
+        "message": "800 MB. The budget is at most 900 MB."
+      },
+      {
+        "suite": "Speed",
+        "name": "Shot",
+        "outcome": "passed",
+        "attachments": [
+          "a_b.png"
+        ]
+      },
+      {
+        "suite": "Shop.CartTests",
+        "name": "Quiet",
+        "outcome": "passed",
+        "duration": 0.0005
+      }
+    ],
+    "exit_code": 1,
+    "markdown": [
+      "# Shop \\| nightly",
+      "",
+      "**Failed.** 3 passed, 1 failed, 1 flaky, 1 skipped.",
+      "",
+      "## Failed",
+      "",
+      "### Shop.CartTests: Adds(1)",
+      "",
+      "`````markdown",
+      "# CartTests: Adds(1): Expected 2",
+      "",
+      "- **Test:** `Shop.CartTests.Adds`",
+      "- **Reported:** {time}",
+      "",
+      "## Steps to reproduce",
+      "",
+      "1. Run `Shop.CartTests.Adds`. It took 1.3 s.",
+      "",
+      "## Expected result",
+      "",
+      "It passes.",
+      "",
+      "## Actual result",
+      "",
+      "````text",
+      "Expected 2",
+      "but was <3> 😀 ```",
+      "",
+      "at Adds",
+      "````",
+      "",
+      "## Environment",
+      "",
+      "{environment}",
+      "",
+      "## Files attached to the test result",
+      "",
+      "- `hole 1.png`",
+      "- `a|b.txt`",
+      "`````",
+      "",
+      "[hole 1.png](shots/hole%201.png)",
+      "[a\\|b.txt](C%3A/logs/a%7Cb.txt)",
+      "",
+      "## Flaky (failed, then passed when run again)",
+      "",
+      "### Shop.CartTests: Pays",
+      "",
+      "Ran 2 times.",
+      "",
+      "````markdown",
+      "# CartTests: Pays: too slow",
+      "",
+      "- **Test:** `Shop.CartTests.Pays`",
+      "- **Reported:** {time}",
+      "- **Flaky:** the test failed, and passed when it was run again",
+      "",
+      "## Steps to reproduce",
+      "",
+      "1. Run `Shop.CartTests.Pays`. It took 0.4 s.",
+      "",
+      "## Expected result",
+      "",
+      "It passes.",
+      "",
+      "## Actual result",
+      "",
+      "```text",
+      "too slow",
+      "```",
+      "",
+      "## Environment",
+      "",
+      "{environment}",
+      "````",
+      "",
+      "## Suites",
+      "",
+      "| Suite | Passed | Failed | Flaky | Skipped | Time |",
+      "|---|---:|---:|---:|---:|---:|",
+      "| Shop.CartTests | 1 | 1 | 1 | 1 | 1.6 s |",
+      "| Speed | 2 | 0 | 0 | 0 | 1.0 s |",
+      "",
+      "## Skipped",
+      "",
+      "- Shop.CartTests: Later (not yet)",
+      "",
+      "## Details of passed checks",
+      "",
+      "- Speed: Memory: 800 MB. The budget is at most 900 MB.",
+      "- Speed: Shot [a\\_b.png](a_b.png)",
+      ""
+    ],
+    "junit": [
+      "testsuites",
+      {
+        "name": "Shop | nightly",
+        "tests": "6",
+        "failures": "1",
+        "skipped": "1",
+        "time": "2.601"
+      },
+      [
+        [
+          "testsuite",
+          {
+            "name": "Shop.CartTests",
+            "tests": "4",
+            "failures": "1",
+            "skipped": "1",
+            "time": "1.601"
+          },
+          [
+            [
+              "testcase",
+              {
+                "classname": "Shop.CartTests",
+                "name": "Adds(1)",
+                "time": "1.25"
+              },
+              [
+                [
+                  "failure",
+                  {
+                    "message": "Expected 2\r\nbut was <3> 😀 ```"
+                  },
+                  "at Adds\n"
+                ],
+                [
+                  "system-out",
+                  {},
+                  "[[ATTACHMENT|shots/hole 1.png]]\n[[ATTACHMENT|C:/logs/a|b.txt]]"
+                ]
+              ]
+            ],
+            [
+              "testcase",
+              {
+                "classname": "Shop.CartTests",
+                "name": "Pays",
+                "time": "0.35"
+              },
+              [
+                [
+                  "flakyFailure",
+                  {
+                    "message": "too slow"
+                  },
+                  ""
+                ]
+              ]
+            ],
+            [
+              "testcase",
+              {
+                "classname": "Shop.CartTests",
+                "name": "Later",
+                "time": "0"
+              },
+              [
+                [
+                  "skipped",
+                  {
+                    "message": "not yet"
+                  },
+                  ""
+                ]
+              ]
+            ],
+            [
+              "testcase",
+              {
+                "classname": "Shop.CartTests",
+                "name": "Quiet",
+                "time": "0.001"
+              },
+              ""
+            ]
+          ]
+        ],
+        [
+          "testsuite",
+          {
+            "name": "Speed",
+            "tests": "2",
+            "failures": "0",
+            "skipped": "0",
+            "time": "1.001"
+          },
+          [
+            [
+              "testcase",
+              {
+                "classname": "Speed",
+                "name": "Memory",
+                "time": "1.001"
+              },
+              ""
+            ],
+            [
+              "testcase",
+              {
+                "classname": "Speed",
+                "name": "Shot",
+                "time": "0"
+              },
+              [
+                [
+                  "system-out",
+                  {},
+                  "[[ATTACHMENT|a_b.png]]"
+                ]
+              ]
+            ]
+          ]
+        ]
+      ]
+    ]
+  },
+  {
+    "name": "the bug report of the test",
+    "title": "R",
+    "results": [
+      {
+        "suite": "S",
+        "name": "A",
+        "outcome": "failed",
+        "id": "S.A",
+        "message": "1 failed.",
+        "bug_report": "\r\n# A is broken\r\n\r\n```text\nx\n```\n"
+      }
+    ],
+    "exit_code": 1,
+    "markdown": [
+      "# R",
+      "",
+      "**Failed.** 0 passed, 1 failed, 0 flaky, 0 skipped.",
+      "",
+      "## Failed",
+      "",
+      "### S: A",
+      "",
+      "````markdown",
+      "# A is broken",
+      "",
+      "```text",
+      "x",
+      "```",
+      "````",
+      "",
+      "## Suites",
+      "",
+      "| Suite | Passed | Failed | Flaky | Skipped | Time |",
+      "|---|---:|---:|---:|---:|---:|",
+      "| S | 0 | 1 | 0 | 0 | 0.0 s |",
+      ""
+    ],
+    "junit": [
+      "testsuites",
+      {
+        "name": "R",
+        "tests": "1",
+        "failures": "1",
+        "skipped": "0",
+        "time": "0"
+      },
+      [
+        [
+          "testsuite",
+          {
+            "name": "S",
+            "tests": "1",
+            "failures": "1",
+            "skipped": "0",
+            "time": "0"
+          },
+          [
+            [
+              "testcase",
+              {
+                "classname": "S",
+                "name": "A",
+                "time": "0"
+              },
+              [
+                [
+                  "failure",
+                  {
+                    "message": "1 failed."
+                  },
+                  ""
+                ]
+              ]
+            ]
+          ]
+        ]
+      ]
+    ]
+  },
+  {
+    "name": "a failure without a message",
+    "title": "R",
+    "results": [
+      {
+        "suite": "Load test",
+        "name": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        "outcome": "failed"
+      }
+    ],
+    "exit_code": 1,
+    "markdown": [
+      "# R",
+      "",
+      "**Failed.** 0 passed, 1 failed, 0 flaky, 0 skipped.",
+      "",
+      "## Failed",
+      "",
+      "### Load test: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "",
+      "```markdown",
+      "# Load test: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx...",
+      "",
+      "- **Test:** `Load test: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx`",
+      "- **Reported:** {time}",
+      "",
+      "## Steps to reproduce",
+      "",
+      "1. Run `xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx`. It took 0.0 s.",
+      "",
+      "## Expected result",
+      "",
+      "It passes.",
+      "",
+      "## Actual result",
+      "",
+      "It failed without a message.",
+      "",
+      "## Environment",
+      "",
+      "{environment}",
+      "```",
+      "",
+      "## Suites",
+      "",
+      "| Suite | Passed | Failed | Flaky | Skipped | Time |",
+      "|---|---:|---:|---:|---:|---:|",
+      "| Load test | 0 | 1 | 0 | 0 | 0.0 s |",
+      ""
+    ],
+    "junit": [
+      "testsuites",
+      {
+        "name": "R",
+        "tests": "1",
+        "failures": "1",
+        "skipped": "0",
+        "time": "0"
+      },
+      [
+        [
+          "testsuite",
+          {
+            "name": "Load test",
+            "tests": "1",
+            "failures": "1",
+            "skipped": "0",
+            "time": "0"
+          },
+          [
+            [
+              "testcase",
+              {
+                "classname": "Load test",
+                "name": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+                "time": "0"
+              },
+              [
+                [
+                  "failure",
+                  {
+                    "message": ""
+                  },
+                  ""
+                ]
+              ]
+            ]
+          ]
+        ]
+      ]
+    ]
+  },
+  {
+    "name": "a flaky test that must fail the report",
+    "title": "R",
+    "fail_on_flaky": true,
+    "results": [
+      {
+        "suite": "S",
+        "name": "A",
+        "outcome": "flaky",
+        "attempts": 3
+      }
+    ],
+    "exit_code": 1,
+    "markdown": [
+      "# R",
+      "",
+      "**Failed.** 0 passed, 0 failed, 1 flaky, 0 skipped.",
+      "",
+      "## Flaky (failed, then passed when run again)",
+      "",
+      "### S: A",
+      "",
+      "Ran 3 times.",
+      "",
+      "```markdown",
+      "# S: A: failed without a message",
+      "",
+      "- **Test:** `S: A`",
+      "- **Reported:** {time}",
+      "- **Flaky:** the test failed, and passed when it was run again",
+      "",
+      "## Steps to reproduce",
+      "",
+      "1. Run `A`. It took 0.0 s.",
+      "",
+      "## Expected result",
+      "",
+      "It passes.",
+      "",
+      "## Actual result",
+      "",
+      "It failed without a message.",
+      "",
+      "## Environment",
+      "",
+      "{environment}",
+      "```",
+      "",
+      "## Suites",
+      "",
+      "| Suite | Passed | Failed | Flaky | Skipped | Time |",
+      "|---|---:|---:|---:|---:|---:|",
+      "| S | 0 | 0 | 1 | 0 | 0.0 s |",
+      ""
+    ],
+    "junit": [
+      "testsuites",
+      {
+        "name": "R",
+        "tests": "1",
+        "failures": "0",
+        "skipped": "0",
+        "time": "0"
+      },
+      [
+        [
+          "testsuite",
+          {
+            "name": "S",
+            "tests": "1",
+            "failures": "0",
+            "skipped": "0",
+            "time": "0"
+          },
+          [
+            [
+              "testcase",
+              {
+                "classname": "S",
+                "name": "A",
+                "time": "0"
+              },
+              [
+                [
+                  "flakyFailure",
+                  {
+                    "message": ""
+                  },
+                  ""
+                ]
+              ]
+            ]
+          ]
+        ]
+      ]
+    ]
+  },
+  {
+    "name": "no test ran",
+    "title": "R",
+    "results": [
+      {
+        "suite": "S",
+        "name": "A",
+        "outcome": "skipped"
+      }
+    ],
+    "exit_code": 1,
+    "markdown": [
+      "# R",
+      "",
+      "**Failed.** 0 passed, 0 failed, 0 flaky, 1 skipped.",
+      "",
+      "No test ran.",
+      "",
+      "## Suites",
+      "",
+      "| Suite | Passed | Failed | Flaky | Skipped | Time |",
+      "|---|---:|---:|---:|---:|---:|",
+      "| S | 0 | 0 | 0 | 1 | 0.0 s |",
+      "",
+      "## Skipped",
+      "",
+      "- S: A",
+      ""
+    ],
+    "junit": [
+      "testsuites",
+      {
+        "name": "R",
+        "tests": "1",
+        "failures": "0",
+        "skipped": "1",
+        "time": "0"
+      },
+      [
+        [
+          "testsuite",
+          {
+            "name": "S",
+            "tests": "1",
+            "failures": "0",
+            "skipped": "1",
+            "time": "0"
+          },
+          [
+            [
+              "testcase",
+              {
+                "classname": "S",
+                "name": "A",
+                "time": "0"
+              },
+              [
+                [
+                  "skipped",
+                  {
+                    "message": ""
+                  },
+                  ""
+                ]
+              ]
+            ]
+          ]
+        ]
+      ]
+    ]
+  },
+  {
+    "name": "nothing",
+    "title": "R",
+    "results": [],
+    "exit_code": 1,
+    "markdown": [
+      "# R",
+      "",
+      "**Failed.** 0 passed, 0 failed, 0 flaky, 0 skipped.",
+      "",
+      "No test ran.",
+      "",
+      "## Suites",
+      "",
+      "| Suite | Passed | Failed | Flaky | Skipped | Time |",
+      "|---|---:|---:|---:|---:|---:|",
+      ""
+    ],
+    "junit": [
+      "testsuites",
+      {
+        "name": "R",
+        "tests": "0",
+        "failures": "0",
+        "skipped": "0",
+        "time": "0"
+      },
+      ""
+    ]
+  }
+]

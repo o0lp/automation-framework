@@ -17,6 +17,9 @@ A QA automation testing framework for .NET, published as NuGet packages named `S
 - `website/tests`: smoke and regression suites for that site, in Chromium, Firefox, and WebKit, outside the solution. They use the packages from `src`. A page or a control without a passing test fails the run, so add its test there. `website/template/public/main.js` gives the parts that DocFX makes their test ids.
 - `website/video`: the demo on the home page. Film it again after a release that changes what a failed test prints, as [the development guide](docs/development.md#documentation-website) says. Do not edit the part of `website/index.md` between the `demo` comments.
 - The tour of the home page has its steps in `website/template/public/main.js`. Check them when you change that page. `tour.js` and `tour.css` there are copies: change them in o0lp/o0lp-site first.
+- `python/`: Softly.Automation for Python, one package with its own version. `spec/` has the cases for every language.
+- `typescript/`: Softly.Automation for TypeScript and JavaScript, one package with its own version. `src/reporters` runs inside Vitest, Jest, Playwright and `node:test`. The tests in `test/suites` fail, crash or hang on purpose. Do not fix them.
+- `java/`: Softly.Automation for Java, one package with its own version. The tests in `examples` fail, crash or hang on purpose. Do not fix them.
 - `eng/package-check`: uses the packed packages as another repository would. It is outside the solution.
 
 ## Do not break consumers
@@ -34,6 +37,28 @@ A QA automation testing framework for .NET, published as NuGet packages named `S
 - Do not wrap Softly, Fetchly, Waitr, Selenium, Playwright, or Appium. Consumers use those APIs directly, and own their browsers and devices.
 - A run must never look better than it was. A crash, a timeout, a missing result, or a missing measurement is a failure.
 - Fixes to Softly, Fetchly, or Waitr belong in their own repositories.
+
+## Keeping the languages in sync
+
+Softly.Automation exists for .NET and, in `python/`, `typescript/` and `java/`, for Python, TypeScript and Java, which aren't released yet. A user must get the same rules, the same report and the same bug report in each. Read [spec/README.md](spec/README.md) before you change a report, a budget, coverage, retries, or what is recorded in any of them.
+
+1. **Start in `spec/`.** Add the case for a new option, a changed rule or a bug there first. The tests of every
+   language run it, so they fail until each language does it.
+2. **Change every language in the same pull request.** If one has to wait, say so in the table of
+   `spec/README.md` and add a backlog item. Never leave it out silently.
+3. **A bug in one language is a question for all.** Check the others, and say in the pull request what you found.
+4. **Follow each language where it differs,** such as seconds in Python, milliseconds in TypeScript, `Duration` in Java and `TimeSpan` in C#. What counts as a failure, and what a report says,
+   never differs.
+5. **Never delete or weaken a case** to get a language to pass.
+6. **Documentation too.** Update the README and examples of each language that you changed. In the pull request,
+   list each language with "changed", "nothing needed" or "waits, see backlog".
+7. **A new language** gets its own folder, a runner for `spec/`, its column in the table, a workflow that also
+   runs when `spec/` changes, and a line here.
+
+After a change in `python/` or `spec/`, run in the `python` folder:
+`pip install -e . --group dev`, then `ruff format --check && ruff check && mypy && pytest`.
+After a change in `typescript/` or `spec/`, run in the `typescript` folder: `./unreleased.sh` once, then `npm run check && npm test`.
+After a change in `java/` or `spec/`, run in the `java` folder: `./unreleased.sh` once, then `mvn spotless:check verify`. `mvn spotless:apply` formats the code.
 
 ## Before finishing a change
 

@@ -1,0 +1,121 @@
+{
+  "tests": [
+    {
+      "id": "S.Passed",
+      "outcomes": [
+        "passed"
+      ],
+      "facts": [
+        [
+          "Pages",
+          "/passed"
+        ],
+        [
+          "API | v1",
+          "GET /items"
+        ]
+      ]
+    },
+    {
+      "id": "S.Flaky",
+      "outcomes": [
+        "flaky"
+      ],
+      "facts": [
+        [
+          "Pages",
+          "/flaky"
+        ]
+      ]
+    },
+    {
+      "id": "S.Failed",
+      "outcomes": [
+        "failed"
+      ],
+      "facts": [
+        [
+          "Pages",
+          "/failed"
+        ]
+      ]
+    },
+    {
+      "id": "S.Skipped",
+      "outcomes": [
+        "skipped"
+      ],
+      "facts": [
+        [
+          "Pages",
+          "/skipped"
+        ]
+      ]
+    },
+    {
+      "id": "S.Missing",
+      "outcomes": [],
+      "facts": [
+        [
+          "Pages",
+          "/missing"
+        ]
+      ]
+    },
+    {
+      "id": "S.Rows",
+      "outcomes": [
+        "passed",
+        "failed"
+      ],
+      "facts": [
+        [
+          "Pages",
+          "/rows"
+        ]
+      ]
+    }
+  ],
+  "wanted": [
+    [
+      "Pages",
+      [
+        "/passed",
+        "/flaky",
+        "/failed",
+        "/skipped",
+        "/missing",
+        "/rows",
+        "/passed"
+      ]
+    ],
+    [
+      "API | v1",
+      [
+        "GET /items"
+      ]
+    ]
+  ],
+  "markdown": [
+    "## Coverage",
+    "",
+    "| | Covered | Of | |",
+    "|---|---:|---:|---:|",
+    "| Pages | 2 | 6 | 33.3% |",
+    "| API \\| v1 | 1 | 1 | 100% |",
+    "",
+    "### Pages without a passing test",
+    "",
+    "- /failed",
+    "- /skipped",
+    "- /missing",
+    "- /rows",
+    ""
+  ],
+  "failures": [
+    "Coverage: Pages: /failed: No passing test covers this.",
+    "Coverage: Pages: /skipped: No passing test covers this.",
+    "Coverage: Pages: /missing: No passing test covers this.",
+    "Coverage: Pages: /rows: No passing test covers this."
+  ]
+}
