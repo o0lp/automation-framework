@@ -60,7 +60,8 @@ fi
 # The option lets Appium download the ChromeDriver that fits the Chrome on the device.
 ./server/node_modules/.bin/appium --address 127.0.0.1 --allow-insecure uiautomator2:chromedriver_autodownload > "$results/appium.log" 2>&1 &
 appium=$!
-curl --silent --show-error --fail --output /dev/null --retry 30 --retry-delay 1 --retry-all-errors http://127.0.0.1:4723/status
+# On a busy Mac, Appium has taken more than 30 seconds to start.
+curl --silent --show-error --fail --output /dev/null --retry 180 --retry-delay 1 --retry-all-errors http://127.0.0.1:4723/status
 
 if [ "$MOBILE_PLATFORM" = android ]; then
   # Closes a message that was there before the setting above.
