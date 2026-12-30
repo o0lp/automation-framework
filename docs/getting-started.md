@@ -89,6 +89,7 @@ A test that forgets the base class has no place to report a failed assertion. Se
 
 ## Next steps
 
+- [Test an API from start to finish](api-testing.md), with examples that you can run as they are.
 - [Share setup across a team](extending.md), or keep a base class that you already have.
 - [Test in a browser](browser-testing.md) and keep a screenshot when a test fails.
 - [Test Android and iOS apps](mobile-testing.md), and websites on phones.

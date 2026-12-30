@@ -1,5 +1,7 @@
 - name: Getting started
   href: getting-started.md
+- name: Test an API
+  href: api-testing.md
 - name: Extending the base class
   href: extending.md
 - name: Bug reports
@@ -8,6 +10,10 @@
   href: browser-testing.md
 - name: Mobile testing
   href: mobile-testing.md
+- name: Run tests in parallel
+  href: parallel-tests.md
+- name: Find out why a test failed
+  href: failed-tests.md
 - name: Running and reporting
   href: running-and-reporting.md
 - name: Test pipeline from scratch
