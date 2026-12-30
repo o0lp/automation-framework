@@ -23,6 +23,10 @@ Items follow the [backlog standard](https://github.com/o0lp/o0lp-site/blob/main/
 - [x] **Publish version 0.7.0 (Release).** Done on 2026-12-27: all ten packages can be downloaded from nuget.org as 0.7.0, new changes are compared with it, and the o0lp.com tile says that mobile apps can be tested.
 - [x] **Publish version 0.6.0 (Release).** Done on 2026-12-27: all nine packages can be downloaded from nuget.org as 0.6.0, and new changes are compared with it.
 
+## Mobile
+
+- [ ] **The Safari test on the iPhone simulator fails (Mobile).** Found on 2026-12-30, on `main` too; it last passed on 2026-12-27. Appium's log shows that Safari opens the page, and that every search for an element after that fails within milliseconds, as if Appium still looked at the page before. `mobile-check.sh` installs the newest `xcuitest` driver, so it may come from a newer version of that or of iOS. Acceptance criteria: the cause is known; the iPhone job passes on `main`; `docs/mobile-testing.md` says what people have to do, if anything.
+
 ## Website
 
 - [x] **Copyright notice (Website).** Asked for by the owner on 2026-12-27. Done that day: every page shows “© 2026 o0lp” at the bottom, and the smoke suite checks it.
@@ -33,6 +37,6 @@ Items follow the [backlog standard](https://github.com/o0lp/o0lp-site/blob/main/
 
 ## Suggested order
 
-1. **Failures that are finished bug reports.** Publish Softly, Fetchly, and Waitr 1.2.0 first, because this version needs them.
+1. **Failures that are finished bug reports.** Publish 0.8.0. The versions of Softly, Fetchly, and Waitr that it needs are on nuget.org.
 2. **Softly.Automation for Python,** after Softly, Fetchly and Waitr are on PyPI. Then its browsers, phones and template.
 3. **Softly.Automation for TypeScript,** after the other three are on npm. Then Java, after they are on Maven Central.

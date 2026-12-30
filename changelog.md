@@ -1,12 +1,12 @@
 # Changelog
 
-## 0.8.0 (unreleased)
+## 0.8.0 (2026-12-30)
 
 - A failed test is a finished bug report that can be pasted into a work item without editing. Its message has the steps, the expected and actual results, the last requests with their bodies, a `curl` command, and the build, with secrets masked. `SoftlyTest` does this in all four test framework packages. See [Bug reports](https://automation-framework.o0lp.com/docs/bug-reports.html).
 - `SoftlyTest` now writes the requests of Fetchly and the waits of Waitr to the test output, and response bodies to the report of a failed test. Set `TestRecorder.Enabled` to `false` to keep them out, or `SOFTLY_BUG_REPORTS=false` for the short list of failures of version 0.7.0.
 - Add `TestRecorder` to `Softly.Automation`, for tests with a base class of their own.
 - Each failure in the `summary.md` of `Softly.Automation.Execution` is a bug report in a block with a copy button on GitHub. Add `TestCaseResult.BugReport`, and read it from TRX and NUnit files.
-- Update Softly, Fetchly, and Waitr to 1.2.0.
+- Update Softly to 1.2.1, and Fetchly and Waitr to 1.2.0.
 
 ## 0.7.0 (2026-12-27)
 
