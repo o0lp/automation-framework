@@ -27,4 +27,4 @@ Items follow the [backlog standard](https://github.com/o0lp/o0lp-site/blob/main/
 
 ## Suggested order
 
-1. **Failures that are finished bug reports.** Publish Softly, Fetchly, and Waitr 1.2.0 first, because this version needs them.
+1. **Failures that are finished bug reports.** Publish 0.8.0. The versions of Softly, Fetchly, and Waitr that it needs are on nuget.org.
