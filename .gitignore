@@ -19,3 +19,9 @@ artifacts/
 website/_site/
 website/api/
 website/tests/results/
+
+# Python
+__pycache__/
+.*_cache/
+.coverage
+python/dist/

@@ -92,3 +92,7 @@ The workflow uses NuGet's OIDC login to obtain a short-lived publishing credenti
 `eng/push-packages.sh` pushes the packages. It skips a version that is already published, so a failed release can be run again, and fails with the reason when nuget.org refuses a package. Do not replace it with `--skip-duplicate`: nuget.org answers 409 for a reserved package ID as well, and that option then reports success although nothing was published. After a release, check that the packages appear on nuget.org.
 
 Packing compares the public API of each package with the version in `PackageValidationBaselineVersion`, in `Directory.Build.props`, and fails when a change would break a consumer of that version. After each release, set it to the version just published.
+
+## The Python package
+
+`softly-automation` is in [`python/`](https://github.com/o0lp/automation-framework/tree/main/python), with its own version in `python/pyproject.toml`. The `python-publish.yml` workflow runs on a `python-vX.Y.Z` tag that matches it, tests the built package, and publishes it to PyPI with Trusted Publishing, from the `pypi` environment. Softly, Fetchly and Waitr have to be on PyPI first.

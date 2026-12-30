@@ -1,0 +1,79 @@
+[
+  {
+    "variables": {},
+    "lines": []
+  },
+  {
+    "variables": {
+      "GITHUB_REPOSITORY": "acme/shop",
+      "GITHUB_REF_NAME": "main",
+      "GITHUB_SHA": "0123",
+      "GITHUB_SERVER_URL": "https://github.com",
+      "GITHUB_RUN_ID": "42",
+      "GITHUB_HEAD_REF": ""
+    },
+    "lines": [
+      [
+        "Repository",
+        "acme/shop"
+      ],
+      [
+        "Branch",
+        "main"
+      ],
+      [
+        "Commit",
+        "0123"
+      ],
+      [
+        "Build",
+        "https://github.com/acme/shop/actions/runs/42"
+      ]
+    ]
+  },
+  {
+    "variables": {
+      "SYSTEM_COLLECTIONURI": "https://dev.azure.com/acme/",
+      "SYSTEM_TEAMPROJECT": "My Shop",
+      "BUILD_BUILDID": "7"
+    },
+    "lines": [
+      [
+        "Build",
+        "https://dev.azure.com/acme/My%20Shop/_build/results?buildId=7"
+      ]
+    ]
+  },
+  {
+    "variables": {
+      "CI_PROJECT_PATH": "acme/shop",
+      "CI_JOB_URL": "https://gitlab.com/acme/shop/-/jobs/1"
+    },
+    "lines": [
+      [
+        "Repository",
+        "acme/shop"
+      ],
+      [
+        "Build",
+        "https://gitlab.com/acme/shop/-/jobs/1"
+      ]
+    ]
+  },
+  {
+    "variables": {
+      "BRANCH_NAME": "main",
+      "BUILD_URL": "https://jenkins.test/job/1/"
+    },
+    "lines": [
+      [
+        "Branch",
+        "main"
+      ],
+      [
+        "Build",
+        "https://jenkins.test/job/1/"
+      ]
+    ]
+  }
+]

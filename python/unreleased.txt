@@ -1,0 +1,4 @@
+# Until these are on PyPI. Then remove this file, and its line in the README and the workflow.
+softly @ git+https://github.com/o0lp/softly@claude/project-thread-33gc0l#subdirectory=python
+o0lp-fetchly @ git+https://github.com/o0lp/fetchly@claude/project-thread-33gc0l#subdirectory=python
+waitr @ git+https://github.com/o0lp/waitr@claude/project-thread-33gc0l#subdirectory=python

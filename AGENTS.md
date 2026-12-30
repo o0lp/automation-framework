@@ -15,6 +15,7 @@ A QA automation testing framework for .NET, published as NuGet packages named `S
 - `src/Softly.Automation.Sample*`: programs and tests that the execution tests start. Some fail, crash, or hang on purpose. Do not fix them.
 - `website/`: the documentation site, built from `docs/` and the XML comments with `eng/build-website.sh`. The build fails on a broken link. The address comes from the GitHub Pages settings, so do not write it into the build. `docs/BACKLOG.md` is not part of the site. In `docs/`, link to files outside that folder with absolute GitHub links, and give a new page an entry in `docs/toc.yml` and a description in `website/docfx.json`.
 - `website/tests`: smoke and regression suites for that site, in Chromium, Firefox, and WebKit, outside the solution. They use the packages from `src`. A page or a control without a passing test fails the run, so add its test there. `website/template/public/main.js` gives the parts that DocFX makes their test ids.
+- `python/`: Softly.Automation for Python, one package with its own version. `spec/` has the cases for every language.
 - `eng/package-check`: uses the packed packages as another repository would. It is outside the solution.
 
 ## Do not break consumers
@@ -32,6 +33,26 @@ A QA automation testing framework for .NET, published as NuGet packages named `S
 - Do not wrap Softly, Fetchly, Waitr, Selenium, Playwright, or Appium. Consumers use those APIs directly, and own their browsers and devices.
 - A run must never look better than it was. A crash, a timeout, a missing result, or a missing measurement is a failure.
 - Fixes to Softly, Fetchly, or Waitr belong in their own repositories.
+
+## Keeping the languages in sync
+
+Softly.Automation exists for .NET and, in `python/`, for Python, which isn't released yet. TypeScript and Java follow. A user must get the same rules, the same report and the same bug report in each. Read [spec/README.md](spec/README.md) before you change a report, a budget, coverage, retries, or what is recorded in any of them.
+
+1. **Start in `spec/`.** Add the case for a new option, a changed rule or a bug there first. The tests of every
+   language run it, so they fail until each language does it.
+2. **Change every language in the same pull request.** If one has to wait, say so in the table of
+   `spec/README.md` and add a backlog item. Never leave it out silently.
+3. **A bug in one language is a question for all.** Check the others, and say in the pull request what you found.
+4. **Follow each language where it differs,** such as seconds in Python and `TimeSpan` in C#. What counts as a failure, and what a report says,
+   never differs.
+5. **Never delete or weaken a case** to get a language to pass.
+6. **Documentation too.** Update the README and examples of each language that you changed. In the pull request,
+   list each language with "changed", "nothing needed" or "waits, see backlog".
+7. **A new language** gets its own folder, a runner for `spec/`, its column in the table, a workflow that also
+   runs when `spec/` changes, and a line here.
+
+After a change in `python/` or `spec/`, run in the `python` folder:
+`pip install -e . --group dev`, then `ruff format --check && ruff check && mypy && pytest`.
 
 ## Before finishing a change
 

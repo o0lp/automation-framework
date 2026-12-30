@@ -1,0 +1,216 @@
+[
+  {
+    "name": "it passes the second time",
+    "first": [
+      {
+        "suite": "S",
+        "name": "A",
+        "outcome": "failed",
+        "id": "S.A",
+        "message": "first"
+      }
+    ],
+    "again": [
+      {
+        "suite": "S",
+        "name": "A",
+        "outcome": "passed",
+        "id": "S.A"
+      }
+    ],
+    "merged": [
+      [
+        "A",
+        "flaky",
+        2,
+        "first"
+      ]
+    ]
+  },
+  {
+    "name": "it fails again",
+    "first": [
+      {
+        "suite": "S",
+        "name": "A",
+        "outcome": "failed",
+        "id": "S.A",
+        "message": "first"
+      }
+    ],
+    "again": [
+      {
+        "suite": "S",
+        "name": "A",
+        "outcome": "failed",
+        "id": "S.A",
+        "message": "second"
+      }
+    ],
+    "merged": [
+      [
+        "A",
+        "failed",
+        2,
+        "first"
+      ]
+    ]
+  },
+  {
+    "name": "one of two cases with the same name fails again",
+    "first": [
+      {
+        "suite": "S",
+        "name": "A",
+        "outcome": "failed",
+        "id": "S.A"
+      }
+    ],
+    "again": [
+      {
+        "suite": "S",
+        "name": "A",
+        "outcome": "passed",
+        "id": "S.A"
+      },
+      {
+        "suite": "S",
+        "name": "A",
+        "outcome": "failed",
+        "id": "S.A"
+      }
+    ],
+    "merged": [
+      [
+        "A",
+        "failed",
+        2,
+        null
+      ]
+    ]
+  },
+  {
+    "name": "another case of the same test passed",
+    "first": [
+      {
+        "suite": "S",
+        "name": "A(1)",
+        "outcome": "failed",
+        "id": "S.A"
+      },
+      {
+        "suite": "S",
+        "name": "A(2)",
+        "outcome": "passed",
+        "id": "S.A"
+      }
+    ],
+    "again": [
+      {
+        "suite": "S",
+        "name": "A(1)",
+        "outcome": "passed",
+        "id": "S.A"
+      },
+      {
+        "suite": "S",
+        "name": "A(2)",
+        "outcome": "passed",
+        "id": "S.A"
+      }
+    ],
+    "merged": [
+      [
+        "A(1)",
+        "flaky",
+        2,
+        null
+      ],
+      [
+        "A(2)",
+        "passed",
+        1,
+        null
+      ]
+    ]
+  },
+  {
+    "name": "the process of the retry crashed",
+    "first": [
+      {
+        "suite": "S",
+        "name": "A",
+        "outcome": "failed",
+        "id": "S.A"
+      }
+    ],
+    "again": [
+      {
+        "suite": "S",
+        "name": "A",
+        "outcome": "failed",
+        "id": "S.A",
+        "attempts": 0
+      },
+      {
+        "suite": "P",
+        "name": "retry-1",
+        "outcome": "failed",
+        "message": "crash"
+      }
+    ],
+    "merged": [
+      [
+        "A",
+        "failed",
+        1,
+        null
+      ],
+      [
+        "retry-1",
+        "failed",
+        1,
+        "crash"
+      ]
+    ]
+  },
+  {
+    "name": "a crash can't be cleared",
+    "first": [
+      {
+        "suite": "P",
+        "name": "process-1",
+        "outcome": "failed"
+      },
+      {
+        "suite": "S",
+        "name": "A",
+        "outcome": "failed",
+        "id": "S.A",
+        "attempts": 0
+      }
+    ],
+    "again": [
+      {
+        "suite": "S",
+        "name": "A",
+        "outcome": "passed",
+        "id": "S.A"
+      }
+    ],
+    "merged": [
+      [
+        "process-1",
+        "failed",
+        1,
+        null
+      ],
+      [
+        "A",
+        "failed",
+        0,
+        null
+      ]
+    ]
+  }
+]

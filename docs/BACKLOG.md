@@ -7,6 +7,13 @@ Items follow the [backlog standard](https://github.com/o0lp/o0lp-site/blob/main/
 
 - [ ] **Failures that are finished bug reports (Reports).** Built on 2026-12-30 for 0.8.0, the owner's request: copy the output of a failed test into a work item without editing. Acceptance criteria: a failed test in each of the four frameworks has the steps, the results, the last request, the build, and no secret in its message; the summary has a report for every failure; the copy button was tried in a real job summary on GitHub; Softly, Fetchly, and Waitr 1.2.0 and this version are on nuget.org.
 
+## Languages
+
+- [ ] **Softly.Automation for Python (Languages).** Asked for by the owner on 2026-12-30: support the top testing languages. Built that day in `python/`, with `spec/` for the rules that C# shares. Acceptance criteria: the checks pass on Windows and Linux; Softly, Fetchly and Waitr are on PyPI and `python/unreleased.txt` is gone; `pip install softly-automation` works; the website has Python in its guides.
+- [ ] **Browsers, phones and a template for Python (Languages).** Selenium, Playwright and Appium next to the Python package, and a command that makes a new test project, as in .NET. Acceptance criteria: a test for each in CI, and the table in `spec/README.md` is updated.
+- [ ] **Read other result files in Python (Languages).** Add the results of .NET, Unity and JUnit files to a report, as `TestResultFiles` does. Acceptance criteria: shared cases in `spec/` that both languages pass.
+- [ ] **TypeScript, then Java (Languages).** Asked for by the owner on 2026-12-30. Acceptance criteria: each passes all of `spec/`, has its column in the table and its own workflow.
+
 ## Releases
 
 - [ ] **Audit dependencies in a release (Release).** Built on 2026-12-28: the release stops when a dependency of a package is vulnerable or deprecated. Before, only the checks of a pull request did that. Acceptance criteria: the step passed in the next release.
@@ -22,3 +29,5 @@ Items follow the [backlog standard](https://github.com/o0lp/o0lp-site/blob/main/
 ## Suggested order
 
 1. **Failures that are finished bug reports.** Publish Softly, Fetchly, and Waitr 1.2.0 first, because this version needs them.
+2. **Softly.Automation for Python,** after Softly, Fetchly and Waitr are on PyPI. Then its browsers, phones and template.
+3. **TypeScript, then Java.**
