@@ -41,7 +41,7 @@ title: QA automation testing framework
 
 <section class="film" data-testid="demo-section">
 <h2 id="demo">One browser test finds four bugs</h2>
-<p>A real test of the <a href="https://practice-automation.o0lp.com/practice/bug-hunt" data-testid="demo-page-link">bug hunt page</a> of Practice Automation, with its real output, shortened to fit.</p>
+<p>A real test of the <a href="https://testersplayground.com/practice/bug-hunt" data-testid="demo-page-link">bug hunt page</a> of Testers Playground, with its real output, shortened to fit.</p>
 <!-- demo:start -->
 <div class="demo" data-demo="tour" data-autoplay data-testid="demo-tour">
 <div class="demo-screen">
