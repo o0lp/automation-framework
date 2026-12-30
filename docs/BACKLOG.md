@@ -9,10 +9,10 @@ Items follow the [backlog standard](https://github.com/o0lp/o0lp-site/blob/main/
 
 ## Languages
 
-- [ ] **Softly.Automation for Python (Languages).** Asked for by the owner on 2026-12-30: support the top testing languages. Built that day in `python/`, with `spec/` for the rules that C# shares. Acceptance criteria: the checks pass on Windows and Linux; Softly, Fetchly and Waitr are on PyPI and `python/unreleased.txt` is gone; `pip install softly-automation` works; the website has Python in its guides.
+- [ ] **Softly.Automation for Python (Languages).** Asked for by the owner on 2026-12-30: support the top testing languages. Built that day in `python/`, with `spec/` for the rules that C# shares. Acceptance criteria: the checks pass on Windows and Linux; `pip install softly-automation` works, checked with version 0.1.0 on 2026-12-30; the website has Python in its guides, which is still open.
 - [ ] **Browsers, phones and a template for Python (Languages).** Selenium, Playwright and Appium next to the Python package, and a command that makes a new test project, as in .NET. Acceptance criteria: a test for each in CI, and the table in `spec/README.md` is updated.
 - [ ] **Read other result files in Python (Languages).** Add the results of .NET, Unity and JUnit files to a report, as `TestResultFiles` does. Acceptance criteria: shared cases in `spec/` that both languages pass.
-- [ ] **Softly.Automation for TypeScript (Languages).** On npm as `@o0lp/softly-automation`. Built on 2026-12-30 in `typescript/`, for Vitest, Jest, Playwright and `node:test`. Acceptance criteria: the checks pass on Windows and Linux; Softly, Fetchly and Waitr are on npm and `typescript/unreleased.sh` is gone; `npm install @o0lp/softly-automation` works; the website has TypeScript in its guides.
+- [ ] **Softly.Automation for TypeScript (Languages).** On npm as `@o0lp/softly-automation`. Built on 2026-12-30 in `typescript/`, for Vitest, Jest, Playwright and `node:test`. Acceptance criteria: the checks pass on Windows and Linux; `npm install @o0lp/softly-automation` works, checked with version 0.1.0 on 2026-12-30; the website has TypeScript in its guides, which is still open.
 - [ ] **Phones, a template and other result files for TypeScript (Languages).** As the two items for Python above. Browsers need nothing, because Playwright is one of the test runners. Acceptance criteria: the same.
 - [ ] **Softly.Automation for Java (Languages).** On Maven Central as `com.o0lp:softly-automation`. Built on 2026-12-30 in `java/`, for JUnit and TestNG. Acceptance criteria: the checks pass on Java 17, 21 and 25 and on Windows; Softly, Fetchly and Waitr are on Maven Central and `java/unreleased.sh` is gone; a project gets it from there; the website has Java in its guides.
 - [ ] **Browsers, phones, a template and other result files for Java (Languages).** As the two items for Python above. Acceptance criteria: the same.
@@ -40,5 +40,5 @@ Items follow the [backlog standard](https://github.com/o0lp/o0lp-site/blob/main/
 ## Suggested order
 
 1. **Failures that are finished bug reports.** Version 0.8.0 is published. Try the copy button in a real job summary on GitHub.
-2. **Softly.Automation for Python,** after Softly, Fetchly and Waitr are on PyPI. Then its browsers, phones and template.
-3. **Softly.Automation for TypeScript,** after the other three are on npm. Then Java, after they are on Maven Central.
+2. **Python and TypeScript in the guides of the website.** Both are released. Then their browsers, phones and templates.
+3. **Softly.Automation for Java,** after Softly, Fetchly and Waitr are on Maven Central.

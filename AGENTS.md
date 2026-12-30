@@ -40,7 +40,7 @@ A QA automation testing framework for .NET, published as NuGet packages named `S
 
 ## Keeping the languages in sync
 
-Softly.Automation exists for .NET and, in `python/`, `typescript/` and `java/`, for Python, TypeScript and Java, which aren't released yet. A user must get the same rules, the same report and the same bug report in each. Read [spec/README.md](spec/README.md) before you change a report, a budget, coverage, retries, or what is recorded in any of them.
+Softly.Automation exists for .NET and, in `python/`, `typescript/` and `java/`, for Python, TypeScript and Java. A user must get the same rules, the same report and the same bug report in each. Read [spec/README.md](spec/README.md) before you change a report, a budget, coverage, retries, or what is recorded in any of them.
 
 1. **Start in `spec/`.** Add the case for a new option, a changed rule or a bug there first. The tests of every
    language run it, so they fail until each language does it.
@@ -57,7 +57,7 @@ Softly.Automation exists for .NET and, in `python/`, `typescript/` and `java/`, 
 
 After a change in `python/` or `spec/`, run in the `python` folder:
 `pip install -e . --group dev`, then `ruff format --check && ruff check && mypy && pytest`.
-After a change in `typescript/` or `spec/`, run in the `typescript` folder: `./unreleased.sh` once, then `npm run check && npm test`.
+After a change in `typescript/` or `spec/`, run in the `typescript` folder: `npm ci`, then `npm run check && npm test`.
 After a change in `java/` or `spec/`, run in the `java` folder: `./unreleased.sh` once, then `mvn spotless:check verify`. `mvn spotless:apply` formats the code.
 
 ## Before finishing a change

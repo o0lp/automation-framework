@@ -1,6 +1,5 @@
 #!/bin/sh
 # Installs the packed package in a new project, and uses it from TypeScript, and from JavaScript with import and require.
-# The other arguments are packages that aren't on npm yet.
 set -eu
 packages=$(realpath "$@")
 folder=$(mktemp -d)
