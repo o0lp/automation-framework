@@ -18,26 +18,30 @@ using Softly.Extensions;
 using Waitr.Selenium;
 
 [TestClass]
-public sealed class OrderTests : SoftlyTest
+public sealed class ShopTests : SoftlyTest
 {
+    private const string Site = "https://practice-automation.o0lp.com";
+
     [TestMethod]
-    public async Task CheckApiAndUi()
+    public async Task ShowsTheProductOfTheApi()
     {
-        var request = new ServiceRequest { Route = "https://example.test/api/orders/42" };
-        using var response = await request.ExecuteAsync();
-        response.HttpStatusCode.IsOk();
+        var request = new ServiceRequest { Route = $"{Site}/api/products/1" };
+        using var product = await request.ExecuteAsync<Product>();
+        product.Response.HttpStatusCode.IsOk();
 
         using var driver = new ChromeDriver();
-        driver.Navigate().GoToUrl("https://example.test/orders/42");
+        driver.Navigate().GoToUrl($"{Site}/practice/shop");
         var wait = SeleniumWait.Create(driver, TimeSpan.FromSeconds(10), TimeSpan.FromMilliseconds(100));
         wait.IgnoreExceptionTypes(typeof(NoSuchElementException));
-        var order = wait.Until(d => d.FindElement(By.Id("order")));
-        order.Text.ContainsText("42");
+        var name = wait.Until(d => d.FindElement(By.CssSelector("[data-id='1'] [data-testid='product-name']")));
+        name.Text.IsEqualTo(product.Data?.Name);
     }
+
+    private sealed record Product(int Id, string Name);
 }
 ```
 
-Replace the example URLs with accessible endpoints. The same runner base class also works with the Playwright package; for another test runner use the `SoftlyTest` from that runner's package instead.
+This test reads a product from the API of [Practice Automation](https://practice-automation.o0lp.com/), our free site for trying out tests, and checks that the shop shows the same name. You can run it as it is. The same runner base class also works with the Playwright package; for another test runner use the `SoftlyTest` from that runner's package instead.
 
 ## Selenium
 

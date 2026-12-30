@@ -114,6 +114,14 @@ Run it with `dotnet test`. Each check is recorded and the test continues. At the
 - **Faster suites and honest reports.** [Split a suite](../docs/running-and-reporting.md) into parallel processes, retry failures, and see flaky tests by name. A crash or a missing result always counts as a failure.
 - **Room for your team.** [Put shared setup in your own base class](../docs/extending.md), or keep the one you have.
 
+## Practice on a site that is made for tests
+
+You need no app of your own to start. [Practice Automation](https://practice-automation.o0lp.com/) is our free site for trying out tests, and the examples here use it. It needs no account and has:
+
+- [pages to test in a browser](https://practice-automation.o0lp.com/), such as forms, tables, pop-ups, and things that show up late,
+- [an API](https://practice-automation.o0lp.com/api-docs) with sign-in, files, slow answers, and errors on demand,
+- [a course](https://practice-automation.o0lp.com/learn) that goes from the first test to a full suite.
+
 ## Common questions
 
 ### Which test frameworks does it work with?
