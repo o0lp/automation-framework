@@ -50,7 +50,7 @@ def broken():
 def test_teardown(broken): pass
 
 def test_crashes():
-    if os.environ.get("CRASH"): os._exit(3)
+    if os.environ.get("CRASH"): os._exit(int(os.environ["CRASH"]))
 
 def test_hangs():
     if os.environ.get("HANG"): time.sleep(60)
@@ -108,7 +108,9 @@ def test_every_test_has_a_result(suite, tmp_path):
 @pytest.mark.parametrize(
     ("options", "message"),
     [
-        ({"env": {"CRASH": "1"}}, "The test process exited with code 3."),
+        ({"env": {"CRASH": "3"}}, "The test process exited with code 3."),
+        # The exit code of success, while tests were left.
+        ({"env": {"CRASH": "0"}}, "The test process exited with code 0."),
         ({"env": {"HANG": "1"}, "timeout": 5}, "The test process was stopped at its time limit after "),
     ],
 )

@@ -270,6 +270,8 @@ public sealed class PageTests : BrowserTest
             if (plays)
             {
                 await Expect(chapter).ToHaveAttributeAsync("aria-current", "");
+                // The demo already plays, and once stayed at "loading" after this.
+                await Expect(Get("demo-tour")).ToHaveAttributeAsync("data-state", "playing");
             }
         }
     }

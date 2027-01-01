@@ -39,6 +39,7 @@ for (const demo of document.querySelectorAll('[data-demo]')) {
         video.currentTime = from;
       }
       await started;
+      if (!video.paused) demo.dataset.state = 'playing'; // A video that already played reports no new start.
       video.controls = true;
       cover.hidden = true;
     } catch (problem) {
