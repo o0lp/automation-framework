@@ -167,6 +167,30 @@ describe("test runners", { concurrency: true }, () => {
                 const results = await run(runner, "missing");
                 assert.equal(new TestReport("", results).exitCode, 1);
             });
+
+            if (runner === "node:test") {
+                test("a file without tests is not a success", async () => {
+                    const results = await run(runner, "empty");
+                    assert.deepEqual(
+                        results.map(({ outcome, message }) => [outcome, message]),
+                        [["skipped", "The file has no tests."]],
+                    );
+                    assert.equal(new TestReport("", results).exitCode, 1);
+                });
+
+                test("an empty file doesn't prevent a passing test", async () => {
+                    const report = join(folder, `run-${++count}`);
+                    const results = await runTests(runner, report, {
+                        files: ["test/suites/empty.node.ts", "test/suites/passing.node.ts"],
+                        timeout: 60_000,
+                    });
+                    assert.deepEqual(short(results), [
+                        "test/suites/empty.node.ts: skipped, 1",
+                        "works: passed, 1",
+                    ]);
+                    assert.equal(new TestReport("", results).exitCode, 0);
+                });
+            }
         });
 });
 
