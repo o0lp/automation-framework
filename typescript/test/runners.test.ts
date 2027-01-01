@@ -126,6 +126,11 @@ describe("test runners", { concurrency: true }, () => {
                 assert.equal(new TestReport("", results).exitCode, 1);
             });
 
+            test("a test that ends the process is a failure", async () => {
+                const results = await run(runner, "wrong", { env: { GO_WRONG: "exit" } });
+                assert.equal(new TestReport("", results).exitCode, 1);
+            });
+
             test("a hanging suite is stopped", async () => {
                 const results = await run(runner, "wrong", { timeout: 5000, env: { GO_WRONG: "hang" } });
                 const hang = results.find(({ suite }) => suite === runner);

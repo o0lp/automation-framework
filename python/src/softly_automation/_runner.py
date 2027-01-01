@@ -98,19 +98,25 @@ class _Run:
         run = self._pytest(folder, None, "--collect-only")
         lines = _read_lines(folder / "results.jsonl")
         # 5 means that there are no tests. The report says so, and fails.
-        if run.exit_code not in (0, 5) or not lines:
+        listed = [line["tests"] for line in lines if "tests" in line]
+        if run.exit_code not in (0, 5) or not listed:
             raise RuntimeError(f"Listing the tests failed: pytest {run.describe()}.\n{run.output_tail()}")
-        return list(dict.fromkeys(lines[-1]["tests"]))
+        return list(dict.fromkeys(listed[-1]))
 
     def run_tests(self, tests: list[str], folder: Path) -> list[TestCaseResult]:
         run = self._pytest(folder, tests)
+        lines = _read_lines(folder / "results.jsonl")
         results = [
             TestCaseResult(**{**line, "outcome": TestOutcome(line["outcome"])})
-            for line in _read_lines(folder / "results.jsonl")
+            for line in lines
             if "outcome" in line
         ]
         failed = any(result.outcome == TestOutcome.FAILED for result in results)
-        broken = run.exit_code not in _TESTS_RAN or (run.exit_code == 1 and not failed)
+        broken = (
+            run.exit_code not in _TESTS_RAN
+            or (run.exit_code == 1 and not failed)
+            or not any("finished" in line for line in lines)
+        )
         if broken:
             failure = run.to_test_result("pytest", folder.name)
             message = f"The test process {run.describe()}."
