@@ -21,6 +21,7 @@ const mode = process.env.GO_WRONG;
 async function goWrong(isInOwnProcess = true) {
     if (mode === "crash") process.kill(isInOwnProcess ? process.ppid : process.pid, "SIGKILL");
     if (mode === "hang") for (;;);
+    if (mode === "exit") process.exit(0);
     if (mode === "unhandled") Promise.reject(new Error("nobody waits"));
     await new Promise((done) => setTimeout(done, 100));
 }

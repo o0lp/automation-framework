@@ -46,6 +46,11 @@ class _Worker:
             items[:] = [item for item in items if item.nodeid in wanted]
             config.hook.pytest_deselected(items=others)
 
+    def pytest_sessionfinish(self) -> None:
+        # Missing when a test ends the process, which can be with the exit code of success.
+        if self.writes:
+            self._write({"finished": True})
+
     def pytest_runtest_logreport(self, report: pytest.TestReport) -> None:
         if not self.writes:
             return

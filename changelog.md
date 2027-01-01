@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Python and TypeScript: a test that ends the process with the exit code of success, such as `os._exit(0)` in pytest or `process.exit(0)` in `node:test`, fails the run. Before, the run was a success although tests never ran. Java and .NET already failed it.
+
 ## 0.8.0 (2026-12-30)
 
 - A failed test is a finished bug report that can be pasted into a work item without editing. Its message has the steps, the expected and actual results, the last requests with their bodies, a `curl` command, and the build, with secrets masked. `SoftlyTest` does this in all four test framework packages. See [Bug reports](https://automation-framework.o0lp.com/docs/bug-reports.html).

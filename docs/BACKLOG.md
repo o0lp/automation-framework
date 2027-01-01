@@ -16,6 +16,7 @@ Items follow the [backlog standard](https://github.com/o0lp/o0lp-site/blob/main/
 - [ ] **Phones, a template and other result files for TypeScript (Languages).** As the two items for Python above. Browsers need nothing, because Playwright is one of the test runners. Acceptance criteria: the same.
 - [x] **Softly.Automation for Java (Languages).** On Maven Central as `com.o0lp:softly-automation`, for JUnit and TestNG. Checked on 2026-12-30: the checks pass on Java 17, 21 and 25 and on Windows, version 0.1.0 and the three packages in it come from Maven Central and work in a new project, and the live website has Java in its guides.
 - [ ] **Browsers, phones, a template and other result files for Java (Languages).** As the two items for Python above. Acceptance criteria: the same.
+- [ ] **An empty `node:test` file is not a pass (Languages).** Found on 2027-01-01: `runTests('node:test', ...)` reports a file without tests as one passed test, as Node.js itself does, so a run of only such files succeeds. Acceptance criteria: such a file is reported as skipped or failed, and a run of only empty files doesn't succeed, with a test.
 
 ## Releases
 
