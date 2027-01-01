@@ -3,6 +3,7 @@
 ## Unreleased
 
 - Python and TypeScript: a test that ends the process with the exit code of success, such as `os._exit(0)` in pytest or `process.exit(0)` in `node:test`, fails the run. Before, the run was a success although tests never ran. Java and .NET already failed it.
+- TypeScript: an empty `node:test` file is skipped instead of passing as a test. A run with only empty files fails, and a file with no tests doesn't hide the results of other files.
 
 ## 0.8.0 (2026-12-30)
 

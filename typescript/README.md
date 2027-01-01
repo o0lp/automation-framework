@@ -116,6 +116,7 @@ A run never looks better than it was:
 - **A test that passes on a retry is flaky.** The report lists it with its first failure. `new TestReport(title, results, { failOnFlaky: true })` makes it fail.
 - **What goes wrong outside of a test is a failure,** such as a file that can't be loaded.
 - **A budget without a measurement fails,** and a report in which no test ran fails too.
+- **An empty `node:test` file is skipped.** A run of only empty files fails, while tests in other files still determine the result.
 - **An old result file is never read.** `runProgram` deletes it before the program starts.
 
 On Windows, `runProgram` can't start a `.cmd` file such as `npx`. Start the program itself, for example `["node", "app.js"]`.

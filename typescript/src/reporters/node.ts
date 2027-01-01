@@ -37,9 +37,12 @@ export default async function* (events: AsyncIterable<TestEvent>): AsyncGenerato
             id: isFile ? file : [file, ...titles].join(" > "),
             place: { file, names: titles },
         };
-        const isSkipped = data.skip !== undefined || data.todo !== undefined;
+        const isEmptyFile = isFile && !error && data.skip === undefined && data.todo === undefined;
+        const isSkipped = data.skip !== undefined || data.todo !== undefined || isEmptyFile;
         const outcome = isSkipped ? "skipped" : error ? "failed" : "passed";
-        const reason = [data.skip, data.todo].find((it) => typeof it === "string");
+        const reason =
+            [data.skip, data.todo].find((it) => typeof it === "string") ??
+            (isEmptyFile ? "The file has no tests." : undefined);
         // The test runner packs the error of a test into one of its own.
         const cause = error?.cause instanceof Error ? error.cause : error;
         const errors = cause ? [{ message: cause.message, stack: cause.stack }] : [];
